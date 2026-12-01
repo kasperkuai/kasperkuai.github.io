@@ -4,17 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>项目详情 · 蒯义泉 作品集</title>
-<meta name="description" content="蒯义泉的作品项目详情：背景、过程、取舍与结果。">
+<meta name="description" content="蒯义泉的作品项目详情：背景、研究、取舍与结果。">
 <meta name="theme-color" content="#f2ece1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="蒯义泉 · 作品集">
+<meta property="og:title" content="项目详情 · 蒯义泉 作品集">
+<meta property="og:description" content="三个完整项目的调研、取舍与结果：香港茶餐厅点单、智能睡眠枕、虚拟试衣。">
+<meta property="og:image" content="https://kasperkuai.github.io/assets/img/art-hero.webp">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f2ece1'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23d2451c'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/main.css">
 <link rel="stylesheet" href="assets/css/editorial.css">
+<link rel="stylesheet" href="assets/css/project.css">
 <noscript>
 <style>
   body.is-loading { overflow: auto; }
   .loader { display: none; }
   [data-reveal], .line__in { opacity: 1 !important; transform: none !important; clip-path: none !important; }
-  .hero [data-hero] { opacity: 1 !important; transform: none !important; }
+  .pf-bars__fill { transform: scaleY(1) !important; }
   .cursor, .peek, .menu-btn { display: none !important; }
 </style>
 </noscript>
@@ -51,7 +58,7 @@
       <a href="index.html#contact">联系</a>
     </nav>
     <div class="hdr__right">
-      <span class="hdr__status"><i class="pulse" aria-hidden="true"></i>可接新项目</span>
+      <span class="hdr__status"><i class="pulse" aria-hidden="true"></i>可实习</span>
       <span class="hdr__time" data-clock>武汉 --:--</span>
       <button class="menu-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="menu" data-menu-btn><span></span></button>
     </div>
@@ -72,46 +79,56 @@
   </div>
 </div>
 
-<main data-case-root>
-  <section class="case-hero">
+<main data-case-root data-theme="culinary">
+
+  <!-- ---------- 头部 ---------- -->
+  <section class="pf-head">
     <div class="wrap">
-      <div class="case-hero__top">
-        <a class="micro link" href="index.html#work">← 返回作品</a>
-        <span class="micro" data-c="counter">项目 01 / 06</span>
+      <div class="pf-head__top">
+        <a class="micro" href="index.html#work">← 全部作品</a>
+        <span class="micro" data-c="counter">项目 01 / 03</span>
       </div>
-      <h1 class="case-hero__title" data-reveal="lines">
-        <span class="line"><span class="line__in" data-c="name">项目名称</span></span>
-      </h1>
-      <p class="case-hero__sub" data-c="intro"></p>
-      <dl class="case-meta" data-c="meta"></dl>
-      <div class="case-cover">
-        <figure class="media" data-para="0.04">
-          <img data-c="cover" src="assets/img/c01.jpg" alt="项目封面" width="1800" height="637" fetchpriority="high">
-        </figure>
+
+      <div class="pf-head__grid">
+        <div>
+          <p class="pf-kicker" data-c="kicker"></p>
+          <h1 class="pf-title" data-reveal="lines"><span class="line"><span class="line__in" data-c="name"></span></span></h1>
+          <p class="pf-lead" data-c="intro" data-reveal></p>
+          <p class="micro" data-c="cat" style="margin-top:1.5rem"></p>
+        </div>
+        <dl class="pf-facts" data-c="facts" data-reveal></dl>
       </div>
     </div>
   </section>
 
-  <div class="case-body">
-    <div class="wrap">
-      <div class="case-intro" data-reveal>
-        <span class="micro">概览 / Overview</span>
-        <p data-c="summary"></p>
-      </div>
-      <div data-c="blocks"></div>
-      <div class="case-gallery" data-c="gallery"></div>
+  <!-- ---------- 场景图 ---------- -->
+  <section class="pf-scene" data-reveal="fade">
+    <img data-c="scene" src="assets/img/scene-culinary.webp" alt="" width="1536" height="957" fetchpriority="high">
+  </section>
+  <div class="pf-scene__cap">
+    <div class="wrap pf-scene__capin">
+      <span class="micro" data-c="sceneCap"></span>
+      <span class="micro">Fig. 01</span>
     </div>
   </div>
 
-  <section class="case-next">
+  <!-- ---------- 正文 ---------- -->
+  <div class="pf-body">
+    <div class="wrap">
+      <div data-c="sections"></div>
+    </div>
+  </div>
+
+  <!-- ---------- 下一项 ---------- -->
+  <section class="pf-next">
     <div class="wrap">
       <span class="micro">下一个项目 / Next</span>
-      <a class="case-next__link" data-c="next">
-        <span class="case-next__name">
+      <a class="pf-next__link" data-c="next">
+        <span class="pf-next__name">
           <span data-c="next-name">下一项</span>
           <svg width="46" height="32" viewBox="0 0 46 32" fill="none" aria-hidden="true"><path d="M1 16h42M29 2l14 14-14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
-        <span class="media case-next__media"><img data-c="next-cover" alt="" width="1600" height="1000" loading="lazy"></span>
+        <span class="media pf-next__media"><img data-c="next-cover" alt="" width="1536" height="957" loading="lazy"></span>
       </a>
     </div>
   </section>

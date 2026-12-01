@@ -186,7 +186,7 @@ body.is-ready .sheet__margin::before { opacity: 1; }
 @keyframes ruleGrow { to { transform: scaleX(1); } }
 
 .t-mega {
-  font-size: clamp(3.4rem, 17.5vw, 21rem);
+  font-size: clamp(3.4rem, 15vw, 17rem);
   line-height: .84;
   letter-spacing: -.055em;
   font-weight: 800;

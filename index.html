@@ -9,6 +9,13 @@
 <meta property="og:title" content="蒯义泉 · 作品集 2026">
 <meta property="og:description" content="细节即设计。为品牌与产品做有温度的数字体验。">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://kasperkuai.github.io/">
+<meta property="og:site_name" content="蒯义泉 · 作品集">
+<meta property="og:image" content="https://kasperkuai.github.io/assets/img/art-hero.webp">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="935">
+<meta property="og:image:alt" content="硬光下的金属网格与垂坠薄纱，背后一块朱红圆盘">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f2ece1'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23d2451c'/%3E%3C/svg%3E">
 <script>
 (function () {
@@ -26,6 +33,8 @@
 <link rel="stylesheet" href="assets/css/main.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/editorial.css">
+<link rel="stylesheet" href="assets/css/project.css">
+<link rel="stylesheet" href="assets/css/home.css">
 <link rel="stylesheet" href="assets/css/burn.css">
 <noscript>
 <style>
@@ -218,14 +227,19 @@
 
           <p class="hero__cn" data-hero style="--i:4">
             <span class="hero__cn-key" aria-hidden="true">↳</span>
-            细节决定体验 — 从用户研究、交互流程到界面落地，一路做完。学的是服装设计，做的是数字产品，关心人在陌生规则里怎么不犯错。
+            从用户研究、交互流程到界面落地，一路做完。学的是服装设计，做的是数字产品 —— 关心人在陌生规则里，怎么不犯错。
           </p>
         </div>
 
-        <figure class="hero__plate" data-hero style="--i:3" data-para="-0.05">
-          <img src="assets/img/c01.jpg" alt="茶餐厅点单项目：界面与实际使用场景" width="790" height="790" fetchpriority="high">
-          <figcaption class="hero__plate-cap">
-            <span class="micro">Culinary Connect</span>
+        <figure class="hero__art" data-hero style="--i:3" data-art>
+          <div class="hero__art-frame">
+            <img data-art-img src="assets/img/art-hero.webp" alt="织物、网格与一枚朱红圆：身体与界面的形式研究" width="1536" height="957" fetchpriority="high">
+            <span class="hero__art-dots" aria-hidden="true"></span>
+            <span class="hero__art-disc" aria-hidden="true"></span>
+            <span class="hero__art-tag">Plate 01<br>Axis of Body</span>
+          </div>
+          <figcaption class="hero__art-cap">
+            <span class="micro">Form Study · 织物与网格</span>
             <span class="micro">Fig. 01</span>
           </figcaption>
         </figure>
@@ -289,57 +303,58 @@
         </p>
       </div>
 
-      <div class="work__featured">
-        <a class="feat" href="case.html?p=culinary-connect" data-cursor="view" data-reveal="img">
-          <div class="media feat__media" data-halftone style="--plate:url('../img/c01.jpg')">
-            <img src="assets/img/c01.jpg" alt="茶餐厅点单 项目封面" width="790" height="790" loading="lazy" decoding="async">
-            <span class="ht" aria-hidden="true"></span>
-            <span class="reg" aria-hidden="true"></span>
-            <span class="feat__index">01 / 03</span>
+      <div class="work-grid">
+      <a class="wcard" href="case.html?p=culinary-connect" data-cursor="view" data-theme="culinary" data-reveal="img">
+        <div class="wcard__media">
+          <img class="wcard__scene" src="assets/img/scene-culinary.webp" alt="清晨茶餐厅的卡座，桌上放着奶茶与菠萝油" width="1536" height="957" loading="lazy" decoding="async">
+          <span class="wcard__tag">01 / UX</span>
+          <span class="wcard__idx">2025</span>
+          <span class="wcard__phones"><img src="assets/img/screens/hk-home.webp" alt="" width="804" height="1748" loading="lazy" decoding="async"><img src="assets/img/screens/hk-translate.webp" alt="" width="804" height="1748" loading="lazy" decoding="async"></span>
+        </div>
+        <div class="wcard__cap">
+          <div class="wcard__row">
+            <span class="wcard__name">茶餐厅点单</span>
+            <span class="wcard__go"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
-          <div class="feat__cap">
-            <div class="feat__name">
-              <h3>茶餐厅点单</h3>
-              <span class="feat__en">Culinary Connect</span>
-            </div>
-            <span class="feat__go">用户体验 / 2025
-              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-          </div>
-        </a>
+          <span class="wcard__en">Culinary Connect</span>
+          <span class="wcard__meta">交互设计 / 服务设计 · 11 屏</span>
+        </div>
+      </a>
 
-        <a class="feat feat--offset" href="case.html?p=sleep-pillow" data-cursor="view" data-reveal="img">
-          <div class="media feat__media" data-halftone style="--plate:url('../img/c02.jpg')">
-            <img src="assets/img/c02.jpg" alt="智能睡眠美容枕 项目封面" width="790" height="790" loading="lazy" decoding="async">
-            <span class="ht" aria-hidden="true"></span>
-            <span class="reg" aria-hidden="true"></span>
-            <span class="feat__index">02 / 03</span>
+      <a class="wcard" href="case.html?p=sleep-pillow" data-cursor="view" data-theme="pillow" data-reveal="img">
+        <div class="wcard__media">
+          <img class="wcard__scene" src="assets/img/scene-pillow.webp" alt="夜间卧室床头，薰衣草色灯带照着曲面枕头" width="1536" height="957" loading="lazy" decoding="async">
+          <span class="wcard__tag">02 / PRODUCT</span>
+          <span class="wcard__idx">2026</span>
+          <span class="wcard__phones"><img src="assets/img/screens/sl-recovery.webp" alt="" width="804" height="1748" loading="lazy" decoding="async"><img src="assets/img/screens/sl-device.webp" alt="" width="804" height="1748" loading="lazy" decoding="async"></span>
+        </div>
+        <div class="wcard__cap">
+          <div class="wcard__row">
+            <span class="wcard__name">智能睡眠美容枕</span>
+            <span class="wcard__go"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
-          <div class="feat__cap">
-            <div class="feat__name">
-              <h3>智能睡眠美容枕</h3>
-              <span class="feat__en">Smart Sleep Beauty Pillow</span>
-            </div>
-            <span class="feat__go">产品设计 / 2026
-              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
+          <span class="wcard__en">Smart Sleep Beauty Pillow</span>
+          <span class="wcard__meta">产品设计 / 服务系统 · 1:1 模型</span>
+        </div>
+      </a>
+
+      <a class="wcard" href="case.html?p=virtuwear" data-cursor="view" data-theme="virtuwear" data-reveal="img">
+        <div class="wcard__media">
+          <img class="wcard__scene" src="assets/img/scene-virtuwear.webp" alt="蓝幕摄影棚里投影出的半透明虚拟人形" width="1536" height="957" loading="lazy" decoding="async">
+          <span class="wcard__tag">03 / 3D</span>
+          <span class="wcard__idx">2026</span>
+          <span class="wcard__phones"><img src="assets/img/avatar-1.webp" alt="" width="483" height="562" loading="lazy" decoding="async"><img src="assets/img/avatar-2.webp" alt="" width="483" height="562" loading="lazy" decoding="async"></span>
+        </div>
+        <div class="wcard__cap">
+          <div class="wcard__row">
+            <span class="wcard__name">虚拟试衣</span>
+            <span class="wcard__go"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
-        </a>
+          <span class="wcard__en">VIRTUWEAR</span>
+          <span class="wcard__meta">实时 3D / 交互系统 · 30fps</span>
+        </div>
+      </a>
       </div>
-
-      <ul class="work__list">
-        <li data-reveal>
-          <a class="row" href="case.html?p=virtuwear" data-cursor="view" data-peek="assets/img/c03.jpg">
-            <span class="row__idx">03</span>
-            <span class="row__name">虚拟试衣 <span class="row__en">VIRTUWEAR</span></span>
-            <span class="row__cat">交互设计 / 实时 3D</span>
-            <span class="row__year">2026</span>
-            <span class="row__arrow" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M5 3h6v6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-          </a>
-        </li>
-      </ul>
     </div>
   </section>
 
@@ -393,7 +408,7 @@
 
       <div class="about__body">
         <figure class="media about__portrait" data-reveal="img" data-para="0.05">
-          <img src="assets/img/c02.jpg" alt="智能睡眠美容枕项目的分镜与产品形态" width="790" height="790" loading="lazy" decoding="async">
+          <img src="assets/img/art-about.webp" alt="同一组形式研究的近景：半透明织物压在金属网格上" width="1100" height="1100" loading="lazy" decoding="async">
         </figure>
 
         <div class="about__text">
@@ -573,7 +588,7 @@
       <div class="jrn__grid">
         <a class="jrn__card" href="#" data-reveal data-tilt data-cursor="view">
           <figure class="media jrn__media">
-            <img src="assets/img/detail-01.svg" alt="笔记配图（占位）" width="1200" height="900" loading="lazy" decoding="async">
+            <img src="assets/img/note-01.webp" alt="硬光下的一叠未装订书帖，页缝透光，旁边斜靠一块朱红圆盘" width="1200" height="900" loading="lazy" decoding="async">
             <span class="media__tag">Note 01</span>
           </figure>
           <div class="jrn__cat"><span class="micro">排版</span><span class="micro">·</span><span class="micro">6 分钟</span></div>
@@ -586,7 +601,7 @@
 
         <a class="jrn__card" href="#" data-reveal style="--d:90ms" data-tilt data-cursor="view">
           <figure class="media jrn__media">
-            <img src="assets/img/detail-02.svg" alt="笔记配图（占位）" width="1200" height="900" loading="lazy" decoding="async">
+            <img src="assets/img/note-02.webp" alt="一枚钢摆锤悬在细线上，半透明纸带划出摆动的轨迹，墙上一块朱红圆盘" width="1200" height="900" loading="lazy" decoding="async">
             <span class="media__tag">Note 02</span>
           </figure>
           <div class="jrn__cat"><span class="micro">动效</span><span class="micro">·</span><span class="micro">8 分钟</span></div>
@@ -599,7 +614,7 @@
 
         <a class="jrn__card" href="#" data-reveal style="--d:180ms" data-tilt data-cursor="view">
           <figure class="media jrn__media">
-            <img src="assets/img/detail-03.svg" alt="笔记配图（占位）" width="1200" height="900" loading="lazy" decoding="async">
+            <img src="assets/img/note-03.webp" alt="两只相同的白色纸盒并排立着，其中一只转开了三十度，中间夹一根朱红圆柱" width="1200" height="900" loading="lazy" decoding="async">
             <span class="media__tag">Note 03</span>
           </figure>
           <div class="jrn__cat"><span class="micro">协作</span><span class="micro">·</span><span class="micro">5 分钟</span></div>
@@ -751,6 +766,7 @@
 <script src="assets/js/site.js"></script>
 <script src="assets/js/components.js"></script>
 <script src="assets/js/editorial.js"></script>
+<script src="assets/js/home.js"></script>
 <script src="assets/js/burn.js"></script>
 <script>
 /* 兜底：burn.js 若没跑起来，4 秒后撤掉遮罩，页面不能被一张纸锁死 */

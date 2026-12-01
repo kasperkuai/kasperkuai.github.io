@@ -137,9 +137,86 @@ git add -A && git commit -m "..." && git push origin main
 └── .nojekyll
 ```
 
+---
+
+## 10. 实时 WebGL 层（Round 04）
+
+站点的核心现在是实时渲染，不再是入场动画。
+
+### 结构
+
+```
+assets/js/gl/
+├── engine.js        渲染器 / 自适应 DPR / 指针平滑 / 可见性暂停 / dispose 注册表
+├── home.js          首页液态金属雕塑 + 粒子 + 滚动镜头
+├── playground.js    7 个全屏 fragment shader，可切换
+└── lab.js           AI Lab 的 13 点人体关键点场景
+```
+
+单 canvas、单 rAF。`engine.boot()` 返回的对象统一负责 resize、DPR 自适应、
+页面隐藏时停止渲染、以及 `dispose()`（遍历 scene 释放 geometry / material /
+texture / renderTarget，再 `forceContextLoss`）。离开页面时 `pagehide` 触发。
+
+### 首页雕塑
+
+- 几何：`TorusKnotGeometry`，顶点在 GPU 上被 3D simplex noise 位移
+  （`onBeforeCompile` 注入 `begin_vertex`），**法线用有限差分重算**
+  （`beginnormal_vertex` 注入），因此 PBR 反射随表面一起流动，而不是贴图假动。
+- 材质：`MeshPhysicalMaterial`（metalness 1 / roughness .028 / clearcoat），
+  环境来自运行时用 7 块亮面板搭的影棚，经 `PMREMGenerator.fromScene()` 烘焙 ——
+  镀铬的硬边条状反射就来自这里。
+- 交互：鼠标 → 相机视差 + 雕塑旋转 + 局部涟漪（`uPointer` 世界坐标投影到物体空间）；
+  点击 → 射线命中后以命中点为原点发射衰减冲击波（`uPulse`）；滚动 → 相机推近。
+- 粒子：9000 / 4200 / 1600（按 `high` / `mid` / `low` 三档），顶点着色器里做
+  curl-noise 流动 + 光标排斥 + 两态插值（`uMorph`），首页第二屏段落里从壳体散成星云。
+
+### Shader 实验场（`experiments.html`）
+
+七个独立 fragment shader，切换即换源并重新编译：液态金属（raymarch）、
+噪声位移、波纹交互、色散折射、粒子流场、表面形变、动态光照。
+指针 / 点击 / 拖拽全部映射到 uniform，面板右下角显示实测 FPS 与渲染分辨率。
+
+### AI Lab
+
+13 个关键点 + 14 根骨骼，点用自定义 `PointsMaterial` 着色器，骨骼用
+`LineSegments`；姿态是程序化生成的**模拟输入**，页面明确标注
+`SIMULATED INPUT · NOT A LIVE CAMERA`。悬停关节会拾取最近点并显示名称与编号
+（屏幕空间投影后取距离，不做逐点射线）。
+
+### 性能与降级
+
+| 机制 | 做法 |
+|---|---|
+| 自适应分辨率 | 帧时 EMA > 26ms 持续 45 帧 → DPR ×0.82（下限 0.8）；稳定 150 帧后回升 |
+| 分档 | `high/mid/low`：DPR、粒子数、几何细分同时下调；`<700px` 或 ≤2 核 → `low` |
+| 暂停 | `document.hidden` 或 canvas 离开视口时跳过渲染（仍保持 rAF 空转） |
+| 降级 | 无 WebGL / CDN 失败 / `prefers-reduced-motion` → 加 `no-gl`，只渲染一帧静态构图，海报图补位 |
+| 可读性 | 首页与系统段落各有一层 scrim；其余 section 用不透明背景把场景挡在后面 |
+
+### 实测数据（Headless Chrome + SwiftShader，非真实 GPU）
+
+| 场景 | 三角面 | draw calls | 备注 |
+|---|---|---|---|
+| 首页 | 21,120 | 3 | 9000 粒子 1 个 draw call |
+| 实验场 | 2 | 1 | 全屏 quad，开销全在片元 |
+| AI Lab | — | 3 | 13 点 + 14 骨骼 + 地面网格 |
+
+SwiftShader 下实验场仍有 77 FPS（390×486），真实 GPU 会更高；但这组数字**不能**
+当作桌面独显的帧率承诺，需在真机复核。
+
+### 内容真实性（本轮补充）
+
+| 页面 | 真实 | 原型 / 模拟 |
+|---|---|---|
+| 首页雕塑 | 实时 GPU 渲染，可交互 | — |
+| 实验场 7 个 shader | 全部实时 | 视觉研究，非产品功能 |
+| AI Lab 关键点 | 实时几何与交互 | **姿态为程序化模拟**，非摄像头推理 |
+| VirtuWear 数据流 | 120ms / 30fps / 13 点为项目实测 | 站内可视化是示意 |
+| ECOREA / Pillow / Research | 概念与设计阶段 | 未做 3D 拆解交互，如实标注状态 |
+
 ## 9. 已知限制
 
 - 3D 依赖 jsDelivr；被墙或离线时自动退回静态海报，属预期行为。
-- 移动端刻意不跑 WebGL（省电、避免发热掉帧），Hero 为静态构图。
+- 移动端跑 `low` 档（低 DPR、1600 粒子），仍可能在中低端机上掉帧；如需极致省电可在 `engine.js` 的 `pickTier` 里直接返回 `low` 或禁用。
 - 站点无后端：联系表单不提交，联系方式为邮箱复制 + `mailto:`。
 - `prefers-reduced-motion: reduce` 下关闭视差、视差滚转、光标跟随与页面转场，标题直接可见。

@@ -21,6 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/artifacts.css">
 
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body data-page="experiments">
 <div class="loader" data-loader aria-hidden="true">
@@ -86,6 +87,35 @@
     <p class="mono">08 STUDIES / SELF-INITIATED</p>
   </div>
 </header>
+
+<section class="glplay" id="playground" aria-labelledby="play-t">
+  <div class="wrap glplay__head">
+    <div>
+      <p class="mono mono--acid" data-t="play.k">EX-00 / LIVE GPU PLAYGROUND</p>
+      <h2 class="glplay__t disp" id="play-t"><span data-t="play.t1">SEVEN SHADERS,</span><br><em data-t="play.t2">NO VIDEO.</em></h2>
+    </div>
+    <p class="glplay__note" data-t="play.note">Each of these is a fragment shader running per pixel, per frame, in this tab. Move the cursor, click, drag — the uniforms change and the image changes with them. Nothing here is pre-rendered.</p>
+  </div>
+  <div class="glplay__stage">
+    <canvas class="glplay__canvas" data-gl-play></canvas>
+    <div class="glplay__hud mono" aria-hidden="true">
+      <span data-play-mode>01 / LIQUID METAL</span>
+      <span data-play-fps>—</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="glplay__tabs" data-play-tabs role="tablist" aria-label="Shader experiments">
+      <button class="glplay__tab is-on" type="button" role="tab" data-shader="0" aria-selected="true"><span class="glplay__tabno">01</span>LIQUID METAL</button>
+      <button class="glplay__tab" type="button" role="tab" data-shader="1" aria-selected="false"><span class="glplay__tabno">02</span>NOISE DISPLACEMENT</button>
+      <button class="glplay__tab" type="button" role="tab" data-shader="2" aria-selected="false"><span class="glplay__tabno">03</span>RIPPLE INTERACTION</button>
+      <button class="glplay__tab" type="button" role="tab" data-shader="3" aria-selected="false"><span class="glplay__tabno">04</span>CHROMATIC REFRACTION</button>
+      <button class="glplay__tab" type="button" role="tab" data-shader="4" aria-selected="false"><span class="glplay__tabno">05</span>PARTICLE FLOW FIELD</button>
+      <button class="glplay__tab" type="button" role="tab" data-shader="5" aria-selected="false"><span class="glplay__tabno">06</span>SURFACE DEFORMATION</button>
+      <button class="glplay__tab" type="button" role="tab" data-shader="6" aria-selected="false"><span class="glplay__tabno">07</span>DYNAMIC LIGHT RESPONSE</button>
+    </div>
+    <p class="glplay__hint mono" data-t="play.hint">MOVE · CLICK · DRAG — every input is a uniform</p>
+  </div>
+</section>
 
 <section class="wrap" style="padding-bottom:clamp(4rem,10vh,8rem)">
   <div class="exps">
@@ -204,6 +234,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script defer src="assets/js/data.js"></script>
 <script defer src="assets/js/site.js"></script>
+<script type="module" src="assets/js/gl/playground.js"></script>
 
 </body>
 </html>

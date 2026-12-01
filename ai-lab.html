@@ -21,6 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/artifacts.css">
 
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body data-page="ai-lab">
 <div class="loader" data-loader aria-hidden="true">
@@ -86,6 +87,26 @@
     <p class="mono">03 MODULES / 01 SHIPPED · 01 CONCEPT</p>
   </div>
 </header>
+
+<section class="labgl" id="landmarks" aria-labelledby="labgl-t">
+  <div class="wrap labgl__head">
+    <div>
+      <p class="mono mono--acid" data-t="lab3d.k">LIVE SCENE / 13 LANDMARKS</p>
+      <h2 class="labgl__t disp" id="labgl-t"><span data-t="lab3d.t1">THE TRACKING</span><br><em data-t="lab3d.t2">INSIDE THE PIPELINE.</em></h2>
+    </div>
+    <div class="labgl__aside">
+      <p data-t="lab3d.p">This is the point set the VirtuWear prototype interpolated against, rendered as geometry in your browser. The motion is procedural — a stand-in for a camera feed, not live inference from your webcam. Drag to orbit, hover a joint to identify it.</p>
+      <p class="labgl__warn mono" data-t="lab3d.warn">SIMULATED INPUT · NOT A LIVE CAMERA</p>
+    </div>
+  </div>
+  <div class="labgl__stage">
+    <canvas class="labgl__canvas" data-gl-lab></canvas>
+    <div class="labgl__hud mono">
+      <span data-lab-label>HOVER A JOINT</span>
+      <span>13 PT · 14 BONES · WEBGL</span>
+    </div>
+  </div>
+</section>
 
 <section class="sec sec--tight wrap" style="padding-top:0">
   <div class="lab">
@@ -188,6 +209,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script defer src="assets/js/data.js"></script>
 <script defer src="assets/js/site.js"></script>
+<script type="module" src="assets/js/gl/lab.js"></script>
 
 </body>
 </html>

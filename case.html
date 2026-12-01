@@ -10,34 +10,26 @@
 <meta property="og:site_name" content="蒯义泉 · 作品集">
 <meta property="og:title" content="项目详情 · 蒯义泉 作品集">
 <meta property="og:description" content="三个完整项目的调研、取舍与结果：香港茶餐厅点单、智能睡眠枕、虚拟试衣。">
-<meta property="og:image" content="https://kasperkuai.github.io/assets/img/art-hero.webp">
+<meta property="og:image" content="https://kasperkuai.github.io/assets/img/scene-culinary.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f2ece1'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23d2451c'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/main.css">
 <link rel="stylesheet" href="assets/css/editorial.css">
 <link rel="stylesheet" href="assets/css/project.css">
+<link rel="stylesheet" href="assets/css/v3.css">
+<link rel="stylesheet" href="assets/css/case-v3.css">
 <noscript>
 <style>
   body.is-loading { overflow: auto; }
-  .loader { display: none; }
   [data-reveal], .line__in { opacity: 1 !important; transform: none !important; clip-path: none !important; }
-  .pf-bars__fill { transform: scaleY(1) !important; }
-  .cursor, .peek, .menu-btn { display: none !important; }
+  .reel__frame:first-child { opacity: 1 !important; }
+  .cursor, .peek, .menu-btn, .rail { display: none !important; }
+  .lang { display: none !important; }
 </style>
 </noscript>
 </head>
-<body class="is-loading" id="top">
+<body class="is-loading page-case" id="top">
 
-<div class="loader" data-loader aria-hidden="true">
-  <div class="loader__inner">
-    <div class="loader__mark"><span>蒯义泉 · Yiquan Kuai</span></div>
-    <div class="loader__tag">Portfolio 2026</div>
-    <div class="loader__bar"><i data-loader-bar></i></div>
-    <div class="loader__pct" data-loader-pct>0%</div>
-  </div>
-</div>
-
-<div class="progress" data-progress aria-hidden="true"></div>
 <div class="cursor" data-cursor aria-hidden="true">
   <div class="cursor__ring"><i class="cursor__disc"></i><span class="cursor__label">View</span></div>
   <svg class="cursor__tip" viewBox="0 0 20 21" aria-hidden="true" focusable="false">
@@ -45,47 +37,45 @@
   </svg>
 </div>
 
-<header class="hdr" data-hdr>
-  <div class="hdr__inner wrap">
-    <a class="brand" href="index.html" aria-label="蒯义泉 首页">
-      <span class="brand__dot" aria-hidden="true"></span>
-      <span>蒯义泉</span>
-      <span class="brand__sub">Yiquan Kuai</span>
+<!-- ============ 顶部状态栏 ============ -->
+<header class="bar" data-bar>
+  <div class="bar__in">
+    <a class="bar__brand" href="index.html" aria-label="蒯义泉 首页">
+      <span class="bar__dot" aria-hidden="true"></span>
+      <span class="bar__name">蒯义泉</span>
+      <span class="bar__name-en">Yiquan Kuai</span>
     </a>
-    <nav class="hdr__nav" aria-label="主导航">
-      <a href="index.html#work">作品</a>
-      <a href="index.html#about">关于</a>
-      <a href="index.html#contact">联系</a>
+
+    <nav class="bar__nav" aria-label="项目导航">
+      <a href="index.html#work" data-i="case.navAll">全部作品</a>
+      <a href="index.html#about" data-i="case.navAbout">关于</a>
+      <a href="index.html#contact" data-i="case.navContact">联系</a>
     </nav>
-    <div class="hdr__right">
-      <span class="hdr__status"><i class="pulse" aria-hidden="true"></i>可实习</span>
-      <span class="hdr__time" data-clock>武汉 --:--</span>
-      <button class="menu-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="menu" data-menu-btn><span></span></button>
+
+    <div class="bar__right">
+      <a class="bar__now" href="#top" data-anchor aria-hidden="true" tabindex="-1">
+        <span class="bar__now-no" data-now-no>01</span>
+        <span class="bar__now-sep"></span>
+        <span class="bar__now-name" data-now-name>Overview</span>
+      </a>
+      <button class="lang" type="button" data-lang-btn aria-label="Switch language">
+        <span class="lang__on">中</span><span class="lang__sep">/</span><span class="lang__off">EN</span>
+      </button>
     </div>
   </div>
+  <div class="bar__prog" aria-hidden="true"><i data-progress></i></div>
 </header>
 
-<div class="menu" id="menu" aria-hidden="true">
-  <nav class="menu__list" aria-label="移动端导航">
-    <a class="menu__link" href="index.html#work">作品<span>01 / Work</span></a>
-    <a class="menu__link" href="index.html#about">关于<span>02 / About</span></a>
-    <a class="menu__link" href="index.html#contact">联系<span>03 / Contact</span></a>
-    <a class="menu__link" href="mailto:1952735321@qq.com">邮箱<span>@</span></a>
-  </nav>
-  <div class="menu__foot">
-    <span class="micro">1952735321@qq.com</span>
-    <span class="micro">武汉 · 中国 · GMT+8</span>
-    <span class="micro">© 2026 蒯义泉</span>
-  </div>
-</div>
+<!-- ============ 左侧章节刻度 ============ -->
+<nav class="rail" data-rail aria-label="章节进度"></nav>
 
 <main data-case-root data-theme="culinary">
 
   <!-- ---------- 头部 ---------- -->
-  <section class="pf-head">
+  <section class="pf-head" id="sec-overview" data-sec="00">
     <div class="wrap">
       <div class="pf-head__top">
-        <a class="micro" href="index.html#work">← 全部作品</a>
+        <a class="micro" href="index.html#work"><span data-i="case.back">← 全部作品</span></a>
         <span class="micro" data-c="counter">项目 01 / 03</span>
       </div>
 
@@ -93,24 +83,48 @@
         <div>
           <p class="pf-kicker" data-c="kicker"></p>
           <h1 class="pf-title" data-reveal="lines"><span class="line"><span class="line__in" data-c="name"></span></span></h1>
+          <p class="pf-title-en" data-c="nameEn"></p>
           <p class="pf-lead" data-c="intro" data-reveal></p>
-          <p class="micro" data-c="cat" style="margin-top:1.5rem"></p>
+          <p class="micro pf-cat" data-c="cat"></p>
         </div>
         <dl class="pf-facts" data-c="facts" data-reveal></dl>
+      </div>
+
+      <!-- 英文设计陈述 / 中文对照 -->
+      <div class="pf-statement" data-reveal>
+        <span class="micro pf-statement__tag" data-i="case.statementTag">Design statement</span>
+        <div class="pf-statement__body">
+          <p class="pf-statement__en" data-c="statementEn"></p>
+          <p class="pf-statement__zh" data-c="statementZh"></p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ---------- 场景图 ---------- -->
-  <section class="pf-scene" data-reveal="fade">
-    <img data-c="scene" src="assets/img/scene-culinary.webp" alt="" width="1536" height="957" fetchpriority="high">
-  </section>
-  <div class="pf-scene__cap">
-    <div class="wrap pf-scene__capin">
-      <span class="micro" data-c="sceneCap"></span>
-      <span class="micro">Fig. 01</span>
+  <!-- ---------- 动效展示 reel ---------- -->
+  <section class="reel" id="sec-reel" data-sec="01" data-reel aria-label="作品动效演示">
+    <div class="reel__stage" data-reel-stage>
+      <div class="reel__frames" data-c="reelFrames"></div>
+      <div class="reel__grain" aria-hidden="true"></div>
+
+      <div class="reel__hud">
+        <span class="reel__count"><b data-reel-i>01</b> / <span data-reel-n>07</span></span>
+        <span class="reel__live"><i aria-hidden="true"></i><span data-i="case.reelLive">动效演示</span></span>
+      </div>
+
+      <button class="reel__toggle" type="button" data-reel-toggle aria-label="播放 / 暂停">
+        <svg class="reel__ico-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx=".4"/><rect x="7.4" y="1.5" width="2.6" height="9" rx=".4"/></svg>
+        <svg class="reel__ico-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8L10.2 6z"/></svg>
+      </button>
+
+      <div class="reel__progress" data-reel-prog aria-hidden="true"></div>
     </div>
-  </div>
+
+    <div class="reel__foot">
+      <span class="micro reel__cap" data-reel-cap></span>
+      <span class="micro"><span data-i="case.reelHint">界面动效 · 自动播放</span></span>
+    </div>
+  </section>
 
   <!-- ---------- 正文 ---------- -->
   <div class="pf-body">
@@ -122,7 +136,7 @@
   <!-- ---------- 下一项 ---------- -->
   <section class="pf-next">
     <div class="wrap">
-      <span class="micro">下一个项目 / Next</span>
+      <span class="micro" data-i="case.next">下一个项目 / Next</span>
       <a class="pf-next__link" data-c="next">
         <span class="pf-next__name">
           <span data-c="next-name">下一项</span>
@@ -134,28 +148,76 @@
   </section>
 </main>
 
+<!-- ============ 页脚 + 武汉地图 ============ -->
 <footer class="ftr is-ink" data-theme-watch>
   <div class="wrap ftr__inner">
     <div class="ftr__left">
       <span class="micro">© 2026 蒯义泉 · Yiquan Kuai</span>
-      <span class="micro">保留所有权利</span>
+      <span class="micro" data-i="case.footerBuilt">手写 HTML / CSS / JS · 无框架</span>
     </div>
-    <div class="ftr__left">
+    <div class="ftr__left ftr__right">
       <a class="ftr__top" href="mailto:1952735321@qq.com">1952735321@qq.com</a>
-      <a class="ftr__top" href="#top" data-anchor>顶部
+      <a class="ftr__top" href="#top" data-anchor>
+        <span data-i="case.top">顶部</span>
         <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 10V2M2.5 5.5L6 2l3.5 3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </div>
   </div>
+
+  <div class="map" data-map>
+    <div class="map__stage">
+      <canvas class="map__cv" data-map-canvas aria-hidden="true"></canvas>
+      <div class="map__ring" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="map__pin" aria-hidden="true"><span></span></div>
+      <span class="map__label">
+        <b data-i="case.mapPlace">武汉</b>
+        <i>30.59°N / 114.31°E</i>
+      </span>
+    </div>
+    <div class="map__foot">
+      <span class="micro" data-i="case.mapLabel">我在这里</span>
+      <span class="micro">Wuhan, Hubei · GMT+8</span>
+    </div>
+  </div>
 </footer>
+
+<!-- ============ 界面放大弹窗 ============ -->
+<div class="lb" data-lb aria-hidden="true" role="dialog" aria-modal="true" aria-label="界面详情">
+  <div class="lb__scrim" data-lb-close></div>
+  <div class="lb__inner">
+    <button class="lb__close" type="button" data-lb-close aria-label="关闭">
+      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </button>
+    <figure class="lb__fig">
+      <div class="lb__phone"><img data-lb-img alt=""></div>
+    </figure>
+    <div class="lb__meta">
+      <span class="micro lb__idx" data-lb-idx></span>
+      <h3 class="lb__title" data-lb-title></h3>
+      <p class="lb__desc" data-lb-desc></p>
+      <ul class="lb__tags" data-lb-tags></ul>
+      <div class="lb__nav">
+        <button type="button" data-lb-prev aria-label="上一个">
+          <svg viewBox="0 0 20 12" width="20" height="12" fill="none" aria-hidden="true"><path d="M19 6H1M6 1L1 6l5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="micro" data-lb-count></span>
+        <button type="button" data-lb-next aria-label="下一个">
+          <svg viewBox="0 0 20 12" width="20" height="12" fill="none" aria-hidden="true"><path d="M1 6h18M14 1l5 5-5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <noscript>
   <p style="padding:2rem">此项目详情页需要启用 JavaScript 才能显示完整内容。也可直接邮件联系：1952735321@qq.com</p>
 </noscript>
 
 <script src="assets/js/projects.js"></script>
+<script src="assets/js/projects-en.js"></script>
 <script src="assets/js/case.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/editorial.js"></script>
+<script src="assets/js/map.js"></script>
 </body>
 </html>

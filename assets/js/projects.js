@@ -50,6 +50,11 @@ window.PROJECTS = [
         { label: '点单与上菜时间', v: 10, color: '#a0f2b4' },
         { label: '支付方式', v: 10, color: '#f0a531' },
         { label: '服务表现', v: 10, color: '#b9b3a8' }
+      ],
+      insights: [
+        { k: '35%', t: '服务态度', d: '语言不通时，服务会被感知为「态度差」——两类投诉其实是同一件事。' },
+        { k: '25%', t: '语言障碍', d: '卡住的往往不是听不懂粤语，而是看不懂菜单上的内部缩写。' },
+        { k: '60%', t: '两项合计', d: '六成投诉集中在「点单这一分钟」，不在菜品本身。这决定了设计该落在哪。' }
       ] },
 
     { type: 'bars', title: '游客卡在哪一步', note: '本地常客与游客的投诉分布对比',
@@ -82,9 +87,9 @@ window.PROJECTS = [
         { src: 'assets/img/screens/hk-food.webp', cap: '菜品详情 · 用料与过敏原' }
       ] },
 
-    { type: 'mock', src: 'assets/img/scene-culinary.webp',
-      cap: '适用场景 · 早晨的卡座，点单发生在坐下后的第 40 秒',
-      note: 'In context — Cha Chaan Teng',
+    { type: 'mock', src: 'assets/img/live-culinary.webp',
+      cap: '实机场景 · 把点单卡举起来给侍应看，这一秒是整条流程的出口',
+      note: 'In use — at the table',
       phones: ['assets/img/screens/hk-home.webp', 'assets/img/screens/hk-food.webp'] },
 
     { type: 'text', no: '03', title: '翻译不是查字典，是翻译规则',
@@ -173,6 +178,11 @@ window.PROJECTS = [
         { v: '21%', l: '打鼾', note: '' },
         { v: '14%', l: '夜醒后难再入睡', note: '' },
         { v: '7%', l: '无明显问题', note: '目标用户之外' }
+      ],
+      insights: [
+        { k: '32%', t: '入睡困难', d: '最大的一群人。他们不缺助眠内容，缺的是躺下之后不被打扰的七小时。' },
+        { k: '26%', t: '浅睡易醒', d: '频繁翻身打断皮肤修复窗口，与侧睡压迫叠加在同一张脸上。' },
+        { k: '93%', t: '有困扰', d: '把「无明显问题」的 7% 排除后，几乎所有人都是这张枕头的潜在对象。' }
       ] },
 
     { type: 'donut', title: '人们愿意为什么材质买单', note: '枕头材质偏好',
@@ -216,9 +226,9 @@ window.PROJECTS = [
         { src: 'assets/img/screens/sl-analytics-dark.webp', cap: '深色主题 · 睡眠分期' }
       ] },
 
-    { type: 'mock', src: 'assets/img/scene-pillow.webp',
-      cap: '适用场景 · 床头，灯带亮着，枕头是唯一还在工作的东西',
-      note: 'In context — Bedside',
+    { type: 'mock', src: 'assets/img/live-pillow.webp',
+      cap: '实机场景 · 侧睡时脸颊落进凹槽，第二天早上的压痕会浅一些',
+      note: 'In use — bedside at night',
       phones: ['assets/img/screens/sl-recovery.webp', 'assets/img/screens/sl-device.webp'] },
 
     { type: 'columns', title: '竞品：三条路线，都不完整',
@@ -260,7 +270,7 @@ window.PROJECTS = [
   year: '2026',
   theme: 'virtuwear',
   cover: 'assets/img/scene-virtuwear.webp',
-  coverAlt: '蓝幕摄影棚，投影出一个半透明的虚拟人形',
+  coverAlt: '暖灰墙前并排悬挂的三件服装，硬光投出长影',
   coverOverlay: [],
   intro: '把摄像头前的你，变成一个穿着真实布料、会跟着你动的数字人。',
   thesis: '线上买衣服缺的不是图片，是「穿在我身上」这件事本身。',
@@ -291,6 +301,11 @@ window.PROJECTS = [
         { v: '65%', l: '退货源于尺码不确定', note: '线上服装退货首要原因' },
         { v: '40%', l: '退货可被虚拟试衣降低', note: '品牌方预估' },
         { v: '5.2M', l: '两年内潜在月活', note: '实时试衣市场规模' }
+      ],
+      insights: [
+        { k: '65%', t: '退货源于尺码', d: '不是不好看，是不敢买。用户缺的不是图片，是「穿在我身上」这件事。' },
+        { k: '40%', t: '可被降低', d: '品牌方预估的降幅。哪怕只兑现一半，也足够支撑一次实时试衣的算力成本。' },
+        { k: '120ms', t: '延迟上限', d: '超过这个数，身体就会觉得画面在等人。这个数字比渲染精度更重要。' }
       ] },
 
     { type: 'text', no: '02', title: '失败：连续四次全紫屏',
@@ -317,15 +332,15 @@ window.PROJECTS = [
 
     { type: 'avatars', title: '服装与体型', note: '同一套管线，三种服装与不同体型的适配结果',
       items: [
-        { src: 'assets/img/avatar-1.webp', cap: '皮夹克 · 女 · CLO3D' },
-        { src: 'assets/img/avatar-3.webp', cap: '蓝长裙 · 女 · 布料垂坠' },
-        { src: 'assets/img/avatar-4.webp', cap: '机能外套 · 男 · 多层叠穿' }
+        { src: 'assets/img/vw-leather.webp', cap: '皮夹克 · 硬挺廓形，肩线不塌' },
+        { src: 'assets/img/vw-dress.webp', cap: '蓝长裙 · 垂坠与摆幅' },
+        { src: 'assets/img/vw-utility.webp', cap: '机能外套 · 多层叠穿' }
       ] },
 
-    { type: 'mock', src: 'assets/img/scene-virtuwear.webp',
-      cap: '适用场景 · 蓝幕棚内的实时演示，摄像头、屏幕、一个人',
-      note: 'In context — Live Capture',
-      phones: ['assets/img/avatar-1.webp', 'assets/img/avatar-3.webp'] },
+    { type: 'mock', src: 'assets/img/live-virtuwear.webp',
+      cap: '实机场景 · 摄像头前的实时捕捉，屏幕上是同一具身体的数字版',
+      note: 'In use — live capture',
+      phones: [] },
 
     { type: 'text', no: '03', title: '交互：三步之内必须穿上',
       body: [

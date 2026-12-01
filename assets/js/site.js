@@ -62,9 +62,7 @@
     var mm = String(d.getMinutes()).padStart(2, '0');
     var ss = String(d.getSeconds()).padStart(2, '0');
     clocks.forEach(function (el) {
-      el.textContent = el.classList.contains('hdr__time')
-        ? '杭州 ' + hh + ':' + mm
-        : hh + ':' + mm + ':' + ss + ' GMT+8';
+      el.textContent = hh + ':' + mm + ':' + ss;
     });
   }
   if (clocks.length) { paintClock(); window.setInterval(paintClock, 1000); }
@@ -112,7 +110,7 @@
   }
 
   /* ---------- 5. Header state (stuck / invert / hide) ---------- */
-  var hdr = $('[data-hdr]');
+  var hdr = $('[data-hdr]') || $('[data-bar]');
   var progress = $('[data-progress]');
   var inkSections = $$('[data-theme-watch]');
   var lastY = window.scrollY;
@@ -375,7 +373,7 @@
   var veil = document.createElement('div');
   veil.className = 'nav-veil';
   veil.setAttribute('aria-hidden', 'true');
-  veil.innerHTML = '<span>林沅 · Lin Yuan</span>';
+  veil.innerHTML = '<span>蒯义泉 · Yiquan Kuai</span>';
   document.body.appendChild(veil);
 
   document.addEventListener('click', function (e) {

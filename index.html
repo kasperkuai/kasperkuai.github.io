@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>蒯义泉 · 产品与 UI 设计 — 作品集</title>
-<meta name="description" content="蒯义泉，产品与 UI 设计。交互设计、服务设计与实时 3D。三个完整项目的调研、取舍与结果。">
+<title>蒯义泉 · 产品与交互设计 — 作品集</title>
+<meta name="description" content="蒯义泉，产品与交互设计。服装设计出身，做数字产品。三个完整项目的调研、取舍与结果，两段独立研究，以及一条从版房走到屏幕的时间线。">
 <meta name="theme-color" content="#f2ece1">
 <meta property="og:title" content="蒯义泉 · 作品集 2026">
-<meta property="og:description" content="细节即设计。为品牌与产品做有温度的数字体验。">
+<meta property="og:description" content="学的是服装设计，做的是数字产品。三个项目、两段研究、一条时间线。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kasperkuai.github.io/">
 <meta property="og:site_name" content="蒯义泉 · 作品集">
@@ -28,26 +28,27 @@
   } catch (e) {
     document.documentElement.classList.add('burn-pending');
   }
+  /* 语言在首帧前定下来，避免出现中英闪烁 */
+  try {
+    var lg = localStorage.getItem('yk.lang');
+    if (lg === 'en') { document.documentElement.lang = 'en'; document.documentElement.classList.add('lang-en'); }
+  } catch (e) {}
 })();
 </script>
 <link rel="stylesheet" href="assets/css/main.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/editorial.css">
 <link rel="stylesheet" href="assets/css/project.css">
-<link rel="stylesheet" href="assets/css/home.css">
+<link rel="stylesheet" href="assets/css/v3.css">
 <link rel="stylesheet" href="assets/css/burn.css">
 <noscript>
 <style>
   body.is-loading { overflow: auto; }
   .loader { display: none; }
   [data-reveal], .line__in { opacity: 1 !important; transform: none !important; clip-path: none !important; }
-  .hero [data-hero] { opacity: 1 !important; transform: none !important; }
   .cursor, .peek, .menu-btn { display: none !important; }
   .burn { display: none !important; }
-  .sheet__rules { clip-path: none !important; }
-  .sheet__fold { opacity: 1 !important; }
-  .sheet__margin { transform: none !important; }
-  .sheet__margin::before { opacity: 1 !important; }
+  .rail, .bar__prog { display: none !important; }
 </style>
 </noscript>
 </head>
@@ -152,7 +153,7 @@
 </div>
 
 <a class="skip" href="#work">跳到作品</a>
-<div class="progress" data-progress aria-hidden="true"></div>
+
 <div class="cursor" data-cursor aria-hidden="true">
   <div class="cursor__ring"><i class="cursor__disc"></i><span class="cursor__label">View</span></div>
   <svg class="cursor__tip" viewBox="0 0 20 21" aria-hidden="true" focusable="false">
@@ -161,587 +162,317 @@
 </div>
 <div class="peek" data-peek aria-hidden="true"><img alt="" data-peek-img></div>
 
-<header class="hdr" data-hdr>
-  <div class="hdr__inner wrap">
-    <a class="brand" href="index.html" aria-label="蒯义泉 首页">
-      <span class="brand__dot" aria-hidden="true"></span>
-      <span>蒯义泉</span>
-      <span class="brand__sub">Yiquan Kuai</span>
+<!-- ============ 顶部状态栏 ============ -->
+<header class="bar" data-bar>
+  <div class="bar__in">
+    <a class="bar__brand" href="index.html" aria-label="蒯义泉 首页">
+      <span class="bar__dot" aria-hidden="true"></span>
+      <span class="bar__name" data-i="meta.nameZh">蒯义泉</span>
+      <span class="bar__name-en i-en">Yiquan Kuai</span>
     </a>
-    <nav class="hdr__nav" aria-label="主导航">
-      <a href="#work" data-anchor>作品</a>
-      <a href="#about" data-anchor>关于</a>
-      <a href="#contact" data-anchor>联系</a>
-    </nav>
-    <div class="hdr__right">
-      <span class="hdr__status"><i class="pulse" aria-hidden="true"></i>可接新项目</span>
-      <span class="hdr__time" data-clock>武汉 --:--</span>
+
+    <nav class="bar__nav" aria-label="主导航" data-render="nav"></nav>
+
+    <div class="bar__right">
+      <a class="bar__now" href="#work" data-anchor aria-hidden="true" tabindex="-1">
+        <span class="bar__now-no" data-now-no>00</span>
+        <span class="bar__now-sep"></span>
+        <span class="bar__now-name" data-now-name>Index</span>
+      </a>
+
+      <button class="lang" type="button" data-lang-btn aria-label="Switch language">
+        <span class="lang__on">中</span><span class="lang__sep">/</span><span class="lang__off">EN</span>
+      </button>
+
       <button class="menu-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="menu" data-menu-btn><span></span></button>
     </div>
   </div>
+  <div class="bar__prog" aria-hidden="true"><i data-progress></i></div>
 </header>
 
+<!-- ============ 左侧滚动进度 ============ -->
+<nav class="rail" data-rail aria-label="章节进度"></nav>
+
 <div class="menu" id="menu" aria-hidden="true">
-  <nav class="menu__list" aria-label="移动端导航">
-    <a class="menu__link" href="#work" data-anchor>作品<span>01 / Work</span></a>
-    <a class="menu__link" href="#about" data-anchor>关于<span>02 / About</span></a>
-    <a class="menu__link" href="#contact" data-anchor>联系<span>03 / Contact</span></a>
-    <a class="menu__link" href="mailto:1952735321@qq.com">邮箱<span>@</span></a>
-  </nav>
+  <nav class="menu__list" aria-label="移动端导航" data-render="menu"></nav>
   <div class="menu__foot">
     <span class="micro">1952735321@qq.com</span>
-    <span class="micro">武汉 · 中国 · GMT+8</span>
-    <span class="micro">© 2026 蒯义泉</span>
+    <span class="micro i-zh">武汉 · 中国 · GMT+8</span>
+    <span class="micro i-en">Wuhan, China · GMT+8</span>
+    <span class="micro">© 2026 <span class="i-zh">蒯义泉</span><span class="i-en">Yiquan Kuai</span></span>
   </div>
 </div>
 
 <main>
+
   <!-- ============ 首屏 ============ -->
-  <section class="hero" id="hero">
-    <div class="sheet" aria-hidden="true">
-      <span class="sheet__wash"></span>
-      <span class="sheet__fold sheet__fold--a"></span>
-      <span class="sheet__fold sheet__fold--b"></span>
-      <span class="sheet__rules"></span>
-      <span class="sheet__margin"></span>
-      <span class="sheet__grain"></span>
-    </div>
-    <div class="wrap">
-      <div class="hero__meta" data-hero style="--i:0">
-        <span class="micro">作品集 / 2026 版</span>
-        <div class="hero__meta-right">
-          <span class="micro">武汉 30.59°N · 114.31°E</span>
-          <span class="micro">自 2023 年</span>
-        </div>
+  <section class="hv" id="hero" data-sec="00">
+    <div class="hv__grid" aria-hidden="true"></div>
+    <div class="wrap hv__in">
+      <div class="hv__top">
+        <span class="micro" data-i="hero.eyebrow">作品集 / 2026</span>
+        <span class="micro hv__side" data-i="hero.side">基于武汉 · 30.59°N 114.31°E</span>
       </div>
 
-      <div class="hero__main">
-        <div class="hero__lead">
-          <h1 class="hero__title" data-split aria-label="The details are the design.">
-            <span class="line line--tag">
-              <span class="line__in"><span class="t-tag">The</span><i class="t-tag-rule" aria-hidden="true"></i><span class="t-tag t-tag--end">Plate 01 / 2026</span></span>
-            </span>
-            <span class="line"><span class="line__in t-mega" data-bd="120">details</span></span>
-            <span class="line line--right"><span class="line__in" data-bd="420"><span class="t-pre">are the</span> <em class="t-em">design.</em></span></span>
-          </h1>
+      <h1 class="hv__name">
+        <span class="line"><span class="line__in" data-i="hero.name">蒯义泉</span></span>
+      </h1>
 
-          <p class="hero__cn" data-hero style="--i:4">
-            <span class="hero__cn-key" aria-hidden="true">↳</span>
-            从用户研究、交互流程到界面落地，一路做完。学的是服装设计，做的是数字产品 —— 关心人在陌生规则里，怎么不犯错。
-          </p>
-        </div>
-
-        <figure class="hero__art" data-hero style="--i:3" data-art>
-          <div class="hero__art-frame">
-            <img data-art-img src="assets/img/art-hero.webp" alt="织物、网格与一枚朱红圆：身体与界面的形式研究" width="1536" height="957" fetchpriority="high">
-            <span class="hero__art-dots" aria-hidden="true"></span>
-            <span class="hero__art-disc" aria-hidden="true"></span>
-            <span class="hero__art-tag">Plate 01<br>Axis of Body</span>
-          </div>
-          <figcaption class="hero__art-cap">
-            <span class="micro">Form Study · 织物与网格</span>
-            <span class="micro">Fig. 01</span>
-          </figcaption>
-        </figure>
+      <div class="hv__sub">
+        <span class="hv__sub-en" data-i="hero.nameSub">Yiquan Kuai</span>
+        <span class="hv__sub-rule" aria-hidden="true"></span>
+        <span class="hv__role" data-i="hero.role">产品与交互设计 · 实时 3D</span>
       </div>
 
-      <div class="hero__foot">
-        <p class="hero__intro" data-hero style="--i:5">
-          我是蒯义泉，武汉商学院服装与服饰设计专业在读。
-          做交互设计、产品设计与实时 3D。
+      <div class="hv__main">
+        <p class="hv__lead">
+          <span class="hv__lead-a" data-i="hero.lead">学的是服装设计，做的是数字产品。</span>
+          <em class="hv__lead-b" data-i="hero.leadEm">关心人在陌生规则里，怎么不犯错。</em>
         </p>
-        <div class="hero__facts" data-hero style="--i:6">
-          <div class="fact">
-            <div class="fact__num" data-count="3" data-pad="2">03</div>
-            <div class="fact__label micro">个项目作品</div>
-          </div>
-          <div class="fact">
-            <div class="fact__num" data-count="10" data-pad="2">10</div>
-            <div class="fact__label micro">项获奖荣誉</div>
-          </div>
-          <div class="fact">
-            <div class="fact__num" data-count="3" data-pad="2">03</div>
-            <div class="fact__label micro">段实习经历</div>
-          </div>
-        </div>
-        <a class="hero__scroll" href="#work" data-anchor data-hero style="--i:7">
-          <span class="micro">向下</span>
-          <span class="hero__scroll-rail" aria-hidden="true"><i></i></span>
+        <p class="hv__intro" data-i="hero.intro">武汉商学院服装与服饰设计 2023 级。从用户研究、信息架构到界面落地，一路做完 —— 版型是身体的界面，流程是行为的版式。</p>
+      </div>
+
+      <div class="hv__foot">
+        <dl class="hv__facts" data-render="facts"></dl>
+        <a class="hv__scroll" href="#work" data-anchor>
+          <span class="micro" data-i="hero.scroll">向下</span>
+          <span class="hv__scroll-rail" aria-hidden="true"><i></i></span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- ============ 滚动字带 ============ -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker__track">
-      <span class="ticker__item">Selected Work 2025—2026 <i></i> 交互设计 <i></i> 产品设计 <i></i> 服务设计 <i></i> 实时 3D <i></i> 武汉 · 中国 <i></i></span>
-      <span class="ticker__item">Selected Work 2025—2026 <i></i> 交互设计 <i></i> 产品设计 <i></i> 服务设计 <i></i> 实时 3D <i></i> 武汉 · 中国 <i></i></span>
-    </div>
-  </div>
-
   <!-- ============ 作品 ============ -->
-  <section class="sec work" id="work">
+  <section class="sec work" id="work" data-sec="01">
     <div class="wrap">
       <div class="label-row" data-reveal>
         <span class="micro label-row__idx">01</span>
         <span class="micro">Selected Work</span>
         <span class="label-row__spacer"></span>
-        <span class="micro">03 个项目 / 2025—2026</span>
+        <span class="micro" data-i="sections.work.meta">03 个项目 / 2025—2026</span>
       </div>
 
       <div class="sec__head" style="margin-top:1.6rem">
         <div>
           <h2 class="h1 cjk" data-reveal="lines">
-            <span class="line"><span class="line__in">精选作品</span></span>
+            <span class="line"><span class="line__in" data-i="sections.work.title">精选作品</span></span>
           </h2>
-          <p class="micro" style="margin-top:.9rem" data-reveal>点击任意项目，查看完整过程</p>
         </div>
-        <p class="sec__note" data-reveal>
-          每个项目都从一句判断开始，而不是从一张效果图开始。
-          下面三个案例，保留了过程中的取舍、失败和那些最后留下来的细节。
-        </p>
+        <p class="sec__note" data-reveal data-i="sections.work.note">每个项目都从一句判断开始……</p>
       </div>
 
-      <div class="work-grid">
-      <a class="wcard" href="case.html?p=culinary-connect" data-cursor="view" data-theme="culinary" data-reveal="img">
-        <div class="wcard__media">
-          <img class="wcard__scene" src="assets/img/scene-culinary.webp" alt="清晨茶餐厅的卡座，桌上放着奶茶与菠萝油" width="1536" height="957" loading="lazy" decoding="async">
-          <span class="wcard__tag">01 / UX</span>
-          <span class="wcard__idx">2025</span>
-          <span class="wcard__phones"><img src="assets/img/screens/hk-home.webp" alt="" width="804" height="1748" loading="lazy" decoding="async"><img src="assets/img/screens/hk-translate.webp" alt="" width="804" height="1748" loading="lazy" decoding="async"></span>
-        </div>
-        <div class="wcard__cap">
-          <div class="wcard__row">
-            <span class="wcard__name">茶餐厅点单</span>
-            <span class="wcard__go"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </div>
-          <span class="wcard__en">Culinary Connect</span>
-          <span class="wcard__meta">交互设计 / 服务设计 · 11 屏</span>
-        </div>
-      </a>
-
-      <a class="wcard" href="case.html?p=sleep-pillow" data-cursor="view" data-theme="pillow" data-reveal="img">
-        <div class="wcard__media">
-          <img class="wcard__scene" src="assets/img/scene-pillow.webp" alt="夜间卧室床头，薰衣草色灯带照着曲面枕头" width="1536" height="957" loading="lazy" decoding="async">
-          <span class="wcard__tag">02 / PRODUCT</span>
-          <span class="wcard__idx">2026</span>
-          <span class="wcard__phones"><img src="assets/img/screens/sl-recovery.webp" alt="" width="804" height="1748" loading="lazy" decoding="async"><img src="assets/img/screens/sl-device.webp" alt="" width="804" height="1748" loading="lazy" decoding="async"></span>
-        </div>
-        <div class="wcard__cap">
-          <div class="wcard__row">
-            <span class="wcard__name">智能睡眠美容枕</span>
-            <span class="wcard__go"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </div>
-          <span class="wcard__en">Smart Sleep Beauty Pillow</span>
-          <span class="wcard__meta">产品设计 / 服务系统 · 1:1 模型</span>
-        </div>
-      </a>
-
-      <a class="wcard" href="case.html?p=virtuwear" data-cursor="view" data-theme="virtuwear" data-reveal="img">
-        <div class="wcard__media">
-          <img class="wcard__scene" src="assets/img/scene-virtuwear.webp" alt="蓝幕摄影棚里投影出的半透明虚拟人形" width="1536" height="957" loading="lazy" decoding="async">
-          <span class="wcard__tag">03 / 3D</span>
-          <span class="wcard__idx">2026</span>
-          <span class="wcard__phones"><img src="assets/img/avatar-1.webp" alt="" width="483" height="562" loading="lazy" decoding="async"><img src="assets/img/avatar-2.webp" alt="" width="483" height="562" loading="lazy" decoding="async"></span>
-        </div>
-        <div class="wcard__cap">
-          <div class="wcard__row">
-            <span class="wcard__name">虚拟试衣</span>
-            <span class="wcard__go"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </div>
-          <span class="wcard__en">VIRTUWEAR</span>
-          <span class="wcard__meta">实时 3D / 交互系统 · 30fps</span>
-        </div>
-      </a>
-      </div>
+      <div class="work-grid" data-render="work"></div>
     </div>
   </section>
 
+  <!-- ============ 实践（翻转卡片） ============ -->
+  <section class="sec prac" id="practice" data-sec="02">
+    <span class="sec-num" aria-hidden="true" data-num>02</span>
+    <div class="wrap">
+      <div class="label-row" data-reveal>
+        <span class="micro label-row__idx">02</span>
+        <span class="micro">Practice</span>
+        <span class="label-row__spacer"></span>
+        <span class="micro" data-i="sections.practice.hint">点开卡片看背面</span>
+      </div>
+
+      <div class="proc__head">
+        <div>
+          <h2 class="h1 cjk" data-reveal="lines">
+            <span class="line"><span class="line__in" data-i="sections.practice.title">四个动作，反复用</span></span>
+          </h2>
+        </div>
+        <p class="sec__note" data-reveal data-i="sections.practice.note">这不是流程，是习惯……</p>
+      </div>
+
+      <div class="prac__grid" data-render="practice"></div>
+
+      <p class="prac__foot micro" data-reveal>
+        <span class="i-zh">翻转 = 每张卡片背面写着它如何被用坏过</span>
+        <span class="i-en">Flip = the back of each card records how it broke</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 项目经历 ============ -->
+  <section class="sec exp" id="experience" data-sec="03">
+    <div class="wrap">
+      <div class="label-row" data-reveal>
+        <span class="micro label-row__idx">03</span>
+        <span class="micro">Experience</span>
+        <span class="label-row__spacer"></span>
+        <span class="micro" data-i="sections.experience.meta">06 段经历</span>
+      </div>
+
+      <div class="proc__head">
+        <div>
+          <h2 class="h1 cjk" data-reveal="lines">
+            <span class="line"><span class="line__in" data-i="sections.experience.title">项目经历</span></span>
+          </h2>
+        </div>
+        <p class="sec__note" data-reveal data-i="sections.experience.note">倒序排列……</p>
+      </div>
+
+      <div class="exp__list" data-render="experience"></div>
+    </div>
+  </section>
+
+  <!-- ============ 独立科研 ============ -->
+  <section class="sec res is-ink" id="research" data-sec="04" data-theme-watch>
+    <span class="res__grid" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="label-row" data-reveal>
+        <span class="micro label-row__idx">04</span>
+        <span class="micro">Research</span>
+        <span class="label-row__spacer"></span>
+        <span class="micro" data-i="sections.research.meta">02 个课题</span>
+      </div>
+
+      <div class="proc__head">
+        <div>
+          <h2 class="h1 cjk" data-reveal="lines">
+            <span class="line"><span class="line__in" data-i="sections.research.title">独立科研经历</span></span>
+          </h2>
+        </div>
+        <p class="sec__note" data-reveal data-i="sections.research.note">没有人布置的题目……</p>
+      </div>
+
+      <div class="res__list" data-render="research"></div>
+    </div>
+  </section>
+
+  <!-- ============ 个人经历 · 时间线 ============ -->
+  <section class="sec tl" id="timeline" data-sec="05">
+    <div class="wrap">
+      <div class="label-row" data-reveal>
+        <span class="micro label-row__idx">05</span>
+        <span class="micro">Timeline</span>
+        <span class="label-row__spacer"></span>
+        <span class="micro" data-i="sections.timeline.meta">2023 — 2026</span>
+      </div>
+
+      <div class="proc__head">
+        <div>
+          <h2 class="h1 cjk" data-reveal="lines">
+            <span class="line"><span class="line__in" data-i="sections.timeline.title">个人经历</span></span>
+          </h2>
+        </div>
+        <p class="sec__note" data-reveal data-i="sections.timeline.note">一条线，从版房走到屏幕。</p>
+      </div>
+    </div>
+
+    <div class="tl__stage" data-tl-stage>
+      <div class="tl__finder" aria-hidden="true">
+        <span class="tl__corner tl__corner--tl"></span>
+        <span class="tl__corner tl__corner--tr"></span>
+        <span class="tl__corner tl__corner--bl"></span>
+        <span class="tl__corner tl__corner--br"></span>
+        <span class="tl__cross tl__cross--l"></span>
+        <span class="tl__cross tl__cross--r"></span>
+        <span class="tl__cross tl__cross--t"></span>
+        <span class="tl__cross tl__cross--b"></span>
+        <span class="tl__rec"><i></i>REC</span>
+        <span class="tl__count" data-tl-count>01 / 08</span>
+        <span class="tl__date" data-tl-date>2023.09</span>
+        <span class="tl__scale"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+
+      <div class="tl__viewport" data-tl-viewport>
+        <div class="tl__film" data-tl-film data-render="timeline"></div>
+      </div>
+
+      <span class="tl__hint micro" aria-hidden="true">
+        <span class="i-zh">滚动 · 胶片向后推移</span>
+        <span class="i-en">Scroll · the film pulls back</span>
+      </span>
+    </div>
+  </section>
 
   <!-- ============ 荣誉 ============ -->
-  <div class="clients" aria-label="获奖与荣誉">
+  <div class="clients" id="honors" data-sec="06" aria-label="获奖与荣誉">
     <div class="wrap clients__inner">
       <div class="clients__label">
         <span class="micro">Honors</span>
-        <span class="micro micro--fg">2024 — 2026</span>
+        <span class="micro micro--fg" data-i="sections.honors.meta">2024 — 2026</span>
       </div>
       <div class="clients__viewport">
-        <div class="clients__track">
-          <span class="client"><svg class="client__mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3v14"/></svg><span class="client__name">国家奖学金</span><span class="client__kind">1 次</span></span>
-          <span class="client"><svg class="client__mark" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="12"/><rect x="8" y="8" width="4" height="4"/></svg><span class="client__name">国家励志奖学金</span><span class="client__kind">2 次</span></span>
-          <span class="client"><svg class="client__mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15c0-6 5-11 14-12"/><path d="M3 15h14"/></svg><span class="client__name">校级专业奖学金</span><span class="client__kind">3 次</span></span>
-          <span class="client"><svg class="client__mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l7 14H3z"/></svg><span class="client__name">中国好创意设计大赛</span><span class="client__kind">全国二等奖</span></span>
-          <span class="client"><svg class="client__mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h9M3 14h14"/></svg><span class="client__name">数字媒体科技竞赛</span><span class="client__kind">全国二等奖</span></span>
-          <span class="client"><svg class="client__mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l7 4v8l-7 4-7-4V6z"/></svg><span class="client__name">未来设计师大赛</span><span class="client__kind">省级一等奖</span></span>
-          <span class="client"><svg class="client__mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8"/></svg><span class="client__name">蓝桥杯</span><span class="client__kind">省级三等奖</span></span>
-          <span class="client"><svg class="client__mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l7 7-7 7-7-7z"/><path d="M10 7l3 3-3 3-3-3z"/></svg><span class="client__name">澳门大学访学</span><span class="client__kind">2025</span></span>
-          <span class="client" aria-hidden="true"><svg class="client__mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3v14"/></svg><span class="client__name">国家奖学金</span><span class="client__kind">1 次</span></span>
-          <span class="client" aria-hidden="true"><svg class="client__mark" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="12"/><rect x="8" y="8" width="4" height="4"/></svg><span class="client__name">国家励志奖学金</span><span class="client__kind">2 次</span></span>
-          <span class="client" aria-hidden="true"><svg class="client__mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15c0-6 5-11 14-12"/><path d="M3 15h14"/></svg><span class="client__name">校级专业奖学金</span><span class="client__kind">3 次</span></span>
-          <span class="client" aria-hidden="true"><svg class="client__mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l7 14H3z"/></svg><span class="client__name">中国好创意设计大赛</span><span class="client__kind">全国二等奖</span></span>
-          <span class="client" aria-hidden="true"><svg class="client__mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h9M3 14h14"/></svg><span class="client__name">数字媒体科技竞赛</span><span class="client__kind">全国二等奖</span></span>
-          <span class="client" aria-hidden="true"><svg class="client__mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l7 4v8l-7 4-7-4V6z"/></svg><span class="client__name">未来设计师大赛</span><span class="client__kind">省级一等奖</span></span>
-          <span class="client" aria-hidden="true"><svg class="client__mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8"/></svg><span class="client__name">蓝桥杯</span><span class="client__kind">省级三等奖</span></span>
-          <span class="client" aria-hidden="true"><svg class="client__mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l7 7-7 7-7-7z"/><path d="M10 7l3 3-3 3-3-3z"/></svg><span class="client__name">澳门大学访学</span><span class="client__kind">2025</span></span>
-        </div>
+        <div class="clients__track" data-render="honors"></div>
       </div>
     </div>
   </div>
 
   <!-- ============ 关于 ============ -->
-  <section class="sec about is-ink" id="about" data-theme-watch>
+  <section class="sec about" id="about" data-sec="07">
     <div class="wrap">
       <div class="label-row" data-reveal>
-        <span class="micro label-row__idx">02</span>
+        <span class="micro label-row__idx">07</span>
         <span class="micro">About</span>
         <span class="label-row__spacer"></span>
-        <span class="micro">武汉 / 中国</span>
+        <span class="micro i-zh">武汉 / 中国</span>
+        <span class="micro i-en">Wuhan / China</span>
       </div>
 
       <div class="about__head" style="margin-top:clamp(2rem,4vw,3.4rem)">
         <h2 class="about__statement cjk" data-reveal="lines">
-          <span class="line"><span class="line__in">学的是服装，</span></span>
-          <span class="line"><span class="line__in" style="--d:120ms">做的是<em>界面</em>，都落在人身上。</span></span>
+          <span class="line"><span class="line__in" data-i="about.statement.0">学的是服装，</span></span>
+          <span class="line"><span class="line__in" style="--d:120ms" data-i="about.statement.1">做的是界面，都落在人身上。</span></span>
         </h2>
       </div>
 
       <div class="about__body">
-        <figure class="media about__portrait" data-reveal="img" data-para="0.05">
-          <img src="assets/img/art-about.webp" alt="同一组形式研究的近景：半透明织物压在金属网格上" width="1100" height="1100" loading="lazy" decoding="async">
-        </figure>
-
         <div class="about__text">
-          <p data-reveal>
-            2023 年进入武汉商学院读服装与服饰设计。大一下开始接触交互设计，慢慢发现做衣服和做界面
-            是同一件事：都在处理人和物之间的距离——版型是身体的界面，流程是行为的版式。
-          </p>
-          <p data-reveal style="--d:80ms">
-            做过 VR 虚拟试衣、智能睡眠枕、香港茶餐厅点餐 App。用 Figma 画流程，用 CLO3D 和 UE5
-            把衣服立起来，用 Python 和 MediaPipe 让身体动起来。这些<strong>不是三个方向</strong>，
-            而是同一条线上的三个点。
-          </p>
-          <p data-reveal style="--d:160ms">
-            现在想找产品 / UI 设计的实习。比起做一张好看的稿子，我更想搞清楚一个流程为什么
-            会卡住，以及能不能用更少的步骤让人做对。
-          </p>
+          <p data-reveal data-i="about.body.0"></p>
+          <p data-reveal style="--d:80ms" data-i="about.body.1"></p>
+          <p data-reveal style="--d:160ms" data-i="about.body.2"></p>
           <div class="about__sign" data-reveal>
             <span class="about__sign-line" aria-hidden="true"></span>
-            <span class="micro">蒯义泉 · 2026 年冬，武汉</span>
-          </div>
-        </div>
-
-        <dl class="stats">
-          <div data-reveal>
-            <dd class="stat__num" data-count="3">0</dd>
-            <dt class="micro">个项目作品</dt>
-          </div>
-          <div data-reveal style="--d:60ms">
-            <dd class="stat__num" data-count="10">0</dd>
-            <dt class="micro">项获奖荣誉</dt>
-          </div>
-          <div data-reveal style="--d:120ms">
-            <dd class="stat__num" data-count="3">0</dd>
-            <dt class="micro">段实习经历</dt>
-          </div>
-          <div data-reveal style="--d:180ms">
-            <dd class="stat__num" data-count="1">0</dd>
-            <dt class="micro">项国家级项目</dt>
-          </div>
-        </dl>
-      </div>
-
-      <div class="caps">
-        <div class="cap" data-reveal>
-          <span class="cap__idx">01</span>
-          <span class="cap__name">交互与界面设计</span>
-          <span class="cap__desc">用户研究、竞品分析、旅程地图、信息架构，一直到低高保真原型与 UI。重点是把流程理顺，而不是把页面画满。</span>
-          <span class="cap__tag">UX / UI</span>
-        </div>
-        <div class="cap" data-reveal>
-          <span class="cap__idx">02</span>
-          <span class="cap__name">产品与服务系统</span>
-          <span class="cap__desc">从功能架构、材料选型到服务蓝图，把一件硬件和它背后的流程一起定义清楚。</span>
-          <span class="cap__tag">Product</span>
-        </div>
-        <div class="cap" data-reveal>
-          <span class="cap__idx">03</span>
-          <span class="cap__name">3D 与实时交互</span>
-          <span class="cap__desc">CLO3D 建模、UE5 实时渲染、姿态识别驱动骨骼。让布料和身体在屏幕上真的动起来。</span>
-          <span class="cap__tag">3D / Real-time</span>
-        </div>
-        <div class="cap" data-reveal>
-          <span class="cap__idx">04</span>
-          <span class="cap__name">视觉与 AIGC 内容</span>
-          <span class="cap__desc">三维渲染、数字视觉、视频剪辑与 AIGC 辅助创作。工具在变，判断力不会变。</span>
-          <span class="cap__tag">Visual</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 流程 ============ -->
-  <section class="sec proc grid-paper" id="process">
-    <span class="sec-num" aria-hidden="true" data-num>03</span>
-    <div class="wrap">
-      <div class="label-row" data-reveal>
-        <span class="micro label-row__idx">03</span>
-        <span class="micro">Process</span>
-        <span class="label-row__spacer"></span>
-      </div>
-
-      <div class="proc__head">
-        <div>
-          <h2 class="h1 cjk" data-reveal="lines">
-            <span class="line"><span class="line__in">四个阶段，</span></span>
-            <span class="line"><span class="line__in serif-it" style="--d:110ms">没有跳步。</span></span>
-          </h2>
-          <div class="sec__lead" data-reveal>
-            <svg class="star star--lg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>
-            <span class="micro">平均 6—10 周 · 每个阶段都有一次对外的判断</span>
-          </div>
-        </div>
-        <p class="sec__note" data-reveal>
-          流程写得清楚，是为了让你知道钱花在哪一段。
-          每一步都会留下可以看的东西，而不是等到最后才第一次见到设计。
-        </p>
-      </div>
-
-      <div class="proc__grid">
-        <article class="proc__card has-ticks tilt" data-tilt data-reveal>
-          <span class="proc__num">01</span>
-          <h3 class="proc__title">对话与判断</h3>
-          <p class="proc__desc">先花两小时把问题问对：谁在用、在哪用、现在的阻碍是什么。这一步通常比后面的设计更影响结果。</p>
-          <div class="proc__list"><span>需求梳理</span><span>竞品</span><span>目标</span></div>
-        </article>
-
-        <article class="proc__card has-ticks tilt" data-tilt data-reveal style="--d:80ms">
-          <span class="proc__num">02</span>
-          <h3 class="proc__title">方向与取舍</h3>
-          <p class="proc__desc">两到三个方向，每个都能独立成立。我们一起看得失，然后只留一个——留下来的那个通常是最好解释的那个。</p>
-          <div class="proc__list"><span>情绪板</span><span>版式</span><span>原型</span></div>
-        </article>
-
-        <article class="proc__card has-ticks tilt" data-tilt data-reveal style="--d:160ms">
-          <span class="proc__num">03</span>
-          <h3 class="proc__title">制作与打磨</h3>
-          <p class="proc__desc">设计和代码同时推进，避免"设计稿很对、上线后走形"。行距、缓动、加载前的第一帧都在这一段定下来。</p>
-          <div class="proc__list"><span>视觉</span><span>前端</span><span>动效</span></div>
-        </article>
-
-        <article class="proc__card has-ticks tilt" data-tilt data-reveal style="--d:240ms">
-          <span class="proc__num">04</span>
-          <h3 class="proc__title">上线与交接</h3>
-          <p class="proc__desc">交出去之后，你的团队要能自己接着改。所以最后交付的是规范、组件和一份写清楚的说明，不只是一堆文件。</p>
-          <div class="proc__list"><span>规范</span><span>文档</span><span>复盘</span></div>
-        </article>
-      </div>
-
-      <div class="proc__arrow" data-draw>
-        <svg width="132" height="30" viewBox="0 0 132 30" fill="none" aria-hidden="true">
-          <path d="M2 21c18-14 42-17 66-13 14 2 26 8 34 15" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-          <path d="M96 12l7 12-14 2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span class="micro">从你的第一封邮件开始</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 引言 ============ -->
-  <section class="quote">
-    <div class="wrap">
-      <div class="quote__inner">
-        <p class="quote__text" data-reveal="lines">
-          <span class="line"><span class="line__in"><span class="quote__mark">“</span>好的设计不是被看见，</span></span>
-          <span class="line"><span class="line__in" style="--d:110ms">是使用时，感觉不到任何阻碍。<span class="quote__mark">”</span></span></span>
-        </p>
-        <div class="quote__by" data-reveal>
-          <div class="quote__avatars" aria-hidden="true"><span>陈</span><span>周</span><span>李</span></div>
-          <span class="micro">三位合作方的共识 · 2025</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 笔记 ============ -->
-  <section class="sec journal" id="journal">
-    <span class="sec-num" aria-hidden="true" data-num>04</span>
-    <div class="wrap">
-      <div class="label-row" data-reveal>
-        <span class="micro label-row__idx">04</span>
-        <span class="micro">Notes</span>
-        <span class="label-row__spacer"></span>
-      </div>
-
-      <div class="proc__head">
-        <div>
-          <h2 class="h1 cjk" data-reveal="lines">
-            <span class="line"><span class="line__in">写下来的</span></span>
-            <span class="line"><span class="line__in serif-it" style="--d:110ms">才算想过。</span></span>
-          </h2>
-        </div>
-        <p class="sec__note" data-reveal>
-          项目之外的一些笔记：方法、踩过的坑、以及那些不值得单独发一篇文章的观察。
-        </p>
-      </div>
-
-      <div class="jrn__grid">
-        <a class="jrn__card" href="#" data-reveal data-tilt data-cursor="view">
-          <figure class="media jrn__media">
-            <img src="assets/img/note-01.webp" alt="硬光下的一叠未装订书帖，页缝透光，旁边斜靠一块朱红圆盘" width="1200" height="900" loading="lazy" decoding="async">
-            <span class="media__tag">Note 01</span>
-          </figure>
-          <div class="jrn__cat"><span class="micro">排版</span><span class="micro">·</span><span class="micro">6 分钟</span></div>
-          <h3 class="jrn__title">行距是最便宜的设计手段</h3>
-          <div class="jrn__meta">
-            <span class="micro">2026.03</span>
-            <span class="jrn__more micro">阅读 ↗</span>
-          </div>
-        </a>
-
-        <a class="jrn__card" href="#" data-reveal style="--d:90ms" data-tilt data-cursor="view">
-          <figure class="media jrn__media">
-            <img src="assets/img/note-02.webp" alt="一枚钢摆锤悬在细线上，半透明纸带划出摆动的轨迹，墙上一块朱红圆盘" width="1200" height="900" loading="lazy" decoding="async">
-            <span class="media__tag">Note 02</span>
-          </figure>
-          <div class="jrn__cat"><span class="micro">动效</span><span class="micro">·</span><span class="micro">8 分钟</span></div>
-          <h3 class="jrn__title">缓动曲线不该有第五条</h3>
-          <div class="jrn__meta">
-            <span class="micro">2026.01</span>
-            <span class="jrn__more micro">阅读 ↗</span>
-          </div>
-        </a>
-
-        <a class="jrn__card" href="#" data-reveal style="--d:180ms" data-tilt data-cursor="view">
-          <figure class="media jrn__media">
-            <img src="assets/img/note-03.webp" alt="两只相同的白色纸盒并排立着，其中一只转开了三十度，中间夹一根朱红圆柱" width="1200" height="900" loading="lazy" decoding="async">
-            <span class="media__tag">Note 03</span>
-          </figure>
-          <div class="jrn__cat"><span class="micro">协作</span><span class="micro">·</span><span class="micro">5 分钟</span></div>
-          <h3 class="jrn__title">为什么我坚持先给两版方案</h3>
-          <div class="jrn__meta">
-            <span class="micro">2025.11</span>
-            <span class="jrn__more micro">阅读 ↗</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 问答 ============ -->
-  <section class="sec faq" id="faq">
-    <span class="sec-num" aria-hidden="true" data-num>05</span>
-    <div class="wrap">
-      <div class="label-row" data-reveal>
-        <span class="micro label-row__idx">05</span>
-        <span class="micro">FAQ</span>
-        <span class="label-row__spacer"></span>
-      </div>
-
-      <div class="proc__head">
-        <div>
-          <h2 class="h1 cjk" data-reveal="lines">
-            <span class="line"><span class="line__in">先把这些</span></span>
-            <span class="line"><span class="line__in serif-it" style="--d:110ms">说清楚。</span></span>
-          </h2>
-          <div class="sec__lead" data-reveal>
-            <span class="stamp"><i></i>Open 2026</span>
-            <span class="micro">还有别的，直接发邮件问</span>
+            <span class="micro" data-i="about.sign"></span>
           </div>
         </div>
       </div>
 
-      <div class="faq__list">
-        <div class="faq__item is-open">
-          <button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-a1">
-            <span class="faq__idx">01</span>
-            <span class="faq__title">一个项目通常要多久？</span>
-            <span class="faq__sign" aria-hidden="true"></span>
-          </button>
-          <div class="faq__panel" id="faq-a1" role="region">
-            <div><p class="faq__a">单个网站从立项到上线，通常 6—10 周；品牌识别 8—12 周。范围越小越可控，所以我一般建议先做一个完整的闭环，再谈扩展。急件可以压缩，但要接受同时减少方向数量。</p></div>
-          </div>
-        </div>
-
-        <div class="faq__item">
-          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a2">
-            <span class="faq__idx">02</span>
-            <span class="faq__title">怎么报价，可以只做其中一段吗？</span>
-            <span class="faq__sign" aria-hidden="true"></span>
-          </button>
-          <div class="faq__panel" id="faq-a2" role="region">
-            <div><p class="faq__a">按阶段报价：判断与方向、制作与上线可以分开计算。也可以只做设计不定制开发，或者只做前端实现——前提是设计稿已经相对确定。报价里会写清楚交付物数量与修改轮次，不做无限次调整。</p></div>
-          </div>
-        </div>
-
-        <div class="faq__item">
-          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a3">
-            <span class="faq__idx">03</span>
-            <span class="faq__title">和团队怎么协作？需要开会吗？</span>
-            <span class="faq__sign" aria-hidden="true"></span>
-          </button>
-          <div class="faq__panel" id="faq-a3" role="region">
-            <div><p class="faq__a">通常直接对接创始人或产品负责人，每周一次 30 分钟的同步，其余用文档和录屏推进。这样能把会议压到最少，又不至于让你在两周里不知道进展。重要节点我会主动约一次决策会。</p></div>
-          </div>
-        </div>
-
-        <div class="faq__item">
-          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a4">
-            <span class="faq__idx">04</span>
-            <span class="faq__title">上线之后还管吗？</span>
-            <span class="faq__sign" aria-hidden="true"></span>
-          </button>
-          <div class="faq__panel" id="faq-a4" role="region">
-            <div><p class="faq__a">交付后含 30 天的问题修复，不额外收费。之后可以按次或按月做小步迭代——大多数客户是每季度集中改一轮，比一次性大改更省钱，也更少出问题。</p></div>
-          </div>
-        </div>
-      </div>
+      <div class="caps" data-render="caps"></div>
     </div>
   </section>
 
   <!-- ============ 联系 ============ -->
-  <section class="sec contact is-ink" id="contact" data-theme-watch>
+  <section class="sec contact is-ink" id="contact" data-sec="08" data-theme-watch>
     <div class="wrap">
       <div class="contact__top" data-reveal>
-        <span class="micro"><span style="color:var(--accent)">06</span> — Contact</span>
-        <span class="micro">通常在 24 小时内回复</span>
+        <span class="micro"><span style="color:var(--accent)">08</span> — Contact</span>
+        <span class="micro" data-i="contact.lead">不一定是项目……</span>
       </div>
 
       <h2 class="contact__title" data-reveal="lines">
-        <span class="line"><span class="line__in">有项目想聊？</span></span>
-        <span class="line"><span class="line__in serif-it" style="--d:120ms">Say hello.</span></span>
+        <span class="line"><span class="line__in" data-i="contact.title.0">说说话。</span></span>
+        <span class="line"><span class="line__in serif-it" style="--d:120ms" data-i="contact.title.1">Say hello.</span></span>
       </h2>
 
       <div class="contact__mailwrap" data-reveal>
         <a class="contact__mail" href="mailto:1952735321@qq.com">1952735321@qq.com</a>
         <button class="btn copy-btn" type="button" data-copy="1952735321@qq.com" aria-label="复制邮箱地址">
-          <span class="copy-btn__label">复制邮箱</span>
+          <span class="copy-btn__label" data-i="ui.copy">复制邮箱</span>
           <span class="copy-btn__done" aria-hidden="true">已复制 ✓</span>
         </button>
       </div>
 
-      <div class="contact__grid">
-        <div class="contact__col" data-reveal>
-          <span class="micro">社交媒体</span>
-          <a class="link" href="#" aria-label="站酷（待补链接）">站酷</a>
-          <a class="link" href="#" aria-label="小红书（占位链接）">小红书</a>
-          <a class="link" href="#" aria-label="GitHub（待补链接）">GitHub</a>
-        </div>
-        <div class="contact__col" data-reveal style="--d:60ms">
-          <span class="micro">当前状态</span>
-          <span class="contact__val">2026 年春季起可实习</span>
-          <span class="micro">可实习 3 个月以上，接受远程</span>
-        </div>
-        <div class="contact__col" data-reveal style="--d:120ms">
-          <span class="micro">地点</span>
-          <span class="contact__val">武汉 · 中国</span>
-          <span class="micro">可接受远程协作</span>
-        </div>
-        <div class="contact__col" data-reveal style="--d:180ms">
-          <span class="micro">本地时间</span>
-          <span class="micro contact__val contact__val--mono" data-clock>--:--</span>
-          <a class="link" href="#top" data-anchor>回到顶部 ↑</a>
-        </div>
+      <div class="contact__grid" data-render="contactCols"></div>
+    </div>
+
+    <!-- 武汉 · 地图动效 -->
+    <div class="map" data-map>
+      <div class="map__stage">
+        <canvas class="map__cv" data-map-canvas aria-hidden="true"></canvas>
+        <div class="map__ring" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="map__pin" aria-hidden="true"><span></span></div>
+        <span class="map__label">
+          <b data-i="contact.map.place">武汉</b>
+          <i data-i="contact.map.coord">30.59°N / 114.31°E</i>
+        </span>
+      </div>
+      <div class="map__foot">
+        <span class="micro" data-i="contact.map.label">我在这里</span>
+        <span class="micro">Wuhan, Hubei · GMT+8</span>
       </div>
     </div>
   </section>
@@ -750,23 +481,27 @@
 <footer class="ftr is-ink">
   <div class="wrap ftr__inner">
     <div class="ftr__left">
-      <span class="micro">© 2026 蒯义泉 · Yiquan Kuai</span>
-      <span class="micro">保留所有权利</span>
+      <span class="micro" data-i="footer.left">© 2026 蒯义泉 · Yiquan Kuai</span>
+      <span class="micro" data-i="footer.built">手写 HTML / CSS / JS · 无框架</span>
     </div>
-    <div class="ftr__left">
-      <span class="micro">手写 HTML / CSS / JS · 无框架 · 100KB 以内</span>
-      <a class="ftr__top" href="#top" data-anchor>顶部
+    <div class="ftr__left ftr__right">
+      <span class="micro" data-ftr-now>00 / 09</span>
+      <a class="ftr__top" href="#top" data-anchor>
+        <span data-i="footer.top">顶部</span>
         <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 10V2M2.5 5.5L6 2l3.5 3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </div>
   </div>
 </footer>
 
+<script src="assets/js/content.js"></script>
 <script src="assets/js/projects.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/v3.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/components.js"></script>
 <script src="assets/js/editorial.js"></script>
-<script src="assets/js/home.js"></script>
+<script src="assets/js/map.js"></script>
 <script src="assets/js/burn.js"></script>
 <script>
 /* 兜底：burn.js 若没跑起来，4 秒后撤掉遮罩，页面不能被一张纸锁死 */

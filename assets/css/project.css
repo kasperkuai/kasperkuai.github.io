@@ -640,3 +640,46 @@
   .wcard__media > img.wcard__scene,
   .pf-phone, .wcard__phones img { transition: none !important; }
 }
+
+/* ---------- 16. 作品卡：动效演示角标 + hover 微动 ---------- */
+.wcard__motion {
+  position: absolute;
+  left: .9rem;
+  bottom: .9rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-family: var(--mono);
+  font-size: .5625rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: .32rem .58rem;
+  border: 1px solid rgba(242, 236, 225, .42);
+  border-radius: 100px;
+  color: #f2ece1;
+  background: rgba(20, 18, 13, .34);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .45s var(--ease-out), transform .45s var(--ease-out);
+}
+.wcard__motion i {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--pf);
+  animation: wcardPulse 2.2s ease-out infinite;
+}
+@keyframes wcardPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(242, 236, 225, .45); }
+  70%  { box-shadow: 0 0 0 6px rgba(242, 236, 225, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(242, 236, 225, 0); }
+}
+.wcard:hover .wcard__motion,
+.wcard:focus-visible .wcard__motion { opacity: 1; transform: none; }
+@media (hover: none) { .wcard__motion { opacity: .82; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .wcard__motion { opacity: .82; transform: none; }
+  .wcard__motion i { animation: none; }
+}

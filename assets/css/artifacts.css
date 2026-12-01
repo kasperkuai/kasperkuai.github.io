@@ -1084,6 +1084,7 @@ body.has-3d .hero__poster { opacity: 0; }
   .brand__sub { display: none; }
   .nav__right > .nav__link { display: none; }
   .nav__in { height: 60px; gap: .6rem; }
+  .cur, .cur-dot { display: none; }
   .hero { padding-top: 84px; }
   .hero__canvas { display: none; }
   .hero__poster { opacity: .42; background-position: 62% 28%; }
@@ -1250,4 +1251,37 @@ body.lang-zh .mono { letter-spacing: .08em; }
 @media (max-width: 768px) {
   .works.is-list .pcard { grid-template-columns: 3rem minmax(0, 1fr); }
   .works.is-list .pcard__cat { grid-column: 2; text-align: left; }
+}
+
+/* ---------------- work toolbar: filters + view switch ---------------- */
+.wbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+.filters { display: flex; flex-wrap: wrap; gap: .4rem; min-width: 0; }
+.views { display: flex; gap: .4rem; align-items: center; }
+.filters .btn,
+.views .btn { padding: .5rem .7rem; }
+
+/* 移动端：筛选改为单行横向滚动，避免 6 个按钮把首屏内容推到第二屏 */
+@media (max-width: 768px) {
+  .wbar { gap: .75rem; }
+  .filters { flex-wrap: wrap; width: 100%; }
+  .filters .btn {
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+    padding: .42rem .6rem;
+    font-size: .625rem;
+    letter-spacing: .12em;
+  }
+  .views { width: auto; }
+  .views .btn { flex: 0 0 auto; width: auto; padding: .42rem .7rem; font-size: .625rem; }
 }

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiments — KASPER® Digital Artifacts</title>
+<meta name="description" content="An archive of self-initiated studies in generative graphics, pose tracking, material and typography.">
+<link rel="canonical" href="https://kasperkuai.github.io/experiments.html">
+<link rel="alternate" hreflang="en" href="https://kasperkuai.github.io/experiments.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://kasperkuai.github.io/experiments.html?lang=zh">
+<meta name="theme-color" content="#090A0B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KASPER® / Digital Artifacts">
+<meta property="og:title" content="Experiments — KASPER® Digital Artifacts">
+<meta property="og:description" content="An archive of self-initiated studies in generative graphics, pose tracking, material and typography.">
+<meta property="og:image" content="https://kasperkuai.github.io/assets/img/art-hero-3d.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090A0B'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23C7FF4D' stroke-width='1.2'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23F2F1ED'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/artifacts.css">
+
+</head>
+<body data-page="experiments">
+<div class="loader" data-loader aria-hidden="true">
+  <div class="loader__in">
+    <div class="loader__mark">KASPER<sup>®</sup></div>
+    <div class="loader__bar"><i data-lbar></i></div>
+    <div class="mono">DIGITAL ARTIFACTS</div>
+  </div>
+</div>
+<div class="veil" data-veil aria-hidden="true"></div>
+<div class="progress" data-progress aria-hidden="true"></div>
+<div class="cur" data-cur aria-hidden="true"></div>
+<div class="cur-dot" data-curdot aria-hidden="true"></div>
+
+<header class="nav" data-nav>
+  <div class="nav__in">
+    <a class="brand" href="index.html" aria-label="KASPER — home">
+      KASPER<sup>®</sup><span class="brand__sub">Digital Artifacts</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a class="nav__link" data-nav-item="work" href="work.html" data-t="nav.work">Work</a>
+      <a class="nav__link" data-nav-item="ai-lab" href="ai-lab.html" data-t="nav.lab">AI Lab</a>
+      <a class="nav__link" data-nav-item="experiments" href="experiments.html" data-t="nav.exp">Experiments</a>
+      <a class="nav__link" data-nav-item="research" href="research.html" data-t="nav.research">Research</a>
+      <a class="nav__link" data-nav-item="about" href="about.html" data-t="nav.about">About</a>
+    </nav>
+    <div class="nav__right">
+      <a class="nav__link" data-nav-item="resume" href="resume.html" data-t="nav.resume">Resume</a>
+      <a class="nav__cta" href="contact.html" data-t="nav.contact">Contact</a>
+      <button class="langbtn" type="button" data-lang aria-label="Switch language">
+        <b>EN</b><i>/</i><span>中文</span>
+      </button>
+      <button class="burger" type="button" data-burger aria-label="Menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" data-menu aria-hidden="true">
+  <nav class="menu__list" aria-label="Mobile">
+    <a class="menu__a" href="work.html"><span>01</span><span data-t="nav.work">Work</span></a>
+    <a class="menu__a" href="ai-lab.html"><span>02</span><span data-t="nav.lab">AI Lab</span></a>
+    <a class="menu__a" href="experiments.html"><span>03</span><span data-t="nav.exp">Experiments</span></a>
+    <a class="menu__a" href="research.html"><span>04</span><span data-t="nav.research">Research</span></a>
+    <a class="menu__a" href="about.html"><span>05</span><span data-t="nav.about">About</span></a>
+    <a class="menu__a" href="contact.html"><span>06</span><span data-t="nav.contact">Contact</span></a>
+  </nav>
+  <div class="menu__foot">
+    <a class="mono" href="resume.html" data-t="nav.resume">Resume</a>
+    <a class="mono" href="mailto:1952735321@qq.com">1952735321@qq.com</a>
+    <a class="mono" href="https://github.com/kasperkuai" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <button class="langbtn" type="button" data-lang><b>EN</b><i>/</i><span>中文</span></button>
+  </div>
+</div>
+
+<main id="top">
+<header class="phead wrap">
+  <p class="mono" data-t="exp.kicker">EXPERIMENTS / BEYOND THE INTERFACE</p>
+  <h1 class="phead__t" style="margin-top:1.4rem"><span class="mask"><span data-t="exp.t1">SMALL TESTS,</span></span><span class="mask"><span><em data-t="exp.t2">HONEST RESULTS.</em></span></span></h1>
+  <div class="phead__meta">
+    <p class="phead__lead" data-t="exp.lead">An archive of self-initiated studies made between projects. Each one exists to answer a narrow technical or visual question — not to look good in a grid, though that is a side effect.</p>
+    <p class="mono">08 STUDIES / SELF-INITIATED</p>
+  </div>
+</header>
+
+<section class="wrap" style="padding-bottom:clamp(4rem,10vh,8rem)">
+  <div class="exps">
+  <article class="exp " data-rv>
+  <span class="exp__idx">EX-01</span>
+  <div class="exp__fig"><img src="assets/img/art-hero-3d.webp" alt="LIQUID CHROME STUDY" width="1200" height="900" loading="lazy" decoding="async"></div>
+  <div class="exp__body">
+    <h3 class="exp__t" data-t="e1.t">LIQUID CHROME STUDY</h3>
+    <p class="exp__m" data-t="e1.m">THREE.JS / PBR MATERIAL / 2026</p>
+  </div>
+</article>
+  <article class="exp " data-rv>
+  <span class="exp__idx">EX-02</span>
+  <div class="exp__fig"><img src="assets/img/note-01.webp" alt="KINETIC TYPE — MASK REVEAL" width="1200" height="900" loading="lazy" decoding="async"></div>
+  <div class="exp__body">
+    <h3 class="exp__t" data-t="e2.t">KINETIC TYPE — MASK REVEAL</h3>
+    <p class="exp__m" data-t="e2.m">CSS / TYPE / 2026</p>
+  </div>
+</article>
+  <article class="exp " data-rv>
+  <span class="exp__idx">EX-03</span>
+  <div class="exp__fig"><img src="assets/img/live-virtuwear.webp" alt="POSE SKELETON OVERLAY" width="1200" height="900" loading="lazy" decoding="async"></div>
+  <div class="exp__body">
+    <h3 class="exp__t" data-t="e3.t">POSE SKELETON OVERLAY</h3>
+    <p class="exp__m" data-t="e3.m">MEDIAPIPE / 13 LANDMARKS</p>
+  </div>
+</article>
+  <article class="exp " data-rv>
+  <span class="exp__idx">EX-04</span>
+  <div class="exp__fig"><img src="assets/img/note-03.webp" alt="PATTERN GRID GENERATOR" width="1200" height="900" loading="lazy" decoding="async"></div>
+  <div class="exp__body">
+    <h3 class="exp__t" data-t="e4.t">PATTERN GRID GENERATOR</h3>
+    <p class="exp__m" data-t="e4.m">CANVAS / PROCEDURAL</p>
+  </div>
+</article>
+  <article class="exp " data-rv>
+  <span class="exp__idx">EX-05</span>
+  <div class="exp__fig"><img src="assets/img/vw-utility.webp" alt="GARMENT MATERIAL TESTS" width="1200" height="900" loading="lazy" decoding="async"></div>
+  <div class="exp__body">
+    <h3 class="exp__t" data-t="e5.t">GARMENT MATERIAL TESTS</h3>
+    <p class="exp__m" data-t="e5.m">CLO3D / FABRIC PHYSICS</p>
+  </div>
+</article>
+  <article class="exp " data-rv>
+  <span class="exp__idx">EX-06</span>
+  <div class="exp__fig"><img src="assets/img/screens/sl-analytics-dark.webp" alt="NIGHT INTERFACE — DARK UI" width="1200" height="900" loading="lazy" decoding="async"></div>
+  <div class="exp__body">
+    <h3 class="exp__t" data-t="e6.t">NIGHT INTERFACE — DARK UI</h3>
+    <p class="exp__m" data-t="e6.m">UI / CONTRAST TEST</p>
+  </div>
+</article>
+  <article class="exp " data-rv>
+  <span class="exp__idx">EX-07</span>
+  <div class="exp__fig"><img src="assets/img/scene-culinary.webp" alt="CHA CHAAN TENG SIGNAGE" width="1200" height="900" loading="lazy" decoding="async"></div>
+  <div class="exp__body">
+    <h3 class="exp__t" data-t="e7.t">CHA CHAAN TENG SIGNAGE</h3>
+    <p class="exp__m" data-t="e7.m">VISUAL RESEARCH / 2025</p>
+  </div>
+</article>
+  <article class="exp " data-rv>
+  <span class="exp__idx">EX-08</span>
+  <div class="exp__fig"><img src="assets/img/note-02.webp" alt="PENDULUM TRACE" width="1200" height="900" loading="lazy" decoding="async"></div>
+  <div class="exp__body">
+    <h3 class="exp__t" data-t="e8.t">PENDULUM TRACE</h3>
+    <p class="exp__m" data-t="e8.m">MOTION STUDY / 2026</p>
+  </div>
+</article>
+  </div>
+</section>
+</main>
+
+<footer class="foot wrap">
+  <div class="foot__cta">
+    <h2 class="foot__t" data-t="foot.cta">HAVE AN IDEA?<br>LET'S BUILD SOMETHING MEANINGFUL.</h2>
+    <a class="btn btn--acid" href="contact.html"><span data-t="foot.btn">Start a conversation</span>
+      <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6" stroke="currentColor" stroke-width="1.5"/></svg>
+    </a>
+  </div>
+  <div class="foot__grid">
+    <div class="foot__col">
+      <h4 data-t="foot.index">Index</h4>
+      <a href="work.html" data-t="nav.work">Work</a>
+      <a href="ai-lab.html" data-t="nav.lab">AI Lab</a>
+      <a href="experiments.html" data-t="nav.exp">Experiments</a>
+      <a href="research.html" data-t="nav.research">Research</a>
+    </div>
+    <div class="foot__col">
+      <h4 data-t="foot.info">Info</h4>
+      <a href="about.html" data-t="nav.about">About</a>
+      <a href="resume.html" data-t="nav.resume">Resume</a>
+      <a href="contact.html" data-t="nav.contact">Contact</a>
+      <a href="assets/cv/Yiquan-Kuai-CV.pdf" download data-t="foot.cv">Download CV</a>
+    </div>
+    <div class="foot__col">
+      <h4 data-t="foot.connect">Connect</h4>
+      <a href="mailto:1952735321@qq.com">1952735321@qq.com</a>
+      <a href="https://github.com/kasperkuai" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://kasperkuai.github.io" target="_blank" rel="noopener noreferrer">Live site ↗</a>
+    </div>
+    <div class="foot__col">
+      <h4 data-t="foot.status">Status</h4>
+      <a href="contact.html" data-t="foot.avail">Open to internships &amp; collaborations</a>
+      <span class="mono" style="display:block;padding-top:.35rem">Wuhan, CN · 30.59°N</span>
+      <span class="mono" style="display:block">2026 Edition</span>
+    </div>
+  </div>
+  <div class="foot__mark" aria-hidden="true">KASPER®</div>
+  <div class="foot__base">
+    <span class="mono">© 2026 KASPER® — DIGITAL ARTIFACTS</span>
+    <span class="mono" data-t="foot.built">HAND-BUILT HTML / CSS / JS</span>
+    <a class="mono" href="#top" data-t="foot.top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script defer src="assets/js/data.js"></script>
+<script defer src="assets/js/site.js"></script>
+
+</body>
+</html>

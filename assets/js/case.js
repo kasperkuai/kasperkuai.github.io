@@ -24,7 +24,7 @@
   var desc = document.querySelector('meta[name="description"]');
   if (desc) desc.setAttribute('content', p.intro);
 
-  set('[data-c="counter"]', '项目 ' + p.index + ' / 06');
+  set('[data-c="counter"]', '项目 ' + p.index + ' / 03');
   set('[data-c="name"]', p.name);
   set('[data-c="intro"]', p.intro);
   set('[data-c="summary"]', p.summary);

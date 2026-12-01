@@ -1327,6 +1327,7 @@ body.has-gl > .foot { background: var(--void); }
     radial-gradient(90% 60% at 12% 55%, rgba(9, 10, 11, .82), transparent 70%);
 }
 .glband__in { position: relative; z-index: 2; }
+.glband__t em { display: inline-block; }
 .glband__t {
   font-family: var(--f-disp);
   font-weight: 700;

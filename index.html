@@ -1,22 +1,20 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>蒯义泉 · 产品与交互设计 — 作品集</title>
-<meta name="description" content="蒯义泉，产品与交互设计。服装设计出身，做数字产品。三个完整项目的调研、取舍与结果，两段独立研究，以及一条从版房走到屏幕的时间线。">
-<meta name="theme-color" content="#f2ece1">
-<meta property="og:title" content="蒯义泉 · 作品集 2026">
-<meta property="og:description" content="学的是服装设计，做的是数字产品。三个项目、两段研究、一条时间线。">
+<title>KASPER® / DIGITAL STUDIO — Designing Beyond the Visible</title>
+<meta name="description" content="An interdisciplinary creative practice exploring the intersection of design, technology and human experience.">
+<meta name="theme-color" content="#F1F0EB">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kasperkuai.github.io/">
-<meta property="og:site_name" content="蒯义泉 · 作品集">
-<meta property="og:image" content="https://kasperkuai.github.io/assets/img/art-hero.webp">
-<meta property="og:image:width" content="1500">
-<meta property="og:image:height" content="935">
-<meta property="og:image:alt" content="硬光下的金属网格与垂坠薄纱，背后一块朱红圆盘">
+<meta property="og:site_name" content="KASPER® / DIGITAL STUDIO">
+<meta property="og:image" content="https://kasperkuai.github.io/assets/img/scene-virtuwear.webp">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f2ece1'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23d2451c'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F1F0EB'/%3E%3Crect x='6' y='6' width='20' height='20' fill='none' stroke='%23111' stroke-dasharray='2 2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23111'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <script>
 (function () {
   var KEY = 'linyuan.burn.2026', force = /[?&]burn=1/.test(location.search);
@@ -25,14 +23,7 @@
     if (force || (!seen && !matchMedia('(prefers-reduced-motion: reduce)').matches)) {
       document.documentElement.classList.add('burn-pending');
     }
-  } catch (e) {
-    document.documentElement.classList.add('burn-pending');
-  }
-  /* 语言在首帧前定下来，避免出现中英闪烁 */
-  try {
-    var lg = localStorage.getItem('yk.lang');
-    if (lg === 'en') { document.documentElement.lang = 'en'; document.documentElement.classList.add('lang-en'); }
-  } catch (e) {}
+  } catch (e) { document.documentElement.classList.add('burn-pending'); }
 })();
 </script>
 <link rel="stylesheet" href="assets/css/main.css">
@@ -41,14 +32,12 @@
 <link rel="stylesheet" href="assets/css/project.css">
 <link rel="stylesheet" href="assets/css/v3.css">
 <link rel="stylesheet" href="assets/css/burn.css">
+<link rel="stylesheet" href="assets/css/kasper.css">
 <noscript>
 <style>
   body.is-loading { overflow: auto; }
-  .loader { display: none; }
+  .loader, .burn, .cursor, .peek, .menu-btn, .rail, .bar__prog { display: none !important; }
   [data-reveal], .line__in { opacity: 1 !important; transform: none !important; clip-path: none !important; }
-  .cursor, .peek, .menu-btn { display: none !important; }
-  .burn { display: none !important; }
-  .rail, .bar__prog { display: none !important; }
 </style>
 </noscript>
 </head>
@@ -143,16 +132,7 @@
   </div>
 </div>
 
-<div class="loader" data-loader aria-hidden="true">
-  <div class="loader__inner">
-    <div class="loader__mark"><span>蒯义泉 · Yiquan Kuai</span></div>
-    <div class="loader__tag">Portfolio 2026</div>
-    <div class="loader__bar"><i data-loader-bar></i></div>
-    <div class="loader__pct" data-loader-pct>0%</div>
-  </div>
-</div>
-
-<a class="skip" href="#work">跳到作品</a>
+<a class="skip" href="#work" data-i="ui.index">Index</a>
 
 <div class="cursor" data-cursor aria-hidden="true">
   <div class="cursor__ring"><i class="cursor__disc"></i><span class="cursor__label">View</span></div>
@@ -162,16 +142,16 @@
 </div>
 <div class="peek" data-peek aria-hidden="true"><img alt="" data-peek-img></div>
 
-<!-- ============ 顶部状态栏 ============ -->
+<!-- ============ Navigation ============ -->
 <header class="bar" data-bar>
   <div class="bar__in">
-    <a class="bar__brand" href="index.html" aria-label="蒯义泉 首页">
+    <a class="bar__brand" href="index.html" aria-label="KASPER DIGITAL STUDIO home">
       <span class="bar__dot" aria-hidden="true"></span>
-      <span class="bar__name" data-i="meta.nameZh">蒯义泉</span>
-      <span class="bar__name-en i-en">Yiquan Kuai</span>
+      <span>KASPER<sup>®</sup></span>
+      <span class="bar__name-en">/ DIGITAL STUDIO</span>
     </a>
 
-    <nav class="bar__nav" aria-label="主导航" data-render="nav"></nav>
+    <nav class="bar__nav" aria-label="Main navigation" data-render="nav"></nav>
 
     <div class="bar__right">
       <a class="bar__now" href="#work" data-anchor aria-hidden="true" tabindex="-1">
@@ -179,246 +159,199 @@
         <span class="bar__now-sep"></span>
         <span class="bar__now-name" data-now-name>Index</span>
       </a>
-
-      <button class="lang" type="button" data-lang-btn aria-label="Switch language">
-        <span class="lang__on">中</span><span class="lang__sep">/</span><span class="lang__off">EN</span>
-      </button>
-
-      <button class="menu-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="menu" data-menu-btn><span></span></button>
+      <a class="lang-link" data-lang-link href="zh/" lang="zh-CN">中文</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu" data-menu-btn><span></span></button>
     </div>
   </div>
   <div class="bar__prog" aria-hidden="true"><i data-progress></i></div>
 </header>
 
-<!-- ============ 左侧滚动进度 ============ -->
-<nav class="rail" data-rail aria-label="章节进度"></nav>
+<nav class="rail" data-rail aria-label="Section progress"></nav>
 
 <div class="menu" id="menu" aria-hidden="true">
-  <nav class="menu__list" aria-label="移动端导航" data-render="menu"></nav>
+  <nav class="menu__list" aria-label="Mobile navigation" data-render="menu"></nav>
   <div class="menu__foot">
     <span class="micro">1952735321@qq.com</span>
-    <span class="micro i-zh">武汉 · 中国 · GMT+8</span>
-    <span class="micro i-en">Wuhan, China · GMT+8</span>
-    <span class="micro">© 2026 <span class="i-zh">蒯义泉</span><span class="i-en">Yiquan Kuai</span></span>
+    <span class="micro">Wuhan, China · GMT+8</span>
+    <span class="micro">© 2026 KASPER® / DIGITAL STUDIO</span>
   </div>
 </div>
 
 <main>
 
-  <!-- ============ 首屏 ============ -->
-  <section class="hv" id="hero" data-sec="00">
-    <div class="hv__grid" aria-hidden="true"></div>
+  <!-- ============ Hero ============ -->
+  <section class="hv" id="hero" data-sec="00" data-ink>
+    <div class="kp-geo" aria-hidden="true">
+      <div class="kp-geo__grid"></div>
+      <div class="kp-geo__curve"></div>
+      <div class="kp-geo__slice"></div>
+      <div class="kp-geo__rule"></div>
+    </div>
     <div class="wrap hv__in">
       <div class="hv__top">
-        <span class="micro" data-i="hero.eyebrow">作品集 / 2026</span>
-        <span class="micro hv__side" data-i="hero.side">基于武汉 · 30.59°N 114.31°E</span>
+        <span class="micro" data-i="hero.eyebrow">PORTFOLIO / 2026</span>
+        <span class="micro hv__side" data-i="hero.side">Wuhan · 30.59°N 114.31°E</span>
       </div>
 
-      <h1 class="hv__name">
-        <span class="line"><span class="line__in" data-i="hero.name">蒯义泉</span></span>
+      <h1 class="kp-hero__title">
+        <span class="line"><span class="line__in" data-i="brand.heroLine1">DESIGNING</span></span>
+        <span class="line"><span class="line__in" data-i="brand.heroLine2">BEYOND THE</span></span>
+        <span class="line"><span class="line__in" data-i="brand.heroLine3">VISIBLE.</span></span>
       </h1>
 
-      <div class="hv__sub">
-        <span class="hv__sub-en" data-i="hero.nameSub">Yiquan Kuai</span>
-        <span class="hv__sub-rule" aria-hidden="true"></span>
-        <span class="hv__role" data-i="hero.role">产品与交互设计 · 实时 3D</span>
-      </div>
+      <p class="kp-hero__role" data-i="brand.heroRole"></p>
+      <p class="kp-hero__desc" data-i="brand.heroDesc"></p>
+      <p class="kp-hero__creed" data-i="brand.heroCreed"></p>
 
-      <div class="hv__main">
-        <p class="hv__lead">
-          <span class="hv__lead-a" data-i="hero.lead">学的是服装设计，做的是数字产品。</span>
-          <em class="hv__lead-b" data-i="hero.leadEm">关心人在陌生规则里，怎么不犯错。</em>
-        </p>
-        <p class="hv__intro" data-i="hero.intro">武汉商学院服装与服饰设计 2023 级。从用户研究、信息架构到界面落地，一路做完 —— 版型是身体的界面，流程是行为的版式。</p>
-      </div>
-
-      <div class="hv__foot">
-        <dl class="hv__facts" data-render="facts"></dl>
-        <a class="hv__scroll" href="#work" data-anchor>
-          <span class="micro" data-i="hero.scroll">向下</span>
-          <span class="hv__scroll-rail" aria-hidden="true"><i></i></span>
+      <div class="kp-hero__foot">
+        <a class="kp-hero__explore" href="#work" data-anchor>
+          <span data-i="brand.explore">EXPLORE WORK</span>
+          <span class="kp-arrow" aria-hidden="true">→</span>
         </a>
+        <span class="micro">KASPER® — 001 / 2026</span>
       </div>
     </div>
   </section>
 
-  <!-- ============ 作品 ============ -->
-  <section class="sec work" id="work" data-sec="01">
+  <!-- ============ Selected Works ============ -->
+  <section class="sec kp-works" id="work" data-sec="01">
     <div class="wrap">
       <div class="label-row" data-reveal>
         <span class="micro label-row__idx">01</span>
-        <span class="micro">Selected Work</span>
+        <span class="micro">SELECTED WORKS / 2024—2026</span>
         <span class="label-row__spacer"></span>
-        <span class="micro" data-i="sections.work.meta">03 个项目 / 2025—2026</span>
+        <span class="micro" data-i="sections.work.meta">03 PROJECTS</span>
       </div>
-
-      <div class="sec__head" style="margin-top:1.6rem">
-        <div>
-          <h2 class="h1 cjk" data-reveal="lines">
-            <span class="line"><span class="line__in" data-i="sections.work.title">精选作品</span></span>
-          </h2>
-        </div>
-        <p class="sec__note" data-reveal data-i="sections.work.note">每个项目都从一句判断开始……</p>
+      <div class="kp-works__head" style="margin-top:2rem">
+        <h2 data-reveal="lines"><span class="line"><span class="line__in" data-i="brand.worksTitle">SELECTED WORKS / 2024—2026</span></span></h2>
+        <p class="kp-works__note" data-reveal data-i="brand.worksNote"></p>
       </div>
-
-      <div class="work-grid" data-render="work"></div>
+      <div class="kp-wgrid" data-render="work"></div>
     </div>
   </section>
 
-  <!-- ============ 实践（翻转卡片） ============ -->
-  <section class="sec prac" id="practice" data-sec="02">
-    <span class="sec-num" aria-hidden="true" data-num>02</span>
+  <!-- ============ Breathing room ============ -->
+  <div class="kp-breath" aria-hidden="true"><span>03 — PHILOSOPHY / 30.59°N 114.31°E</span></div>
+
+  <!-- ============ Philosophy ============ -->
+  <section class="kp-philosophy" id="philosophy" data-sec="02" data-ink>
+    <div class="kp-philosophy__inner">
+      <span class="kp-philosophy__no" data-i="brand.philosophyNo">03 — PHILOSOPHY</span>
+      <h2 class="kp-philosophy__title">
+        <span class="line"><span class="line__in" style="--d:0ms" data-i="brand.philosophyL1">DESIGN IS NOT JUST</span></span>
+        <span class="line"><span class="line__in" style="--d:110ms" data-i="brand.philosophyL2">WHAT WE SEE.</span></span>
+        <span class="line"><span class="line__in" style="--d:220ms" data-i="brand.philosophyL3">IT’S WHAT WE</span></span>
+        <span class="line"><span class="line__in" style="--d:330ms"><em data-i="brand.philosophyL4">EXPERIENCE.</em></span></span>
+      </h2>
+      <p class="kp-philosophy__desc" data-i="brand.philosophyDesc"></p>
+      <p class="kp-philosophy__zh" data-i="brand.philosophyZh"></p>
+      <p class="kp-philosophy__creed" data-i="brand.philosophyCreed"></p>
+    </div>
+  </section>
+
+  <!-- ============ Practice ============ -->
+  <section class="sec prac" id="practice" data-sec="03">
+    <span class="sec-num" aria-hidden="true" data-num>03</span>
     <div class="wrap">
       <div class="label-row" data-reveal>
-        <span class="micro label-row__idx">02</span>
-        <span class="micro">Practice</span>
+        <span class="micro label-row__idx">03</span><span class="micro">Practice</span>
         <span class="label-row__spacer"></span>
-        <span class="micro" data-i="sections.practice.hint">点开卡片看背面</span>
+        <span class="micro" data-i="sections.practice.hint">Tap a card to see the back</span>
       </div>
-
       <div class="proc__head">
-        <div>
-          <h2 class="h1 cjk" data-reveal="lines">
-            <span class="line"><span class="line__in" data-i="sections.practice.title">四个动作，反复用</span></span>
-          </h2>
-        </div>
-        <p class="sec__note" data-reveal data-i="sections.practice.note">这不是流程，是习惯……</p>
+        <div><h2 class="h1 cjk" data-reveal="lines"><span class="line"><span class="line__in" data-i="sections.practice.title">Four moves</span></span></h2></div>
+        <p class="sec__note" data-reveal data-i="sections.practice.note"></p>
       </div>
-
       <div class="prac__grid" data-render="practice"></div>
-
-      <p class="prac__foot micro" data-reveal>
-        <span class="i-zh">翻转 = 每张卡片背面写着它如何被用坏过</span>
-        <span class="i-en">Flip = the back of each card records how it broke</span>
-      </p>
     </div>
   </section>
 
-  <!-- ============ 项目经历 ============ -->
-  <section class="sec exp" id="experience" data-sec="03">
-    <div class="wrap">
-      <div class="label-row" data-reveal>
-        <span class="micro label-row__idx">03</span>
-        <span class="micro">Experience</span>
-        <span class="label-row__spacer"></span>
-        <span class="micro" data-i="sections.experience.meta">06 段经历</span>
-      </div>
-
-      <div class="proc__head">
-        <div>
-          <h2 class="h1 cjk" data-reveal="lines">
-            <span class="line"><span class="line__in" data-i="sections.experience.title">项目经历</span></span>
-          </h2>
-        </div>
-        <p class="sec__note" data-reveal data-i="sections.experience.note">倒序排列……</p>
-      </div>
-
-      <div class="exp__list" data-render="experience"></div>
+  <!-- ============ Process belt (horizontal) ============ -->
+  <section class="kp-process" id="process" data-sec="04">
+    <div class="kp-process__head">
+      <span class="micro" data-i="brand.processTitle">PROCESS BELT</span>
+      <h2 data-reveal="lines"><span class="line"><span class="line__in" data-i="sections.experience.title">Experience</span></span></h2>
+      <p class="kp-works__note" data-reveal data-i="brand.processNote"></p>
     </div>
+    <div class="kp-belt kp-stitch" data-render="process"></div>
+    <div class="exp__list" data-render="experience" style="max-width:var(--maxw);margin:3rem auto 0;padding-inline:var(--margin)"></div>
   </section>
 
-  <!-- ============ 独立科研 ============ -->
-  <section class="sec res is-ink" id="research" data-sec="04" data-theme-watch>
+  <!-- ============ Research ============ -->
+  <section class="sec res is-ink" id="research" data-sec="05" data-theme-watch data-ink>
     <span class="res__grid" aria-hidden="true"></span>
     <div class="wrap">
       <div class="label-row" data-reveal>
-        <span class="micro label-row__idx">04</span>
-        <span class="micro">Research</span>
-        <span class="label-row__spacer"></span>
-        <span class="micro" data-i="sections.research.meta">02 个课题</span>
+        <span class="micro label-row__idx">05</span><span class="micro">Research</span>
+        <span class="label-row__spacer"></span><span class="micro" data-i="sections.research.meta"></span>
       </div>
-
       <div class="proc__head">
-        <div>
-          <h2 class="h1 cjk" data-reveal="lines">
-            <span class="line"><span class="line__in" data-i="sections.research.title">独立科研经历</span></span>
-          </h2>
-        </div>
-        <p class="sec__note" data-reveal data-i="sections.research.note">没有人布置的题目……</p>
+        <div><h2 class="h1 cjk" data-reveal="lines"><span class="line"><span class="line__in" data-i="sections.research.title">Independent Research</span></span></h2></div>
+        <p class="sec__note" data-reveal data-i="sections.research.note"></p>
       </div>
-
       <div class="res__list" data-render="research"></div>
     </div>
   </section>
 
-  <!-- ============ 个人经历 · 时间线 ============ -->
-  <section class="sec tl" id="timeline" data-sec="05">
+  <!-- ============ Timeline ============ -->
+  <section class="sec tl" id="timeline" data-sec="06">
     <div class="wrap">
       <div class="label-row" data-reveal>
-        <span class="micro label-row__idx">05</span>
-        <span class="micro">Timeline</span>
-        <span class="label-row__spacer"></span>
-        <span class="micro" data-i="sections.timeline.meta">2023 — 2026</span>
+        <span class="micro label-row__idx">06</span><span class="micro">Timeline</span>
+        <span class="label-row__spacer"></span><span class="micro" data-i="sections.timeline.meta"></span>
       </div>
-
       <div class="proc__head">
-        <div>
-          <h2 class="h1 cjk" data-reveal="lines">
-            <span class="line"><span class="line__in" data-i="sections.timeline.title">个人经历</span></span>
-          </h2>
-        </div>
-        <p class="sec__note" data-reveal data-i="sections.timeline.note">一条线，从版房走到屏幕。</p>
+        <div><h2 class="h1 cjk" data-reveal="lines"><span class="line"><span class="line__in" data-i="sections.timeline.title">Timeline</span></span></h2></div>
+        <p class="sec__note" data-reveal data-i="sections.timeline.note"></p>
       </div>
     </div>
-
     <div class="tl__stage" data-tl-stage>
       <div class="tl__finder" aria-hidden="true">
-        <span class="tl__corner tl__corner--tl"></span>
-        <span class="tl__corner tl__corner--tr"></span>
-        <span class="tl__corner tl__corner--bl"></span>
-        <span class="tl__corner tl__corner--br"></span>
-        <span class="tl__cross tl__cross--l"></span>
-        <span class="tl__cross tl__cross--r"></span>
-        <span class="tl__cross tl__cross--t"></span>
-        <span class="tl__cross tl__cross--b"></span>
+        <span class="tl__corner tl__corner--tl"></span><span class="tl__corner tl__corner--tr"></span>
+        <span class="tl__corner tl__corner--bl"></span><span class="tl__corner tl__corner--br"></span>
+        <span class="tl__cross tl__cross--l"></span><span class="tl__cross tl__cross--r"></span>
+        <span class="tl__cross tl__cross--t"></span><span class="tl__cross tl__cross--b"></span>
         <span class="tl__rec"><i></i>REC</span>
         <span class="tl__count" data-tl-count>01 / 08</span>
         <span class="tl__date" data-tl-date>2023.09</span>
         <span class="tl__scale"><i></i><i></i><i></i><i></i><i></i></span>
       </div>
-
-      <div class="tl__viewport" data-tl-viewport>
-        <div class="tl__film" data-tl-film data-render="timeline"></div>
-      </div>
-
-      <span class="tl__hint micro" aria-hidden="true">
-        <span class="i-zh">滚动 · 胶片向后推移</span>
-        <span class="i-en">Scroll · the film pulls back</span>
-      </span>
+      <div class="tl__viewport" data-tl-viewport><div class="tl__film" data-tl-film data-render="timeline"></div></div>
+      <span class="tl__hint micro" aria-hidden="true">Scroll · the film pulls back</span>
     </div>
   </section>
 
-  <!-- ============ 荣誉 ============ -->
-  <div class="clients" id="honors" data-sec="06" aria-label="获奖与荣誉">
+  <!-- ============ Honors ============ -->
+  <div class="clients" id="honors" data-sec="07" aria-label="Honors">
     <div class="wrap clients__inner">
-      <div class="clients__label">
-        <span class="micro">Honors</span>
-        <span class="micro micro--fg" data-i="sections.honors.meta">2024 — 2026</span>
-      </div>
-      <div class="clients__viewport">
-        <div class="clients__track" data-render="honors"></div>
-      </div>
+      <div class="clients__label"><span class="micro">Honors</span><span class="micro micro--fg" data-i="sections.honors.meta"></span></div>
+      <div class="clients__viewport"><div class="clients__track" data-render="honors"></div></div>
     </div>
   </div>
 
-  <!-- ============ 关于 ============ -->
-  <section class="sec about" id="about" data-sec="07">
+  <!-- ============ Experiments ============ -->
+  <section class="kp-exps" id="experiments" data-sec="08">
+    <div class="kp-exps__head">
+      <span class="micro" data-i="brand.expsTitle">EXPERIMENTS / BEYOND THE FRAME</span>
+      <h2 data-reveal="lines"><span class="line"><span class="line__in" data-i="brand.expsTitle">EXPERIMENTS / BEYOND THE FRAME</span></span></h2>
+      <p class="kp-works__note" data-reveal data-i="brand.expsNote"></p>
+    </div>
+    <div class="kp-exps__rail kp-stitch" data-render="exps"></div>
+  </section>
+
+  <!-- ============ About ============ -->
+  <section class="sec about" id="about" data-sec="09">
     <div class="wrap">
       <div class="label-row" data-reveal>
-        <span class="micro label-row__idx">07</span>
-        <span class="micro">About</span>
-        <span class="label-row__spacer"></span>
-        <span class="micro i-zh">武汉 / 中国</span>
-        <span class="micro i-en">Wuhan / China</span>
+        <span class="micro label-row__idx">09</span><span class="micro">About</span>
+        <span class="label-row__spacer"></span><span class="micro">Wuhan / China</span>
       </div>
-
       <div class="about__head" style="margin-top:clamp(2rem,4vw,3.4rem)">
         <h2 class="about__statement cjk" data-reveal="lines">
-          <span class="line"><span class="line__in" data-i="about.statement.0">学的是服装，</span></span>
-          <span class="line"><span class="line__in" style="--d:120ms" data-i="about.statement.1">做的是界面，都落在人身上。</span></span>
+          <span class="line"><span class="line__in" data-i="about.statement.0"></span></span>
+          <span class="line"><span class="line__in" style="--d:120ms" data-i="about.statement.1"></span></span>
         </h2>
       </div>
-
       <div class="about__body">
         <div class="about__text">
           <p data-reveal data-i="about.body.0"></p>
@@ -430,73 +363,52 @@
           </div>
         </div>
       </div>
-
       <div class="caps" data-render="caps"></div>
     </div>
   </section>
 
-  <!-- ============ 联系 ============ -->
-  <section class="sec contact is-ink" id="contact" data-sec="08" data-theme-watch>
+  <!-- ============ Contact ============ -->
+  <section class="sec contact is-ink" id="contact" data-sec="10" data-theme-watch data-ink>
     <div class="wrap">
       <div class="contact__top" data-reveal>
-        <span class="micro"><span style="color:var(--accent)">08</span> — Contact</span>
-        <span class="micro" data-i="contact.lead">不一定是项目……</span>
+        <span class="micro"><span class="kp-num">10</span> — Contact</span>
+        <span class="micro" data-i="contact.lead"></span>
       </div>
-
       <h2 class="contact__title" data-reveal="lines">
-        <span class="line"><span class="line__in" data-i="contact.title.0">说说话。</span></span>
-        <span class="line"><span class="line__in serif-it" style="--d:120ms" data-i="contact.title.1">Say hello.</span></span>
+        <span class="line"><span class="line__in" data-i="brand.contactL1">HAVE AN IDEA?</span></span>
+        <span class="line"><span class="line__in kp-num" style="--d:120ms" data-i="brand.contactL2">LET’S EXPLORE IT.</span></span>
       </h2>
-
       <div class="contact__mailwrap" data-reveal>
         <a class="contact__mail" href="mailto:1952735321@qq.com">1952735321@qq.com</a>
-        <button class="btn copy-btn" type="button" data-copy="1952735321@qq.com" aria-label="复制邮箱地址">
-          <span class="copy-btn__label" data-i="ui.copy">复制邮箱</span>
-          <span class="copy-btn__done" aria-hidden="true">已复制 ✓</span>
-        </button>
       </div>
-
       <div class="contact__grid" data-render="contactCols"></div>
     </div>
-
-    <!-- 武汉 · 地图动效 -->
     <div class="map" data-map>
       <div class="map__stage">
         <canvas class="map__cv" data-map-canvas aria-hidden="true"></canvas>
         <div class="map__ring" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="map__pin" aria-hidden="true"><span></span></div>
-        <span class="map__label">
-          <b data-i="contact.map.place">武汉</b>
-          <i data-i="contact.map.coord">30.59°N / 114.31°E</i>
-        </span>
+        <span class="map__label"><b data-i="contact.map.place">Wuhan</b><i data-i="contact.map.coord">30.59°N / 114.31°E</i></span>
       </div>
-      <div class="map__foot">
-        <span class="micro" data-i="contact.map.label">我在这里</span>
-        <span class="micro">Wuhan, Hubei · GMT+8</span>
-      </div>
+      <div class="map__foot"><span class="micro" data-i="contact.map.label">Here</span><span class="micro">Wuhan, Hubei · GMT+8</span></div>
     </div>
   </section>
 </main>
 
 <footer class="ftr is-ink">
   <div class="wrap ftr__inner">
-    <div class="ftr__left">
-      <span class="micro" data-i="footer.left">© 2026 蒯义泉 · Yiquan Kuai</span>
-      <span class="micro" data-i="footer.built">手写 HTML / CSS / JS · 无框架</span>
-    </div>
-    <div class="ftr__left ftr__right">
-      <span class="micro" data-ftr-now>00 / 09</span>
-      <a class="ftr__top" href="#top" data-anchor>
-        <span data-i="footer.top">顶部</span>
-        <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 10V2M2.5 5.5L6 2l3.5 3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-    </div>
+    <div class="ftr__left"><span class="micro">© 2026 KASPER® / DIGITAL STUDIO</span><span class="micro">Hand-written HTML / CSS / JS · no framework</span></div>
+    <div class="ftr__left ftr__right"><span class="micro" data-ftr-now>00 / 11</span><a class="ftr__top" href="#top" data-anchor><span data-i="ui.top">Top</span><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 10V2M2.5 5.5L6 2l3.5 3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </div>
 </footer>
 
+<script>window.YK_LANG='en';window.YK_OTHER='zh/';window.YK_OTHER_LANG='zh-CN';window.ROOT='';window.BASE_PATH='';</script>
 <script src="assets/js/content.js"></script>
+<script src="assets/js/content-brand.js"></script>
 <script src="assets/js/projects.js"></script>
+<script src="assets/js/pathfix.js"></script>
 <script src="assets/js/i18n.js"></script>
+<script src="assets/js/kasper.js"></script>
 <script src="assets/js/v3.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/components.js"></script>
@@ -504,7 +416,6 @@
 <script src="assets/js/map.js"></script>
 <script src="assets/js/burn.js"></script>
 <script>
-/* 兜底：burn.js 若没跑起来，4 秒后撤掉遮罩，页面不能被一张纸锁死 */
 window.setTimeout(function () {
   if (document.documentElement.classList.contains("burn-live")) return;
   var b = document.querySelector("[data-burn]");

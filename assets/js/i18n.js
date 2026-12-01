@@ -11,13 +11,12 @@
   var C = window.CONTENT;
   if (!C) return;
 
-  var KEY = 'yk.lang';
   var root = document.documentElement;
-  var lang = 'zh';
-  try {
-    var saved = localStorage.getItem(KEY);
-    if (saved === 'en' || saved === 'zh') lang = saved;
-  } catch (e) {}
+  /* Static dual-path: language is decided by the HTML path, not by JS state.
+     /        → window.YK_LANG = 'en'  (default)
+     /zh/     → window.YK_LANG = 'zh'
+     localStorage is still written so a future redirector can honour it. */
+  var lang = (window.YK_LANG === 'zh') ? 'zh' : 'en';
 
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
@@ -38,20 +37,25 @@
 
   /* ---------------- 章节索引（顶部状态栏 / 左侧进度 / 页脚计数） ---------------- */
   var SECTIONS = [
-    { id: 'hero',       no: '00' },
-    { id: 'work',       no: '01' },
-    { id: 'practice',   no: '02' },
-    { id: 'experience', no: '03' },
-    { id: 'research',   no: '04' },
-    { id: 'timeline',   no: '05' },
-    { id: 'honors',     no: '06' },
-    { id: 'about',      no: '07' },
-    { id: 'contact',    no: '08' }
+    { id: 'hero',        no: '00' },
+    { id: 'work',        no: '01' },
+    { id: 'philosophy',  no: '02' },
+    { id: 'practice',    no: '03' },
+    { id: 'process',     no: '04' },
+    { id: 'research',    no: '05' },
+    { id: 'timeline',    no: '06' },
+    { id: 'honors',      no: '07' },
+    { id: 'experiments', no: '08' },
+    { id: 'about',       no: '09' },
+    { id: 'contact',     no: '10' }
   ];
   window.YK_SECTIONS = SECTIONS;
 
   function secLabel(id, d) {
     if (id === 'hero') return d.hero.eyebrow.split('/')[0].trim();
+    if (id === 'philosophy') return 'Philosophy';
+    if (id === 'process') return 'Process';
+    if (id === 'experiments') return 'Experiments';
     var s = d.sections[id];
     return s ? s.label : '';
   }
@@ -85,24 +89,52 @@
 
   R.work = function (d) {
     return d.work.map(function (w, i) {
+      var obs = (d.workObs || {})[w.slug] || '';
       var ph = (w.phones || []).map(function (src) {
         return '<img src="' + esc(src) + '" alt="" width="804" height="1748" loading="lazy" decoding="async">';
       }).join('');
-      return '<a class="wcard" href="case.html?p=' + esc(w.slug) + '" data-cursor="view" data-theme="' + esc(w.theme) + '" data-reveal="img" style="--d:' + (i * 90) + 'ms">' +
-        '<div class="wcard__media">' +
-          '<img class="wcard__scene" src="' + esc(w.cover) + '" alt="' + esc(w.alt) + '" width="1536" height="957" loading="lazy" decoding="async">' +
-          '<span class="wcard__tag">' + esc(w.tag) + '</span>' +
-          '<span class="wcard__idx">' + esc(w.year) + '</span>' +
-          '<span class="wcard__motion"><i aria-hidden="true"></i>' +
-            (lang === 'en' ? 'Motion reel' : '动效演示') + '</span>' +
+      var base = window.BASE_PATH || '';
+      return '<a class="kpw kp-stitch" href="' + base + 'case.html?p=' + esc(w.slug) + '" data-cursor="view" data-theme="' + esc(w.theme) + '" data-reveal="img" style="--d:' + (i * 90) + 'ms">' +
+        '<div class="kpw__media">' +
+          '<img src="' + esc(w.cover) + '" alt="' + esc(w.alt) + '" width="1536" height="957" loading="lazy" decoding="async">' +
+          '<span class="kpw__no">0' + (i + 1) + ' / ' + esc(w.year) + '</span>' +
+          '<span class="kpw__creed">' + esc(obs) + '</span>' +
+          '<span class="kp-notches" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
           (ph ? '<span class="wcard__phones">' + ph + '</span>' : '') +
         '</div>' +
-        '<div class="wcard__cap">' +
-          '<div class="wcard__row"><span class="wcard__name">' + esc(w.name) + '</span>' +
-          '<span class="wcard__go"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>' +
-          '<span class="wcard__en">' + esc(w.en) + '</span>' +
-          '<span class="wcard__meta">' + esc(w.meta) + '</span>' +
+        '<div class="kpw__cap">' +
+          '<span class="kp-tag">' + esc(w.tag) + '</span>' +
+          '<span class="kpw__name">' + esc(w.name) + '</span>' +
+          '<span class="kpw__go">' + (lang === 'en' ? 'VIEW PROJECT' : '查看项目') +
+            ' <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+          '<span class="kpw__meta"><span>' + esc(w.en) + '</span><span>' + esc(w.meta) + '</span></span>' +
         '</div></a>';
+    }).join('');
+  };
+
+  /* KASPER® brand additions */
+  var SKETCH = [
+    '<path d="M4 92h112M18 78c0-26 10-48 26-62M96 16c16 14 26 36 26 62"/>',
+    '<path d="M4 92h112M14 26h36v56H14zM74 26h32v22H74zM74 60h32v22H74z"/>',
+    '<path d="M4 92h112M20 78V34l22-14 22 14v44M78 78V46h22v32"/>',
+    '<path d="M4 92h112M16 30h88v48H16zM16 46h88M42 30v48M76 30v48"/>'
+  ];
+  R.process = function (d) {
+    return (d.process || []).map(function (p, i) {
+      return '<article class="kp-belt__card" data-reveal style="--d:' + (i * 90) + 'ms">' +
+        '<svg class="kp-belt__sketch" viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">' + (SKETCH[i] || SKETCH[0]) + '</svg>' +
+        '<span class="kp-belt__no">' + esc(p.no) + ' / ' + esc(p.en) + '</span>' +
+        '<h3>' + esc(p.title) + '</h3><p>' + esc(p.desc) + '</p>' +
+        '<span class="kp-belt__creed">' + esc(p.note) + '</span></article>';
+    }).join('');
+  };
+
+  R.exps = function (d) {
+    return (d.exps || []).map(function (x, i) {
+      return '<article class="kp-exp" data-reveal style="--d:' + (i * 80) + 'ms">' +
+        '<div class="kp-exp__media"><img src="' + esc(x.img) + '" alt="" width="1536" height="957" loading="lazy" decoding="async"></div>' +
+        '<span class="micro"><i class="kp-exp__mark" aria-hidden="true"></i>' + esc(x.k) + '</span>' +
+        '<h3>' + esc(x.d) + '</h3></article>';
     }).join('');
   };
 
@@ -222,7 +254,9 @@
       var body;
       if (col.links) {
         body = col.links.map(function (l) {
-          return '<a class="link" href="#">' + esc(l) + '</a>';
+          var href = col.href || '#';
+          return '<a class="link" href="' + esc(href) + '"' + (col.href ? ' download' : '') +
+            (col.href && /^https?:/.test(col.href) ? ' rel="noopener noreferrer"' : '') + '>' + esc(l) + '</a>';
         }).join('');
       } else {
         body = '<span class="contact__val">' + esc(col.v) + '</span>' +
@@ -273,22 +307,20 @@
 
     /* 标题 / 描述 / 语言按钮 */
     document.title = lang === 'zh'
-      ? '蒯义泉 · 产品与交互设计 — 作品集'
-      : 'Yiquan Kuai · Product & Interaction Design';
+      ? 'KASPER® / DIGITAL STUDIO — 设计可见之外'
+      : 'KASPER® / DIGITAL STUDIO — Designing Beyond the Visible';
     var desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute('content', lang === 'zh'
-      ? '蒯义泉，产品与交互设计。服装设计出身，做数字产品。三个完整项目的调研、取舍与结果。'
-      : 'Yiquan Kuai — product and interaction designer. Trained in fashion, building digital products. Three projects, two independent studies, one timeline.');
+      ? '以设计为起点，以技术为媒介，探索人与数字世界之间的新型体验。'
+      : 'An interdisciplinary creative practice exploring the intersection of design, technology and human experience.');
 
-    var btn = $('[data-lang-btn]');
-    if (btn) {
-      btn.setAttribute('aria-label', d.ui.langTitle);
-      btn.setAttribute('title', d.ui.langTitle);
+    var link = $('[data-lang-link]');
+    if (link) {
+      link.href = window.YK_LANG === 'zh' ? window.YK_OTHER : window.YK_OTHER;
+      link.setAttribute('aria-label', d.ui.langTitle);
+      link.setAttribute('title', d.ui.langTitle);
+      link.textContent = lang === 'zh' ? 'EN' : '中文';
     }
-    var lbl = $('.lang__on');
-    if (lbl) lbl.textContent = lang === 'zh' ? '中' : 'EN';
-    var lbl2 = $('.lang__off');
-    if (lbl2) lbl2.textContent = lang === 'zh' ? 'EN' : '中';
 
     /* 换语言后不要让内容停在未入场状态 */
     $$('[data-reveal]').forEach(function (el) { el.classList.add('is-in'); });
@@ -298,12 +330,6 @@
 
   window.YK = { apply: apply, get lang() { return lang; } };
 
-  /* ---------------- 语言按钮 ---------------- */
-  document.addEventListener('click', function (e) {
-    var btn = e.target.closest ? e.target.closest('[data-lang-btn]') : null;
-    if (!btn) return;
-    apply(lang === 'zh' ? 'en' : 'zh');
-  });
-
+  /* Static paths: no JS toggling. The <a data-lang-link> navigates to /zh/ or /. */
   apply(lang);
 })();

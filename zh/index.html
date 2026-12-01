@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KASPER® / DIGITAL STUDIO — 设计可见之外</title>
+<meta name="description" content="以设计为起点，以技术为媒介，探索人与数字世界之间的新型体验。">
+<meta name="theme-color" content="#F1F0EB">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kasperkuai.github.io/zh/">
+<meta property="og:site_name" content="KASPER® / DIGITAL STUDIO">
+<meta property="og:image" content="https://kasperkuai.github.io/assets/img/scene-virtuwear.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F1F0EB'/%3E%3Crect x='6' y='6' width='20' height='20' fill='none' stroke='%23111' stroke-dasharray='2 2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23111'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var KEY = 'linyuan.burn.2026', force = /[?&]burn=1/.test(location.search);
+  try {
+    var seen = sessionStorage.getItem(KEY) === '1';
+    if (force || (!seen && !matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      document.documentElement.classList.add('burn-pending');
+    }
+  } catch (e) { document.documentElement.classList.add('burn-pending'); }
+})();
+</script>
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/editorial.css">
+<link rel="stylesheet" href="../assets/css/project.css">
+<link rel="stylesheet" href="../assets/css/v3.css">
+<link rel="stylesheet" href="../assets/css/burn.css">
+<link rel="stylesheet" href="../assets/css/kasper.css">
+<noscript>
+<style>
+  body.is-loading { overflow: auto; }
+  .loader, .burn, .cursor, .peek, .menu-btn, .rail, .bar__prog { display: none !important; }
+  [data-reveal], .line__in { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+</style>
+</noscript>
+</head>
+<body class="is-loading" id="top">
+
+<div class="burn" data-burn>
+  <canvas class="burn__canvas" data-burn-canvas aria-hidden="true"></canvas>
+  <div class="burn__ui">
+    <button class="burn__ignite" type="button" data-burn-ignite aria-label="点燃这张纸，进入作品集">
+      <span class="burn__target" aria-hidden="true"><i></i></span>
+      <span class="burn__cue" data-burn-cue>按住火柴，在纸上划一下</span>
+      <span class="burn__rub" aria-hidden="true"><i></i></span>
+      <span class="burn__cue-sub">Press &amp; drag to strike</span>
+    </button>
+    <span class="burn__tag burn__tag--a" aria-hidden="true">蒯义泉 · 作品集 2026</span>
+    <span class="burn__tag burn__tag--b" aria-hidden="true">纸 · 第 001 张</span>
+  </div>
+  <div class="burn__match" data-burn-match aria-hidden="true">
+    <span class="burn__match-in">
+      <span class="burn__shake">
+        <svg class="burn__art" viewBox="0 0 34 98" width="34" height="98" focusable="false" aria-hidden="true">
+          <defs>
+            <linearGradient id="burnWoodA" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#b58a56"/>
+              <stop offset=".16" stop-color="#dcc094"/>
+              <stop offset=".40" stop-color="#d0a97a"/>
+              <stop offset=".72" stop-color="#b1865a"/>
+              <stop offset="1" stop-color="#7f5b31"/>
+            </linearGradient>
+            <radialGradient id="burnHeadA" cx=".40" cy=".30" r=".80">
+              <stop offset="0" stop-color="#bb5530"/>
+              <stop offset=".38" stop-color="#96381b"/>
+              <stop offset=".72" stop-color="#6d2410"/>
+              <stop offset="1" stop-color="#4a160a"/>
+            </radialGradient>
+            <radialGradient id="burnSheen" cx=".38" cy=".24" r=".52">
+              <stop offset="0" stop-color="#ffe0c6" stop-opacity=".34"/>
+              <stop offset=".6" stop-color="#ffd0b0" stop-opacity=".10"/>
+              <stop offset="1" stop-color="#ffc8a8" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="burnCharB" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2a1a10" stop-opacity=".8"/>
+              <stop offset="1" stop-color="#2a1a10" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <!-- 木杆：三面受光，右缘压暗，左缘一道高光；杆尾是平切面 -->
+          <g transform="translate(0,1.9)">
+          <path d="M13.45 18.6h7.1l.45 66.2q0 .75-.8 .95l-6.4 0q-.8-.2-.8-.95z" fill="url(#burnWoodA)"/>
+          <path d="M13.9 19.2h1.8l.4 64.2-1.6 0z" fill="#fff5e2" opacity=".3"/>
+          <path d="M19.5 18.6h1.05l.45 66.2q0 .75-.8 .95l-2.6 0z" fill="#3a2412" opacity=".26"/>
+          <path d="M15.15 20.6l.55 61.8" stroke="#6b4a28" stroke-width=".38" opacity=".15"/>
+          <path d="M17.25 21.8l.3 59.2" stroke="#6b4a28" stroke-width=".3" opacity=".11"/>
+          <path d="M18.95 22.6l.25 55.6" stroke="#7d5b34" stroke-width=".26" opacity=".09"/>
+
+          <!-- 杆尾切面 -->
+          <path d="M12.95 85.1q.05.7.8.88l6.35 0q.75-.18.8-.88z" fill="#6f4d2b" opacity=".55"/>
+          <path d="M13.35 85.35h7.3" stroke="#efdfc4" stroke-width=".45" opacity=".28"/>
+          </g>
+
+          <!-- 药头：上窄下宽，裙边盖住杆顶，接缝才不会露出木头的亮边 -->
+          <path d="M17 1.5C19.2 1.7 20.6 2.7 21.4 4.4C22.6 6.9 23.4 10.6 22.9 13.7C22.5 16.8 21.4 20.2 19.6 22.3C18.8 23.2 17.9 23.6 17 23.6C16.1 23.6 15.2 23.2 14.4 22.3C12.6 20.2 11.5 16.8 11.1 13.7C10.6 10.6 11.4 6.9 12.6 4.4C13.4 2.7 14.8 1.7 17 1.5Z" fill="url(#burnHeadA)"/>
+
+          <!-- 顶面柔光：真药头是哑光的，不能给硬高光点 -->
+          <ellipse cx="14.4" cy="7.6" rx="4.4" ry="6.2" fill="url(#burnSheen)"/>
+          <path d="M17 1.9C15.1 2.1 13.7 3.2 12.9 4.9C14 3.9 15.4 3.3 17 3.2C18.6 3.3 20 3.9 21.1 4.9C20.3 3.2 18.9 2.1 17 1.9Z" fill="#e8a382" opacity=".3"/>
+          <path d="M18.6 3.6C19.9 6 20.6 9.8 20.1 13.1C19.8 15.3 19 17.1 17.7 18C20.1 17.6 21.6 15.7 22.1 13C22.6 9.8 21.8 6.2 20.6 3.7C20.1 2.8 19.4 2.1 18.6 1.6Z" fill="#3d1207" opacity=".3"/>
+
+          <!-- 药头颗粒：哑光的关键，没有颗粒就是塑料 -->
+          <g fill="#a8542f" opacity=".3">
+            <circle cx="19.2" cy="4.6" r=".44"/><circle cx="14.5" cy="9.3" r=".4"/>
+            <circle cx="19.7" cy="9.9" r=".34"/><circle cx="15.7" cy="12.8" r=".36"/>
+            <circle cx="18.4" cy="14.2" r=".3"/><circle cx="13.2" cy="6.2" r=".3"/>
+          </g>
+          <g fill="#240a04" opacity=".3">
+            <circle cx="18.2" cy="11.2" r=".4"/><circle cx="14.7" cy="3.6" r=".34"/>
+            <circle cx="13.1" cy="7.4" r=".3"/><circle cx="17.4" cy="8.4" r=".28"/>
+            <circle cx="16.2" cy="16.4" r=".3"/><circle cx="20.4" cy="7" r=".26"/>
+          </g>
+          <path d="M12.9 4.6C14 3.1 15.4 2.2 17 2" stroke="#ffdcc0" stroke-width=".5" opacity=".22" fill="none"/>
+
+          <!-- 药头在杆身上投下的一道影 -->
+          <ellipse cx="17" cy="24.4" rx="3.5" ry="1.15" fill="#2a0f06" opacity=".26"/>
+        </svg>
+        <span class="burn__heat"></span>
+        <span class="burn__char"></span>
+        <span class="burn__flame"></span>
+        <span class="burn__flame-core"></span>
+      </span>
+    </span>
+    <span class="burn__head-glow"></span>
+  </div>
+</div>
+
+<a class="skip" href="#work" data-i="ui.index">Index</a>
+
+<div class="cursor" data-cursor aria-hidden="true">
+  <div class="cursor__ring"><i class="cursor__disc"></i><span class="cursor__label">View</span></div>
+  <svg class="cursor__tip" viewBox="0 0 20 21" aria-hidden="true" focusable="false">
+    <path d="M0 0 L0 16.1 L4.5 12 L7.5 18.4 L10.6 17 L7.6 10.7 L13.6 10.6 Z"/>
+  </svg>
+</div>
+<div class="peek" data-peek aria-hidden="true"><img alt="" data-peek-img></div>
+
+<!-- ============ Navigation ============ -->
+<header class="bar" data-bar>
+  <div class="bar__in">
+    <a class="bar__brand" href="../index.html" aria-label="KASPER DIGITAL STUDIO home">
+      <span class="bar__dot" aria-hidden="true"></span>
+      <span>KASPER<sup>®</sup></span>
+      <span class="bar__name-en">/ DIGITAL STUDIO</span>
+    </a>
+
+    <nav class="bar__nav" aria-label="Main navigation" data-render="nav"></nav>
+
+    <div class="bar__right">
+      <a class="bar__now" href="#work" data-anchor aria-hidden="true" tabindex="-1">
+        <span class="bar__now-no" data-now-no>00</span>
+        <span class="bar__now-sep"></span>
+        <span class="bar__now-name" data-now-name>Index</span>
+      </a>
+      <a class="lang-link" data-lang-link href="../" lang="en">EN</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu" data-menu-btn><span></span></button>
+    </div>
+  </div>
+  <div class="bar__prog" aria-hidden="true"><i data-progress></i></div>
+</header>
+
+<nav class="rail" data-rail aria-label="Section progress"></nav>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="menu__list" aria-label="Mobile navigation" data-render="menu"></nav>
+  <div class="menu__foot">
+    <span class="micro">1952735321@qq.com</span>
+    <span class="micro">Wuhan, China · GMT+8</span>
+    <span class="micro">© 2026 KASPER® / DIGITAL STUDIO</span>
+  </div>
+</div>
+
+<main>
+
+  <!-- ============ Hero ============ -->
+  <section class="hv" id="hero" data-sec="00" data-ink>
+    <div class="kp-geo" aria-hidden="true">
+      <div class="kp-geo__grid"></div>
+      <div class="kp-geo__curve"></div>
+      <div class="kp-geo__slice"></div>
+      <div class="kp-geo__rule"></div>
+    </div>
+    <div class="wrap hv__in">
+      <div class="hv__top">
+        <span class="micro" data-i="hero.eyebrow">作品集 / 2026</span>
+        <span class="micro hv__side" data-i="hero.side">Wuhan · 30.59°N 114.31°E</span>
+      </div>
+
+      <h1 class="kp-hero__title">
+        <span class="line"><span class="line__in" data-i="brand.heroLine1">DESIGNING</span></span>
+        <span class="line"><span class="line__in" data-i="brand.heroLine2">BEYOND THE</span></span>
+        <span class="line"><span class="line__in" data-i="brand.heroLine3">VISIBLE.</span></span>
+      </h1>
+
+      <p class="kp-hero__role" data-i="brand.heroRole"></p>
+      <p class="kp-hero__desc" data-i="brand.heroDesc"></p>
+      <p class="kp-hero__creed" data-i="brand.heroCreed"></p>
+
+      <div class="kp-hero__foot">
+        <a class="kp-hero__explore" href="#work" data-anchor>
+          <span data-i="brand.explore">EXPLORE WORK</span>
+          <span class="kp-arrow" aria-hidden="true">→</span>
+        </a>
+        <span class="micro">KASPER® — 001 / 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Selected Works ============ -->
+  <section class="sec kp-works" id="work" data-sec="01">
+    <div class="wrap">
+      <div class="label-row" data-reveal>
+        <span class="micro label-row__idx">01</span>
+        <span class="micro">SELECTED WORKS / 2024—2026</span>
+        <span class="label-row__spacer"></span>
+        <span class="micro" data-i="sections.work.meta">03 PROJECTS</span>
+      </div>
+      <div class="kp-works__head" style="margin-top:2rem">
+        <h2 data-reveal="lines"><span class="line"><span class="line__in" data-i="brand.worksTitle">SELECTED WORKS / 2024—2026</span></span></h2>
+        <p class="kp-works__note" data-reveal data-i="brand.worksNote"></p>
+      </div>
+      <div class="kp-wgrid" data-render="work"></div>
+    </div>
+  </section>
+
+  <!-- ============ Breathing room ============ -->
+  <div class="kp-breath" aria-hidden="true"><span>03 — PHILOSOPHY / 30.59°N 114.31°E</span></div>
+
+  <!-- ============ Philosophy ============ -->
+  <section class="kp-philosophy" id="philosophy" data-sec="02" data-ink>
+    <div class="kp-philosophy__inner">
+      <span class="kp-philosophy__no" data-i="brand.philosophyNo">03 — PHILOSOPHY</span>
+      <h2 class="kp-philosophy__title">
+        <span class="line"><span class="line__in" style="--d:0ms" data-i="brand.philosophyL1">DESIGN IS NOT JUST</span></span>
+        <span class="line"><span class="line__in" style="--d:110ms" data-i="brand.philosophyL2">WHAT WE SEE.</span></span>
+        <span class="line"><span class="line__in" style="--d:220ms" data-i="brand.philosophyL3">IT’S WHAT WE</span></span>
+        <span class="line"><span class="line__in" style="--d:330ms"><em data-i="brand.philosophyL4">EXPERIENCE.</em></span></span>
+      </h2>
+      <p class="kp-philosophy__desc" data-i="brand.philosophyDesc"></p>
+      <p class="kp-philosophy__zh" data-i="brand.philosophyZh"></p>
+      <p class="kp-philosophy__creed" data-i="brand.philosophyCreed"></p>
+    </div>
+  </section>
+
+  <!-- ============ Practice ============ -->
+  <section class="sec prac" id="practice" data-sec="03">
+    <span class="sec-num" aria-hidden="true" data-num>03</span>
+    <div class="wrap">
+      <div class="label-row" data-reveal>
+        <span class="micro label-row__idx">03</span><span class="micro">Practice</span>
+        <span class="label-row__spacer"></span>
+        <span class="micro" data-i="sections.practice.hint">Tap a card to see the back</span>
+      </div>
+      <div class="proc__head">
+        <div><h2 class="h1 cjk" data-reveal="lines"><span class="line"><span class="line__in" data-i="sections.practice.title">Four moves</span></span></h2></div>
+        <p class="sec__note" data-reveal data-i="sections.practice.note"></p>
+      </div>
+      <div class="prac__grid" data-render="practice"></div>
+    </div>
+  </section>
+
+  <!-- ============ Process belt (horizontal) ============ -->
+  <section class="kp-process" id="process" data-sec="04">
+    <div class="kp-process__head">
+      <span class="micro" data-i="brand.processTitle">PROCESS BELT</span>
+      <h2 data-reveal="lines"><span class="line"><span class="line__in" data-i="sections.experience.title">Experience</span></span></h2>
+      <p class="kp-works__note" data-reveal data-i="brand.processNote"></p>
+    </div>
+    <div class="kp-belt kp-stitch" data-render="process"></div>
+    <div class="exp__list" data-render="experience" style="max-width:var(--maxw);margin:3rem auto 0;padding-inline:var(--margin)"></div>
+  </section>
+
+  <!-- ============ Research ============ -->
+  <section class="sec res is-ink" id="research" data-sec="05" data-theme-watch data-ink>
+    <span class="res__grid" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="label-row" data-reveal>
+        <span class="micro label-row__idx">05</span><span class="micro">Research</span>
+        <span class="label-row__spacer"></span><span class="micro" data-i="sections.research.meta"></span>
+      </div>
+      <div class="proc__head">
+        <div><h2 class="h1 cjk" data-reveal="lines"><span class="line"><span class="line__in" data-i="sections.research.title">Independent Research</span></span></h2></div>
+        <p class="sec__note" data-reveal data-i="sections.research.note"></p>
+      </div>
+      <div class="res__list" data-render="research"></div>
+    </div>
+  </section>
+
+  <!-- ============ Timeline ============ -->
+  <section class="sec tl" id="timeline" data-sec="06">
+    <div class="wrap">
+      <div class="label-row" data-reveal>
+        <span class="micro label-row__idx">06</span><span class="micro">Timeline</span>
+        <span class="label-row__spacer"></span><span class="micro" data-i="sections.timeline.meta"></span>
+      </div>
+      <div class="proc__head">
+        <div><h2 class="h1 cjk" data-reveal="lines"><span class="line"><span class="line__in" data-i="sections.timeline.title">Timeline</span></span></h2></div>
+        <p class="sec__note" data-reveal data-i="sections.timeline.note"></p>
+      </div>
+    </div>
+    <div class="tl__stage" data-tl-stage>
+      <div class="tl__finder" aria-hidden="true">
+        <span class="tl__corner tl__corner--tl"></span><span class="tl__corner tl__corner--tr"></span>
+        <span class="tl__corner tl__corner--bl"></span><span class="tl__corner tl__corner--br"></span>
+        <span class="tl__cross tl__cross--l"></span><span class="tl__cross tl__cross--r"></span>
+        <span class="tl__cross tl__cross--t"></span><span class="tl__cross tl__cross--b"></span>
+        <span class="tl__rec"><i></i>REC</span>
+        <span class="tl__count" data-tl-count>01 / 08</span>
+        <span class="tl__date" data-tl-date>2023.09</span>
+        <span class="tl__scale"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="tl__viewport" data-tl-viewport><div class="tl__film" data-tl-film data-render="timeline"></div></div>
+      <span class="tl__hint micro" aria-hidden="true">Scroll · the film pulls back</span>
+    </div>
+  </section>
+
+  <!-- ============ Honors ============ -->
+  <div class="clients" id="honors" data-sec="07" aria-label="Honors">
+    <div class="wrap clients__inner">
+      <div class="clients__label"><span class="micro">Honors</span><span class="micro micro--fg" data-i="sections.honors.meta"></span></div>
+      <div class="clients__viewport"><div class="clients__track" data-render="honors"></div></div>
+    </div>
+  </div>
+
+  <!-- ============ Experiments ============ -->
+  <section class="kp-exps" id="experiments" data-sec="08">
+    <div class="kp-exps__head">
+      <span class="micro" data-i="brand.expsTitle">EXPERIMENTS / BEYOND THE FRAME</span>
+      <h2 data-reveal="lines"><span class="line"><span class="line__in" data-i="brand.expsTitle">EXPERIMENTS / BEYOND THE FRAME</span></span></h2>
+      <p class="kp-works__note" data-reveal data-i="brand.expsNote"></p>
+    </div>
+    <div class="kp-exps__rail kp-stitch" data-render="exps"></div>
+  </section>
+
+  <!-- ============ About ============ -->
+  <section class="sec about" id="about" data-sec="09">
+    <div class="wrap">
+      <div class="label-row" data-reveal>
+        <span class="micro label-row__idx">09</span><span class="micro">About</span>
+        <span class="label-row__spacer"></span><span class="micro">Wuhan / China</span>
+      </div>
+      <div class="about__head" style="margin-top:clamp(2rem,4vw,3.4rem)">
+        <h2 class="about__statement cjk" data-reveal="lines">
+          <span class="line"><span class="line__in" data-i="about.statement.0"></span></span>
+          <span class="line"><span class="line__in" style="--d:120ms" data-i="about.statement.1"></span></span>
+        </h2>
+      </div>
+      <div class="about__body">
+        <div class="about__text">
+          <p data-reveal data-i="about.body.0"></p>
+          <p data-reveal style="--d:80ms" data-i="about.body.1"></p>
+          <p data-reveal style="--d:160ms" data-i="about.body.2"></p>
+          <div class="about__sign" data-reveal>
+            <span class="about__sign-line" aria-hidden="true"></span>
+            <span class="micro" data-i="about.sign"></span>
+          </div>
+        </div>
+      </div>
+      <div class="caps" data-render="caps"></div>
+    </div>
+  </section>
+
+  <!-- ============ Contact ============ -->
+  <section class="sec contact is-ink" id="contact" data-sec="10" data-theme-watch data-ink>
+    <div class="wrap">
+      <div class="contact__top" data-reveal>
+        <span class="micro"><span class="kp-num">10</span> — Contact</span>
+        <span class="micro" data-i="contact.lead"></span>
+      </div>
+      <h2 class="contact__title" data-reveal="lines">
+        <span class="line"><span class="line__in" data-i="brand.contactL1">HAVE AN IDEA?</span></span>
+        <span class="line"><span class="line__in kp-num" style="--d:120ms" data-i="brand.contactL2">LET’S EXPLORE IT.</span></span>
+      </h2>
+      <div class="contact__mailwrap" data-reveal>
+        <a class="contact__mail" href="mailto:1952735321@qq.com">1952735321@qq.com</a>
+      </div>
+      <div class="contact__grid" data-render="contactCols"></div>
+    </div>
+    <div class="map" data-map>
+      <div class="map__stage">
+        <canvas class="map__cv" data-map-canvas aria-hidden="true"></canvas>
+        <div class="map__ring" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="map__pin" aria-hidden="true"><span></span></div>
+        <span class="map__label"><b data-i="contact.map.place">Wuhan</b><i data-i="contact.map.coord">30.59°N / 114.31°E</i></span>
+      </div>
+      <div class="map__foot"><span class="micro" data-i="contact.map.label">Here</span><span class="micro">Wuhan, Hubei · GMT+8</span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr is-ink">
+  <div class="wrap ftr__inner">
+    <div class="ftr__left"><span class="micro">© 2026 KASPER® / DIGITAL STUDIO</span><span class="micro">Hand-written HTML / CSS / JS · no framework</span></div>
+    <div class="ftr__left ftr__right"><span class="micro" data-ftr-now>00 / 11</span><a class="ftr__top" href="#top" data-anchor><span data-i="ui.top">Top</span><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 10V2M2.5 5.5L6 2l3.5 3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </div>
+</footer>
+
+<script>window.YK_LANG='zh';window.YK_OTHER='../';window.YK_OTHER_LANG='en';window.ROOT='../';window.BASE_PATH='../';</script>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/content-brand.js"></script>
+<script src="../assets/js/projects.js"></script>
+<script src="../assets/js/pathfix.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/kasper.js"></script>
+<script src="../assets/js/v3.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/components.js"></script>
+<script src="../assets/js/editorial.js"></script>
+<script src="../assets/js/map.js"></script>
+<script src="../assets/js/burn.js"></script>
+<script>
+window.setTimeout(function () {
+  if (document.documentElement.classList.contains("burn-live")) return;
+  var b = document.querySelector("[data-burn]");
+  if (b && b.parentNode) b.parentNode.removeChild(b);
+  document.documentElement.classList.remove("burn-pending", "burn-on");
+  document.dispatchEvent(new CustomEvent("burn:reveal"));
+}, 4000);
+</script>
+</body>
+</html>

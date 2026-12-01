@@ -21,11 +21,12 @@ window.CONTENT = {
     },
 
     nav: [
-      { id: 'work',       label: '作品', short: 'Work' },
-      { id: 'practice',   label: '实践', short: 'Practice' },
-      { id: 'experience', label: '经历', short: 'Experience' },
-      { id: 'about',      label: '关于', short: 'About' },
-      { id: 'contact',    label: '联系', short: 'Contact' }
+      { id: 'work',        label: '作品', short: 'Work' },
+      { id: 'philosophy',  label: '主张', short: 'Idea' },
+      { id: 'practice',    label: '实践', short: 'Practice' },
+      { id: 'experiments', label: '实验', short: 'Lab' },
+      { id: 'about',       label: '关于', short: 'About' },
+      { id: 'contact',     label: '联系', short: 'Contact' }
     ],
 
     hero: {
@@ -139,7 +140,7 @@ window.CONTENT = {
       title: ['说说话。', 'Say hello.'],
       lead: '不一定是项目。一个问题、一句反对意见，都很欢迎。',
       cols: [
-        { h: '社交媒体', links: ['站酷', '小红书', 'GitHub'] },
+        { h: '下载 / CV', links: ['Download CV ↗'], href: 'assets/cv/Yiquan-Kuai-CV.pdf' },
         { h: '当前状态', v: '在校 · 2027 届', sub: '接受实习与联合课题' },
         { h: '坐标', v: '武汉 · 中国', sub: '30.59°N 114.31°E' }
       ],
@@ -161,11 +162,12 @@ window.CONTENT = {
     },
 
     nav: [
-      { id: 'work',       label: 'Work', short: '作品' },
-      { id: 'practice',   label: 'Practice', short: '实践' },
-      { id: 'experience', label: 'Experience', short: '经历' },
-      { id: 'about',      label: 'About', short: '关于' },
-      { id: 'contact',    label: 'Contact', short: '联系' }
+      { id: 'work',        label: 'Work', short: '作品' },
+      { id: 'philosophy',  label: 'Idea', short: '主张' },
+      { id: 'practice',    label: 'Practice', short: '实践' },
+      { id: 'experiments', label: 'Lab', short: '实验' },
+      { id: 'about',       label: 'About', short: '关于' },
+      { id: 'contact',     label: 'Contact', short: '联系' }
     ],
 
     hero: {
@@ -279,7 +281,7 @@ window.CONTENT = {
       title: ['Let’s talk.', '说说话。'],
       lead: 'Not necessarily a project. A question, or a disagreement, is just as welcome.',
       cols: [
-        { h: 'Elsewhere', links: ['ZCOOL', 'RED', 'GitHub'] },
+        { h: 'Download', links: ['Download CV ↗'], href: 'assets/cv/Yiquan-Kuai-CV.pdf' },
         { h: 'Status', v: 'Student · class of 2027', sub: 'Open to internships and joint research' },
         { h: 'Location', v: 'Wuhan, China', sub: '30.59°N 114.31°E' }
       ],

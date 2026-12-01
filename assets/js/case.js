@@ -9,9 +9,7 @@
   var $ = function (s, c) { return (c || doc).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); };
 
-  var LKEY = 'yk.lang';
-  var lang = 'zh';
-  try { var sv = localStorage.getItem(LKEY); if (sv === 'en' || sv === 'zh') lang = sv; } catch (e) {}
+  var lang = (window.YK_LANG === 'zh') ? 'zh' : 'en';
 
   var list = window.PROJECTS || [];
   if (!list.length) return;
@@ -456,6 +454,26 @@
       '</div></div></section>';
   };
 
+  /* ---------------- KASPER 全幅出血 + 窄栏叙事 ---------------- */
+  function kpBleed() {
+    var host = $('[data-c="kpBleed"]');
+    if (!host) return;
+    var obs = (window.CONTENT && window.CONTENT[lang] && window.CONTENT[lang].workObs || {})[P0.slug] || '';
+    var note = (EN[P0.slug] && EN[P0.slug].statementEn) ? EN[P0.slug].statementEn.split('.')[0] + '.' : '';
+    host.innerHTML =
+      '<figure class="kp-bleed">' +
+        '<img class="kp-bleed__img" src="' + esc(P0.cover) + '" alt="' + esc(P0.coverAlt || '') + '" width="1536" height="957">' +
+        '<span class="kp-bleed__veil" aria-hidden="true"></span>' +
+        '<span class="kp-bleed__tag">' + esc(P0.en) + ' · ' + esc(P0.year) + '</span>' +
+      '</figure>' +
+      '<div class="kp-narrow">' +
+        '<span class="kp-narrow__no">' + (lang === 'en' ? 'FIELD NOTE — ONE OBSERVATION' : '现场笔记 — 一句具体观察') + '</span>' +
+        '<p class="kp-narrow__obs">' + esc(obs) + '</p>' +
+        '<p class="kp-narrow__body">' + esc(note) + '</p>' +
+        '<hr class="kp-narrow__rule">' +
+      '</div>';
+  }
+
   /* ---------------- 渲染整页 ---------------- */
   var current = null;   /* 当前渲染的 screens 集合，供弹窗使用 */
 
@@ -465,11 +483,11 @@
     root.setAttribute('data-theme', P.theme || 'culinary');
 
     /* 文档 */
-    document.title = (lang === 'en' ? P.en + ' — Yiquan Kuai' : P.name + ' · ' + P.en + ' — 蒯义泉 作品集');
+    document.title = (lang === 'en' ? P.en + ' — KASPER® / DIGITAL STUDIO' : P.name + ' · ' + P.en + ' — KASPER® / DIGITAL STUDIO');
     var desc = $('meta[name="description"]');
     if (desc) desc.setAttribute('content', P.intro);
     var ogt = $('meta[property="og:title"]');
-    if (ogt) ogt.setAttribute('content', (lang === 'en' ? P.en : P.name) + ' — Yiquan Kuai');
+    if (ogt) ogt.setAttribute('content', (lang === 'en' ? P.en : P.name) + ' — KASPER® / DIGITAL STUDIO');
     var ogd = $('meta[property="og:description"]');
     if (ogd) ogd.setAttribute('content', P.intro);
     var ogi = $('meta[property="og:image"]');
@@ -508,7 +526,7 @@
 
     /* 下一项 */
     var nextLink = $('[data-c="next"]');
-    if (nextLink) nextLink.setAttribute('href', 'case.html?p=' + NEXT0.slug);
+    if (nextLink) nextLink.setAttribute('href', (window.BASE_PATH || '') + 'case.html?p=' + NEXT0.slug);
     var nextName = lang === 'en' && EN[NEXT0.slug] ? NEXT0.en : NEXT0.name;
     set('[data-c="next-name"]', nextName);
     var nc = $('[data-c="next-cover"]');
@@ -886,24 +904,13 @@
 
   window.addEventListener('resize', function () { measure(); });
 
-  doc.addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('[data-lang-btn]') : null;
-    if (!b) return;
-    lang = lang === 'zh' ? 'en' : 'zh';
-    try { localStorage.setItem(LKEY, lang); } catch (err) {}
-    doc.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
-    doc.documentElement.classList.toggle('lang-en', lang === 'en');
-    doc.documentElement.setAttribute('data-lang', lang);
-    render();
-    $$('[data-reveal]').forEach(function (el) { el.classList.add('is-in'); });
-  });
-
   /* ---------------- 启动 ---------------- */
   doc.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
   doc.documentElement.classList.toggle('lang-en', lang === 'en');
   doc.documentElement.setAttribute('data-lang', lang);
 
   bindLb();
+  kpBleed();
   bindReel();
   render();
 })();

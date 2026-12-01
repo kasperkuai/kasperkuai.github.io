@@ -1,0 +1,5 @@
+      { tag: '02A', t: 'THREE STATES, ONE GEOGRAPHY', tz: '一种地理，三种时态', type: 'viz', viz: 'states',
+        en: ['The same coordinates, one century and a half apart. Scrub the timeline, or jump between the three states — the mechanic the game is built on is that you only ever see a past you have already changed.'],
+        zh: ['同一组坐标，相隔一个半世纪。拖动时间线，或在三种时态间跳转——游戏的机制就是：你只能看见自己已经改变过的过去。'],
+        note: 'Drawn procedurally in the browser as an illustration of the narrative map. Not in-game footage, and no production art is shown.',
+        noteZh: '在浏览器里程序化绘制，作为叙事地图的示意。非游戏内画面，也没有展示制作美术。' },

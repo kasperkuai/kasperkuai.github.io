@@ -61,7 +61,7 @@
 
   /* ---------------- sections ---------------- */
   function head(s) {
-    return '<div class="cs-sec__head"><span class="cs-sec__no">' + esc(s.k) + '</span>' +
+    return '<div class="cs-sec__head"><span class="cs-sec__no">' + esc(s.tag || s.k) + '</span>' +
       '<h2 class="cs-sec__t">' + esc(L(s, 't', 'tz')) + '</h2></div>';
   }
 
@@ -104,7 +104,23 @@
       '<figcaption class="mono wrap" style="margin-top:.7rem">' + esc(L(s, 'cap', 'capZh')) + '</figcaption></div></section>';
   }
 
-  var R = { text: secText, steps: secSteps, stats: secStats, gallery: secGallery, wide: secWide };
+  /* Interactive section: case.js only emits the shell (heading, prose, an empty
+     stage). The stage is filled by case-viz.js (SVG diagrams) or gl/explode.js
+     (WebGL), both of which re-mount when this markup is rebuilt. */
+  function secViz(s) {
+    return '<section class="cs-sec wrap csx" data-csx="' + esc(s.viz) + '">' + head(s) +
+      (L(s, 'en', 'zh').length
+        ? '<div class="cs-body"><div></div><div class="cs-body__in">' + paras(L(s, 'en', 'zh')) + '</div></div>'
+        : '') +
+      '<div class="csx__frame" data-csx-stage></div>' +
+      (s.note
+        ? '<p class="csx__note"><span class="mono">' + (lang === 'zh' ? '说明' : 'NOTE') + '</span> ' +
+          esc(L(s, 'note', 'noteZh')) + '</p>'
+        : '') +
+      '</section>';
+  }
+
+  var R = { text: secText, steps: secSteps, stats: secStats, gallery: secGallery, wide: secWide, viz: secViz };
 
   function renderBody() {
     var html = (P.sections || []).map(function (s) { return (R[s.type] || secText)(s); }).join('');
@@ -117,6 +133,7 @@
       '</a></section>';
 
     bodyHost.innerHTML = html;
+    doc.dispatchEvent(new CustomEvent('kasper:case', { detail: { slug: P.slug } }));
   }
 
   /* ---------------- lightbox ---------------- */

@@ -84,8 +84,15 @@
   var started = Date.now();
   var progress = 0;
   var real = 0;
+  /* arriving from a designed next-project hand-off? then there is nothing to
+     measure — skip the numeric loader so the progress count never replays */
+  var skipLoader = false;
+  try {
+    skipLoader = sessionStorage.getItem('kasper:pnext') === '1';
+    if (skipLoader) sessionStorage.removeItem('kasper:pnext');
+  } catch (e) {}
 
-  if (loader) {
+  if (loader && !skipLoader) {
     var letters = $$('.ld__l', loader);
     letters.forEach(function (el, i) { el.style.transitionDelay = (i * 46 + 120) + 'ms'; });
     requestAnimationFrame(function () { loader.classList.add('is-in'); });
@@ -117,6 +124,7 @@
     real = Math.max(real, loadFraction());
     progress = Math.min(1, progress + (real - progress) * 0.22 + 0.012);
     if (loader && loader.dataset.pre === '1') return;   /* inline preloader owns the count */
+    if (skipLoader) return;
     if (lbar) lbar.style.transform = 'scaleX(' + progress.toFixed(3) + ')';
     if (lpct) lpct.textContent = String(Math.round(progress * 100)).padStart(3, '0');
   }, 48);
@@ -132,6 +140,11 @@
     finished = true;
     clearInterval(tick);
     clearInterval(noteTimer);
+    if (skipLoader && loader) {
+      loader.setAttribute('hidden', '');
+      afterLift();
+      return;
+    }
     /* On pages carrying the inline preloader (the home page) that script owns
        the count, the ring and the lift. Hand over and wait for its event —
        otherwise `load` can fire early and cut the sequence at ~75%. */
@@ -154,6 +167,11 @@
     }, wait);
   }
   body.classList.add('is-lock');
+  if (skipLoader && loader) {
+    /* a designed hand-off just played — reveal at once, never wait on load */
+    loader.setAttribute('hidden', '');
+    body.classList.remove('is-lock');
+  }
   if (doc.readyState === 'complete') done();
   else window.addEventListener('load', done);
   setTimeout(done, 2600);
@@ -364,6 +382,27 @@
 
   /* ---------------- 7. Page transitions ---------------- */
   var veil = $('[data-veil]');
+  var pstage = $('[data-pnext-stage]');
+  var pBusy = false;
+  /* Next-project links get a designed hand-off instead of the plain veil:
+     a rule opens, the title rises, then we travel. No progress readout. */
+  function projectHandoff(a, href) {
+    if (!pstage || pBusy) return false;
+    pBusy = true;
+    var set = function (sel, v) { var el = pstage.querySelector(sel); if (el) el.textContent = v || ''; };
+    set('[data-pnext-name]', a.getAttribute('data-pnext-title'));
+    set('[data-pnext-num]', a.getAttribute('data-pnext-no'));
+    set('[data-pnext-cat]', a.getAttribute('data-pnext-cat'));
+    set('[data-pnext-lab]', lang === 'zh' ? '下一个项目' : 'NEXT PROJECT');
+    /* make sure a finishing loader cannot intercept the hand-off */
+    if (loader && !loader.hasAttribute('hidden')) loader.setAttribute('hidden', '');
+    pstage.classList.add('is-on');
+    /* tell the destination case to skip its numeric loader — the designed
+       hand-off already carried the transition, a progress count would repeat it */
+    try { sessionStorage.setItem('kasper:pnext', '1'); } catch (e) {}
+    setTimeout(function () { location.href = href; }, 1750);
+    return true;
+  }
   doc.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('a') : null;
     if (!a) return;
@@ -372,12 +411,18 @@
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     if (!/\.html/.test(href)) return;
     if (href.indexOf('#') > -1) return;
-    if (reduced || !veil) return;
+    if (reduced || pBusy) return;
     e.preventDefault();
+    if (a.hasAttribute('data-pnext') && projectHandoff(a, href)) return;
+    if (!veil) { location.href = href; return; }
     veil.classList.add('is-out');
     setTimeout(function () { location.href = href; }, 380);
   });
-  window.addEventListener('pageshow', function () { if (veil) veil.classList.remove('is-out'); });
+  window.addEventListener('pageshow', function () {
+    if (veil) veil.classList.remove('is-out');
+    if (pstage) pstage.classList.remove('is-on');
+    pBusy = false;
+  });
 
   /* ---------------- 8. Copy ---------------- */
   doc.addEventListener('click', function (e) {

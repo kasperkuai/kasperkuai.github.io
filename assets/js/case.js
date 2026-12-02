@@ -184,9 +184,12 @@
     var html = (P.sections || []).map(function (s) { return (R[s.type] || secText)(s); }).join('');
 
     var N = window.K.bySlug(P.next || 'virtuwear');
-    html += '<section class="cs-next wrap"><a class="cs-next__a" href="case.html?p=' + esc(N.slug) + '" data-cursor="view">' +
+    var NT = L(N, 'title', 'titleZh'), NN = N.no || '';
+    html += '<section class="cs-next wrap"><a class="cs-next__a" href="case.html?p=' + esc(N.slug) + '" data-cursor="view"' +
+      ' data-pnext="1" data-pnext-title="' + esc(NT) + '" data-pnext-no="' + esc(NN) + '"' +
+      ' data-pnext-cat="' + esc(L(N, 'cat', 'catZh')) + '">' +
       '<span class="mono">' + (lang === 'zh' ? '下一个项目' : 'Next project') + '</span>' +
-      '<span class="cs-next__t">' + esc(L(N, 'title', 'titleZh')) + '</span>' +
+      '<span class="cs-next__t">' + esc(NT) + '</span>' +
       '<svg width="26" height="26" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg>' +
       '</a></section>';
 

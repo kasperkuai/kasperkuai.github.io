@@ -1,0 +1,113 @@
+/* ==========================================================================
+   ATMOSPHERE — site-wide background depth + scroll feel.
+   An additive layer loaded after atelier.css (and before home.css). It never
+   touches the bilingual dictionary, the page-transition overlays or the live
+   canvases; it only supplies the ground they sit on and the way it moves.
+   ========================================================================== */
+
+/* The native smooth scroll fights a spring-driven proxy: one long, opaque
+   animation on top of another. The proxy owns the easing from here on. */
+html { scroll-behavior: auto; }
+html, body { overscroll-behavior-y: none; }
+/* the atmosphere sheet and the album rooms bleed past the frame on purpose;
+   clip the horizontal overflow without creating a scroll container */
+html, body { overflow-x: clip; }
+
+:root {
+  --atm-a: 159, 232, 224;   /* aqua   */
+  --atm-b: 255, 226, 184;   /* warm   */
+  --atm-c: 198, 242, 75;    /* acid   */
+  --atm-tone: 1;
+}
+
+/* A graded ground instead of one flat black: a cold upper field, a warm
+   horizon and a faint acid trace at the very bottom of the viewport. */
+body {
+  background:
+    radial-gradient(140% 82% at 50% -14%, rgba(var(--atm-b), .05), transparent 62%),
+    radial-gradient(110% 64% at 6% 110%, rgba(var(--atm-a), .04), transparent 62%),
+    #0a0b0d;
+}
+
+/* Let the atmosphere read through the two section grounds. */
+.sec--surface { background: rgba(18, 20, 22, .62); }
+.sec--black   { background: rgba(9, 10, 11, .44); }
+
+/* ---- the fixed atmosphere sheet (first child of <body>, z-index 0) ------- */
+.atmos {
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none; overflow: hidden;
+  contain: strict;
+}
+.atmos__wash, .atmos__grid, .atmos__beam { will-change: transform; }
+
+.atmos__wash {
+  position: absolute; inset: -24%;
+  background:
+    radial-gradient(36% 30% at 20% 26%, rgba(var(--atm-a), calc(.105 * var(--atm-tone))), transparent 72%),
+    radial-gradient(42% 34% at 78% 68%, rgba(var(--atm-b), calc(.08 * var(--atm-tone))), transparent 74%),
+    radial-gradient(30% 26% at 52% 94%, rgba(var(--atm-c), calc(.055 * var(--atm-tone))), transparent 72%);
+  transition: background 1.5s var(--ease, ease);
+}
+.atmos__grid {
+  position: absolute; inset: -18%;
+  background-image:
+    linear-gradient(rgba(242, 241, 237, .028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242, 241, 237, .028) 1px, transparent 1px);
+  background-size: 92px 92px;
+  -webkit-mask-image: radial-gradient(80% 70% at 50% 46%, #000 10%, transparent 88%);
+          mask-image: radial-gradient(80% 70% at 50% 46%, #000 10%, transparent 88%);
+}
+.atmos__beam {
+  position: absolute; top: -45%; bottom: -45%; left: 56%; width: 30vw;
+  background: linear-gradient(90deg,
+    transparent 0%, rgba(var(--atm-a), .045) 42%, rgba(var(--atm-b), .018) 58%, transparent 100%);
+  transform: rotate(18deg);
+}
+/* a hairline horizon that makes the ground feel engineered, not painted */
+.atmos__horizon {
+  position: absolute; left: 0; right: 0; top: 62%; height: 1px;
+  background: linear-gradient(90deg,
+    transparent, rgba(var(--atm-a), .14) 28%, rgba(var(--atm-b), .10) 62%, transparent);
+  opacity: .55;
+}
+
+/* ---- per-zone colour stories -------------------------------------------- */
+body[data-atm-zone="work"]    { --atm-a: 255, 226, 184; --atm-b: 159, 232, 224; }
+body[data-atm-zone="system"]  { --atm-a: 198, 242, 75;  --atm-b: 159, 232, 224; }
+body[data-atm-zone="explore"] { --atm-a: 166, 155, 255; --atm-b: 255, 226, 184; }
+body[data-atm-zone="lab"]     { --atm-a: 159, 232, 224; --atm-b: 198, 242, 75; }
+body[data-atm-zone="foot"]    { --atm-tone: .6; }
+
+/* page-level accents so each section of the site has its own climate */
+body[data-page="work"]        { --atm-b: 255, 226, 184; }
+body[data-page="experiments"] { --atm-a: 198, 242, 75;  --atm-c: 159, 232, 224; }
+body[data-page="research"]    { --atm-a: 166, 155, 255; }
+body[data-page="about"]       { --atm-b: 242, 241, 237; }
+body[data-page="contact"]     { --atm-a: 159, 232, 224; --atm-c: 255, 226, 184; }
+body[data-page="case"]        { --atm-b: 255, 226, 184; }
+
+/* ---- section heads: a quiet light rule under the title ------------------ */
+.shead::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 1px;
+  background: linear-gradient(90deg,
+    rgba(var(--atm-a), .28), rgba(242,241,237,.10) 38%, transparent 76%);
+  pointer-events: none;
+}
+
+/* ---- reveal: lighter, springier, less travel ---------------------------- */
+[data-rv], .shead, .phead__t, .cs__hero .cs__t {
+  transition-duration: .9s !important;
+  transition-timing-function: cubic-bezier(.16, 1.12, .3, 1) !important;
+}
+
+@media (max-width: 860px) {
+  .atmos__grid { background-size: 64px 64px; }
+  .atmos__wash { inset: -14%; }
+  .atmos__beam { width: 60vw; left: 42%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .atmos__wash { transition: none; }
+  [data-rv], .shead, .phead__t, .cs__hero .cs__t { transition-duration: .01ms !important; }
+}

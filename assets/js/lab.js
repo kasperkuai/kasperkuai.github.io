@@ -278,25 +278,29 @@
       for (var i = 1; i <= CODE[ch].length; i++) PREFIX[CODE[ch].slice(0, i)] = true;
     });
 
-    var buf = '', out = '', settle = null, bad = false;
+    var buf = '', out = '', settle = null, wordGap = null, bad = false;
     var tone = null, ctx = null, down = 0, holding = false, ticking = false, longNow = false;
 
-    var root = doc.createElement('div'); root.className = 'mo mo--letters';
+    var root = doc.createElement('div'); root.className = 'mo mo--tape';
     var top = doc.createElement('div'); top.className = 'mo__top';
-    var outEl = doc.createElement('p'); outEl.className = 'mo__out';
+    var tape = doc.createElement('div'); tape.className = 'mo__tape';
+    var rewindBtn = doc.createElement('button'); rewindBtn.type = 'button'; rewindBtn.className = 'mo__rewind';
+    rewindBtn.setAttribute('aria-label', tx('Rewind the tape', '倒回纸带'));
+    rewindBtn.innerHTML = '<span class="mo__reel"></span>';
+    var outEl = doc.createElement('div'); outEl.className = 'mo__tape-run';
     var status = doc.createElement('p'); status.className = 'mo__score mono';
-    top.appendChild(outEl); top.appendChild(status);
+    tape.appendChild(rewindBtn); tape.appendChild(outEl);
+    top.appendChild(tape); top.appendChild(status);
 
     var stage = doc.createElement('div'); stage.className = 'mo__stage';
     var left = doc.createElement('div'); left.className = 'mo__left';
     var codeEl = doc.createElement('div'); codeEl.className = 'mo__code';
     var key = doc.createElement('button'); key.type = 'button'; key.className = 'mo__key';
-    key.innerHTML = '<span class="mo__dot"></span><span class="mo__dash"></span><b>PRESS</b>';
-    var actions = doc.createElement('div'); actions.className = 'mo__actions';
-    var del = doc.createElement('button'); del.type = 'button'; del.className = 'mo__act';
-    var space = doc.createElement('button'); space.type = 'button'; space.className = 'mo__act';
-    var reset = doc.createElement('button'); reset.type = 'button'; reset.className = 'mo__act';
-    actions.appendChild(del); actions.appendChild(space); actions.appendChild(reset);
+    key.setAttribute('aria-label', tx('Telegraph key', '电报电键'));
+    key.innerHTML =
+      '<span class="mo__base"></span><span class="mo__post"></span>' +
+      '<span class="mo__lever"><i class="mo__knob"></i></span>' +
+      '<span class="mo__keylabel mono">KEY</span>';
 
     var map = doc.createElement('div'); map.className = 'mo__map';
     map.innerHTML = Object.keys(CODE).map(function (ch) {
@@ -305,32 +309,34 @@
     }).join('');
     var hint = doc.createElement('p'); hint.className = 'mo__hint mono';
 
-    left.appendChild(codeEl); left.appendChild(key); left.appendChild(actions);
+    left.appendChild(codeEl); left.appendChild(key);
     stage.appendChild(left); stage.appendChild(map);
     root.appendChild(top); root.appendChild(stage); root.appendChild(hint);
     host.appendChild(root);
 
     var langHandler = paint;
+    function codeMarks(ch) {
+      return CODE[ch] ? CODE[ch].replace(/\./g, '·').replace(/-/g, '—') : '';
+    }
     function paint() {
       outEl.innerHTML = out
-        ? out.split('').map(function (ch) {
-            return ch === ' ' ? '<i class="mo__sp">␣</i>' : '<span class="mo__ch">' + ch + '</span>';
+        ? out.split('').map(function (ch, i) {
+            if (ch === ' ') return '<i class="mo__sp">␣</i>';
+            return '<span class="mo__stamp" data-i="' + i + '" role="button" tabindex="0" ' +
+              'aria-label="' + tx('Erase this letter', '擦掉这个字母') + '">' +
+              '<b>' + ch + '</b><i>' + codeMarks(ch) + '</i></span>';
           }).join('') + '<b class="mo__caret"></b>'
-        : '<span class="mo__empty">' + tx('TYPE A LETTER…', '敲一个字母…') + '</span>';
+        : '<span class="mo__empty">' + tx('KEY THE TAPE…', '在纸带上敲字…') + '</span>';
       status.textContent = buf
-        ? tx('COMPOSING · WAIT FOR THE GAP', '正在拼写 · 停顿即成字')
+        ? tx('COMPOSING · PAUSE TO SET', '正在拼写 · 停顿成字')
         : tx('26 LETTERS · A–Z', '26 个字母 · A–Z');
       codeEl.textContent = buf
         ? buf.replace(/\./g, '·').replace(/-/g, '—')
         : tx('TAP · HOLD', '轻点 · 长按');
       codeEl.classList.toggle('is-bad', bad);
-      key.querySelector('b').textContent = tx('PRESS', '按住');
-      del.textContent = tx('⌫ DEL', '⌫ 删除');
-      space.textContent = tx('␣ SPACE', '␣ 空格');
-      reset.textContent = tx('CLEAR', '清空');
       hint.textContent = tx(
-        'TAP = DOT · HOLD = DASH · DOUBLE-CLICK = UNDO · RIGHT-CLICK = SPACE',
-        '轻点＝点 · 长按＝划 · 双击＝退格 · 右键＝空格');
+        'TAP = DOT · HOLD = DASH · TWO SHORT GAPS = LETTER · LONG GAP = WORD · TAP A LETTER TO ERASE',
+        '轻点＝点 · 长按＝划 · 短停顿＝成字 · 长停顿＝空格 · 点纸带上的字母可擦除');
       Array.prototype.forEach.call(map.querySelectorAll('.mo__cell'), function (cell) {
         var ch = cell.getAttribute('data-ch');
         cell.classList.toggle('is-live', !!buf && CODE[ch] === buf);
@@ -366,7 +372,7 @@
       bad = false; buf = ''; paint();
     }
     function addSignal(sym) {
-      clearTimeout(settle); clearBad();
+      clearTimeout(settle); clearTimeout(wordGap); clearBad();
       buf += sym;
       if (buf.length > 4 || !PREFIX[buf]) {
         bad = true; paint();
@@ -388,16 +394,30 @@
         cell.classList.add('is-hit');
         setTimeout(function () { cell.classList.remove('is-hit'); }, 620);
       }
+      armWordGap();
     }
-    function backspace() {
-      clearTimeout(settle); clearBad();
-      if (buf) { paint(); return; }
-      out = out.slice(0, -1); paint();
+    function armWordGap() {
+      /* a longer silence is the word gap — no SPACE button needed */
+      clearTimeout(wordGap);
+      wordGap = setTimeout(function () {
+        if (!buf && out && out.charAt(out.length - 1) !== ' ') { out += ' '; paint(); }
+      }, 1500);
     }
-    function addSpace() {
-      clearTimeout(settle);
-      if (buf) commit();
-      out += ' '; paint();
+    function backspace(at) {
+      clearTimeout(settle); clearTimeout(wordGap);
+      if (bad) { bad = false; buf = ''; paint(); return; }
+      if (buf) { buf = buf.slice(0, -1); paint(); return; }
+      if (typeof at === 'number' && at >= 0) {
+        out = out.slice(0, at) + out.slice(at + 1);   /* tap a stamp to erase it */
+      } else if (out) {
+        out = out.slice(0, -1);
+      }
+      paint();
+      if (out) armWordGap();
+    }
+    function rewind() {
+      clearTimeout(settle); clearTimeout(wordGap);
+      buf = ''; out = ''; bad = false; paint();
     }
 
     function startHold(e) {
@@ -429,12 +449,17 @@
     key.addEventListener('pointerleave', endHold);
     key.addEventListener('pointercancel', endHold);
     key.addEventListener('dblclick', function (e) { e.preventDefault(); backspace(); });
-    key.addEventListener('contextmenu', function (e) { e.preventDefault(); addSpace(); });
-    del.addEventListener('click', backspace);
-    space.addEventListener('click', addSpace);
-    reset.addEventListener('click', function () {
-      clearTimeout(settle); buf = ''; out = ''; bad = false; paint();
+    key.addEventListener('contextmenu', function (e) { e.preventDefault(); backspace(); });
+    outEl.addEventListener('click', function (e) {
+      var stamp = e.target.closest ? e.target.closest('.mo__stamp') : null;
+      if (stamp) backspace(parseInt(stamp.getAttribute('data-i'), 10));
     });
+    outEl.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var stamp = e.target.closest ? e.target.closest('.mo__stamp') : null;
+      if (stamp) { e.preventDefault(); backspace(parseInt(stamp.getAttribute('data-i'), 10)); }
+    });
+    rewindBtn.addEventListener('click', rewind);
     doc.addEventListener('kasper:lang', langHandler);
 
     paint();

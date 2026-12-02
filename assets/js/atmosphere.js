@@ -63,13 +63,21 @@
      and the glow loop feeds it the pointer drift. */
   var gx = win.innerWidth / 2, gy = win.innerHeight * 0.4;
   var bgScroll = 0;
+  /* scroll-speed reactive flow: paint() measures how fast the page is
+     moving and feeds it here. Fast scrolling speeds the wave animations
+     up and widens the drift; when scrolling stops everything eases back
+     to the calm 12s/14s base within ~1s (see the reset timer in paint). */
+  var scrollVel = 0, lastScrollY = 0, lastScrollT = 0, flowReset = 0;
+  var bg2 = layer.querySelector('.atmos__bg2');
   function bgTransform() {
     if (!bg || reduced) return;
     /* slow autonomous drift on top of pointer/scroll parallax, so the
        waves keep flowing even when the pointer is still: a horizontal
-       sine (±26px, ~31s period) the inset slack absorbs without an edge. */
+       sine (±26px, ~31s period) the inset slack absorbs without an edge.
+       Amplitude grows with scroll speed (up to ~2x while flicking). */
     var t = Date.now() / 1000;
-    var dx = Math.sin(t / 5) * 26, dy = Math.cos(t / 7) * 12;
+    var amp = 1 + Math.min(scrollVel, 4) * 0.25;
+    var dx = Math.sin(t / 5) * 26 * amp, dy = Math.cos(t / 7) * 12 * amp;
     var px = (((gx - win.innerWidth / 2) * 0.012) + dx).toFixed(2);
     var py = (((gy - win.innerHeight / 2) * 0.012 + bgScroll * -0.02) + dy).toFixed(1);
     bg.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0)';
@@ -127,6 +135,25 @@
   function paint(y) {
     updateProg(y);
     bgScroll = y;
+    /* measure scroll speed (px/ms, smoothed) and let the waves answer it:
+       fast flick -> animations run up to ~2.5x faster; calm -> back to base. */
+    var now = Date.now();
+    if (lastScrollT) {
+      var dt = Math.max(now - lastScrollT, 1);
+      var v = Math.abs(y - lastScrollY) / dt;
+      scrollVel = scrollVel * 0.8 + v * 0.2;
+      var dur1 = Math.max(12 / (1 + scrollVel * 0.9), 5).toFixed(1);
+      var dur2 = Math.max(14 / (1 + scrollVel * 0.9), 6).toFixed(1);
+      if (bg) bg.style.animationDuration = dur1 + 's';
+      if (bg2) bg2.style.animationDuration = dur2 + 's';
+      clearTimeout(flowReset);
+      flowReset = setTimeout(function () {
+        scrollVel = 0;
+        if (bg) bg.style.animationDuration = '12s';
+        if (bg2) bg2.style.animationDuration = '14s';
+      }, 900);
+    }
+    lastScrollY = y; lastScrollT = now;
     bgTransform();
     if (reduced) return;
     wash.style.transform = 'translate3d(0,' + (-y * .10 + band).toFixed(1) + 'px,0)';

@@ -53,18 +53,18 @@ body {
   background-position: 50% 78%;
   background-repeat: no-repeat;
   opacity: .8;
-  /* slow wave flow: background-position-Y drifts 55% -> 95% over 16s, so
+  /* slow wave flow: background-position-Y drifts 45% -> 100% over 12s, so
      the crest visibly rises and falls within a few seconds of watching.
      Vertical drift is used on purpose — with background-size: cover the
      image is wider than the viewport, so there is no horizontal slack at
      all and a left-right position animation moves nothing. The image is
      taller than the viewport after cover scaling, so vertical position
      has ~380px of slack. */
-  animation: bgFlow 16s ease-in-out infinite alternate;
+  animation: bgFlow 12s ease-in-out infinite alternate;
 }
 @keyframes bgFlow {
-  from { background-position: 50% 55%; }
-  to   { background-position: 50% 95%; }
+  from { background-position: 50% 45%; }
+  to   { background-position: 50% 100%; }
 }
 /* second wave layer: the same image, offset and flowing the opposite way
    at a different speed, blended over the first — two crests sliding past
@@ -77,11 +77,11 @@ body {
   background-repeat: no-repeat;
   opacity: .45;
   mix-blend-mode: screen;
-  animation: bgFlow2 22s ease-in-out infinite alternate;
+  animation: bgFlow2 14s ease-in-out infinite alternate;
 }
 @keyframes bgFlow2 {
-  from { background-position: 50% 92%; }
-  to   { background-position: 50% 58%; }
+  from { background-position: 50% 96%; }
+  to   { background-position: 50% 48%; }
 }
 .atmos__bg-shade {
   position: absolute; inset: 0;

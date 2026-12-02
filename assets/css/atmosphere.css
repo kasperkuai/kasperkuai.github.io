@@ -53,17 +53,35 @@ body {
   background-position: 50% 78%;
   background-repeat: no-repeat;
   opacity: .8;
-  /* slow wave flow: background-position-Y drifts 62% -> 88%. Vertical drift
-     is used on purpose — with background-size: cover the image is wider
-     than the viewport, so there is no horizontal slack at all and a
-     left-right position animation moves nothing (that was the bug). The
-     image is taller than the viewport after cover scaling, so vertical
-     position has ~380px of slack and the crest visibly rises and falls. */
-  animation: bgFlow 40s ease-in-out infinite alternate;
+  /* slow wave flow: background-position-Y drifts 55% -> 95% over 16s, so
+     the crest visibly rises and falls within a few seconds of watching.
+     Vertical drift is used on purpose — with background-size: cover the
+     image is wider than the viewport, so there is no horizontal slack at
+     all and a left-right position animation moves nothing. The image is
+     taller than the viewport after cover scaling, so vertical position
+     has ~380px of slack. */
+  animation: bgFlow 16s ease-in-out infinite alternate;
 }
 @keyframes bgFlow {
-  from { background-position: 50% 62%; }
-  to   { background-position: 50% 88%; }
+  from { background-position: 50% 55%; }
+  to   { background-position: 50% 95%; }
+}
+/* second wave layer: the same image, offset and flowing the opposite way
+   at a different speed, blended over the first — two crests sliding past
+   each other reads as water, not wallpaper. */
+.atmos__bg2 {
+  position: absolute; inset: -4%;
+  background-image: url("../img/site-background.webp");
+  background-size: cover;
+  background-position: 50% 90%;
+  background-repeat: no-repeat;
+  opacity: .45;
+  mix-blend-mode: screen;
+  animation: bgFlow2 22s ease-in-out infinite alternate;
+}
+@keyframes bgFlow2 {
+  from { background-position: 50% 92%; }
+  to   { background-position: 50% 58%; }
 }
 .atmos__bg-shade {
   position: absolute; inset: 0;
@@ -196,5 +214,6 @@ body[data-page="case"]        { --atm-b: 255, 226, 184; }
   html { scroll-behavior: auto; }
   .atmos__wash { transition: none; }
   .atmos__bg { animation: none; }
+  .atmos__bg2 { animation: none; }
   [data-rv], .shead, .phead__t, .cs__hero .cs__t { transition-duration: .01ms !important; }
 }

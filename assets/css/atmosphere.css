@@ -103,6 +103,11 @@ body {
 .foot { position: relative; z-index: 1; }
 .foot__col h4 { color: rgba(242, 241, 237, .6); }
 .foot__base { color: rgba(242, 241, 237, .65); }
+/* same stacking bug, site-wide: <main> has no positioning either, so any
+   content that is not inside a positioned .sec — page headers, album
+   grids, case content — also painted UNDER the atmosphere sheet on the
+   inner pages. Lift the whole main above the sheet the same way. */
+main { position: relative; z-index: 1; }
 
 /* ---- scroll progress: 2px acid bar, viewport top, below loader/cursor --- */
 .scrollprog {

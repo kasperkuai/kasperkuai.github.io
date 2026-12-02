@@ -53,13 +53,17 @@ body {
   background-position: 50% 78%;
   background-repeat: no-repeat;
   opacity: .8;
-  /* slow wave flow: background-position drifts side to side; JS owns
-     transform (parallax), so the flow must not touch transform. */
-  animation: bgFlow 90s ease-in-out infinite alternate;
+  /* slow wave flow: background-position-Y drifts 62% -> 88%. Vertical drift
+     is used on purpose — with background-size: cover the image is wider
+     than the viewport, so there is no horizontal slack at all and a
+     left-right position animation moves nothing (that was the bug). The
+     image is taller than the viewport after cover scaling, so vertical
+     position has ~380px of slack and the crest visibly rises and falls. */
+  animation: bgFlow 40s ease-in-out infinite alternate;
 }
 @keyframes bgFlow {
-  from { background-position: 38% 78%; }
-  to   { background-position: 62% 78%; }
+  from { background-position: 50% 62%; }
+  to   { background-position: 50% 88%; }
 }
 .atmos__bg-shade {
   position: absolute; inset: 0;
@@ -70,6 +74,17 @@ body {
     rgba(9, 10, 11, .85) 0%, rgba(9, 10, 11, .28) 42%,
     transparent 60%, rgba(9, 10, 11, .45) 80%, rgba(9, 10, 11, .72) 100%);
 }
+
+/* ---- footer must paint above the atmosphere sheet -----------------------
+   .foot is a direct child of <body> with no positioning, so the fixed
+   .atmos sheet (z-index 0) painted OVER it and washed the links out —
+   that, not the wave brightness, was why the footer text was unreadable.
+   Lifting the footer above the sheet (the shade veil stays below it and
+   keeps dimming the waves behind the text) fixes the contrast. The small
+   labels and baseline get a contrast bump too. */
+.foot { position: relative; z-index: 1; }
+.foot__col h4 { color: rgba(242, 241, 237, .6); }
+.foot__base { color: rgba(242, 241, 237, .65); }
 
 /* ---- scroll progress: 2px acid bar, viewport top, below loader/cursor --- */
 .scrollprog {

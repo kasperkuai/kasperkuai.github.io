@@ -64,8 +64,13 @@
   var bgScroll = 0;
   function bgTransform() {
     if (!bg || reduced) return;
-    var px = ((gx - win.innerWidth / 2) * 0.012).toFixed(2);
-    var py = ((gy - win.innerHeight / 2) * 0.012 + bgScroll * -0.02).toFixed(1);
+    /* slow autonomous drift on top of pointer/scroll parallax, so the
+       waves keep flowing even when the pointer is still: a horizontal
+       sine (±14px, ~56s period) the inset slack absorbs without an edge. */
+    var t = Date.now() / 1000;
+    var dx = Math.sin(t / 9) * 14, dy = Math.cos(t / 11) * 8;
+    var px = (((gx - win.innerWidth / 2) * 0.012) + dx).toFixed(2);
+    var py = (((gy - win.innerHeight / 2) * 0.012 + bgScroll * -0.02) + dy).toFixed(1);
     bg.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0)';
   }
 

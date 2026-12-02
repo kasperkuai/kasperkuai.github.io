@@ -407,6 +407,89 @@
   var veil = $('[data-veil]');
   var pstage = $('[data-pnext-stage]');
   var pBusy = false;
+
+  /* ---- section folder hand-off ------------------------------------------ */
+  var FOLDERS = {
+    work: { no: '01', en: 'WORK', zh: '作品' },
+    'ai-lab': { no: '02', en: 'AI LAB', zh: 'AI 实验室' },
+    experiments: { no: '03', en: 'EXPERIMENTS', zh: '实验' },
+    research: { no: '04', en: 'RESEARCH', zh: '研究' },
+    about: { no: '05', en: 'ABOUT', zh: '关于' }
+  };
+  var folderNode = null, folderReleased = false;
+
+  function folder() {
+    if (folderNode) return folderNode;
+    folderNode = doc.createElement('div');
+    folderNode.className = 'xfolder';
+    folderNode.setAttribute('aria-hidden', 'true');
+    folderNode.innerHTML =
+      '<div class="xfolder__stage">' +
+        '<div class="xfolder__sheet xfolder__sheet--back"></div>' +
+        '<div class="xfolder__sheet xfolder__sheet--mid"></div>' +
+        '<div class="xfolder__sheet xfolder__sheet--front">' +
+          '<span class="xfolder__tab mono" data-f-tab>FOLDER</span>' +
+          '<span class="xfolder__line"></span>' +
+          '<h2 class="xfolder__name" data-f-name></h2>' +
+          '<p class="xfolder__meta mono" data-f-meta></p>' +
+        '</div>' +
+      '</div>';
+    body.appendChild(folderNode);
+    return folderNode;
+  }
+  function fillFolder(f) {
+    var n = folder(), name = lang === 'zh' ? f.zh : f.en;
+    n.querySelector('[data-f-tab]').textContent = (lang === 'zh' ? '文件夹 / ' : 'FOLDER / ') + f.no;
+    n.querySelector('[data-f-name]').textContent = name;
+    n.querySelector('[data-f-meta]').textContent = (lang === 'zh' ? '正在打开 ' : 'OPENING ') +
+      name + '  ·  ' + f.no + ' / 05';
+  }
+  function releaseFolder() {
+    if (folderReleased || !folderNode || !folderNode.classList.contains('is-arrive')) return;
+    folderReleased = true;
+    requestAnimationFrame(function () {
+      folderNode.classList.remove('is-arrive');
+      folderNode.classList.add('is-leaving');
+      root.classList.remove('folder-arriving');
+      setTimeout(function () {
+        folderNode.classList.remove('is-on', 'is-leaving');
+        folderNode.setAttribute('aria-hidden', 'true');
+      }, 900);
+    });
+  }
+
+  /* destination: restore the held folder frame from the synchronous head script */
+  (function () {
+    var key = '';
+    try { key = root.dataset.folderKey || ''; } catch (e) {}
+    var f = FOLDERS[key];
+    if (!f) return;
+    fillFolder(f);
+    var n = folder();
+    n.classList.add('is-on', 'is-arrive');
+    root.classList.add('folder-arriving');
+    root.classList.remove('folder-pending');
+    try {
+      delete root.dataset.folderKey; delete root.dataset.folderNo; delete root.dataset.folderLabel;
+    } catch (e) {}
+    if (loader && !loader.hasAttribute('hidden')) loader.setAttribute('hidden', '');
+    /* release on a short fixed beat — the CDN can hold `load` for seconds,
+       but the section itself is already rendered by this point */
+    setTimeout(releaseFolder, 520);
+  })();
+
+  function folderHandoff(a, href) {
+    var key = a.getAttribute('data-nav-item');
+    var f = FOLDERS[key];
+    if (!f) return false;
+    fillFolder(f);
+    var n = folder();
+    n.classList.add('is-on');
+    if (loader && !loader.hasAttribute('hidden')) loader.setAttribute('hidden', '');
+    try { sessionStorage.setItem('kasper:folder', JSON.stringify({ key: key, no: f.no })); } catch (e) {}
+    setTimeout(function () { location.href = href; }, 1050);
+    return true;
+  }
   /* Next-project links get a designed hand-off instead of the plain veil:
      a rule opens, the title rises, then we travel. No progress readout. */
   function projectHandoff(a, href) {
@@ -441,8 +524,15 @@
     if (!/\.html/.test(href)) return;
     if (href.indexOf('#') > -1) return;
     if (reduced || pBusy) return;
+    if (a.hasAttribute('data-nav-item')) {
+      try {
+        var u = new URL(href, location.href);
+        if (u.pathname === location.pathname && u.search === location.search) { e.preventDefault(); return; }
+      } catch (err) {}
+    }
     e.preventDefault();
     if (a.hasAttribute('data-pnext') && projectHandoff(a, href)) return;
+    if (a.hasAttribute('data-nav-item') && folderHandoff(a, href)) return;
     if (!veil) { location.href = href; return; }
     veil.classList.add('is-out');
     setTimeout(function () { location.href = href; }, 380);
@@ -452,6 +542,9 @@
     /* an arriving hand-off is still on screen — never strip it here */
     if (pstage && !pstage.classList.contains('is-arrive') && !pstage.classList.contains('is-leaving')) {
       pstage.classList.remove('is-on');
+    }
+    if (folderNode && !folderNode.classList.contains('is-arrive')) {
+      folderNode.classList.remove('is-on', 'is-leaving');
     }
     pBusy = false;
   });

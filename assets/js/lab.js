@@ -261,11 +261,10 @@
     };
   };
 
-  /* EX-01 · typewriter, DOM ------------------------------------------------- */
-  /* EX-01 · morse key -------------------------------------------------------
-     A one-key telegraph: press briefly for a dot, hold for a dash, release to
-     commit the letter. The target is a call sign; the score is how few letters
-     you need to fix. Audio is created lazily on first press, never before. */
+  /* EX-01 · letter key -----------------------------------------------------
+     One key, all 26 letters. A tap is a dot, a hold is a dash; the sequence
+     settles after a short silence and resolves to A–Z. No target word, no
+     score — the visitor decides what to spell. */
   SPECS.morse = function (host) {
     var CODE = {
       A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....',
@@ -273,58 +272,84 @@
       Q: '--.-', R: '.-.', S: '...', T: '-', U: '..-', V: '...-', W: '.--', X: '-..-',
       Y: '-.--', Z: '--..'
     };
-    var LIST = ['SOS', 'KASPER', 'ECO', 'AI', 'WUHAN', 'PLAY'];
-    var idx = 0, buf = '', typed = '', tone = null, ctx = null, down = 0, holding = false;
+    var REVERSE = {}, PREFIX = {};
+    Object.keys(CODE).forEach(function (ch) {
+      REVERSE[CODE[ch]] = ch;
+      for (var i = 1; i <= CODE[ch].length; i++) PREFIX[CODE[ch].slice(0, i)] = true;
+    });
 
-    var root = doc.createElement('div'); root.className = 'mo';
+    var buf = '', out = '', settle = null, bad = false;
+    var tone = null, ctx = null, down = 0, holding = false, ticking = false, longNow = false;
+
+    var root = doc.createElement('div'); root.className = 'mo mo--letters';
     var top = doc.createElement('div'); top.className = 'mo__top';
-    var word = doc.createElement('p'); word.className = 'mo__word';
-    var score = doc.createElement('p'); score.className = 'mo__score mono';
-    top.appendChild(word); top.appendChild(score);
+    var outEl = doc.createElement('p'); outEl.className = 'mo__out';
+    var status = doc.createElement('p'); status.className = 'mo__score mono';
+    top.appendChild(outEl); top.appendChild(status);
 
-    var track = doc.createElement('div'); track.className = 'mo__track';
-    var code = doc.createElement('div'); code.className = 'mo__code';
+    var stage = doc.createElement('div'); stage.className = 'mo__stage';
+    var left = doc.createElement('div'); left.className = 'mo__left';
+    var codeEl = doc.createElement('div'); codeEl.className = 'mo__code';
+    var key = doc.createElement('button'); key.type = 'button'; key.className = 'mo__key';
+    key.innerHTML = '<span class="mo__dot"></span><span class="mo__dash"></span><b>PRESS</b>';
+    var actions = doc.createElement('div'); actions.className = 'mo__actions';
+    var del = doc.createElement('button'); del.type = 'button'; del.className = 'mo__act';
+    var space = doc.createElement('button'); space.type = 'button'; space.className = 'mo__act';
+    var reset = doc.createElement('button'); reset.type = 'button'; reset.className = 'mo__act';
+    actions.appendChild(del); actions.appendChild(space); actions.appendChild(reset);
+
+    var map = doc.createElement('div'); map.className = 'mo__map';
+    map.innerHTML = Object.keys(CODE).map(function (ch) {
+      return '<span class="mo__cell" data-ch="' + ch + '"><b>' + ch + '</b><i>' +
+        CODE[ch].replace(/\./g, '·').replace(/-/g, '—') + '</i></span>';
+    }).join('');
     var hint = doc.createElement('p'); hint.className = 'mo__hint mono';
 
-    var key = doc.createElement('button'); key.type = 'button';
-    key.className = 'mo__key';
-    key.innerHTML = '<span class="mo__dot"></span><span class="mo__dash"></span>' +
-      '<b>' + 'PRESS' + '</b>';
-    var reset = doc.createElement('button'); reset.type = 'button';
-    reset.className = 'mo__reset';
-
-    root.appendChild(top); root.appendChild(track); root.appendChild(code);
-    root.appendChild(key); root.appendChild(hint); root.appendChild(reset);
+    left.appendChild(codeEl); left.appendChild(key); left.appendChild(actions);
+    stage.appendChild(left); stage.appendChild(map);
+    root.appendChild(top); root.appendChild(stage); root.appendChild(hint);
     host.appendChild(root);
 
-    function T() { return typeof K !== 'undefined' && K.get ? K.get('morse.press') || 'PRESS' : 'PRESS'; }
+    var langHandler = paint;
     function paint() {
-      var target = LIST[idx];
-      word.innerHTML = target.split('').map(function (ch, i) {
-        var done = i < typed.length;
-        var ok = done && typed[i] === ch;
-        return '<span class="' + (done ? (ok ? 'is-ok' : 'is-bad') : 'is-todo') + '">' + ch + '</span>';
-      }).join('');
-      score.textContent = (isZh() ? '第 ' : 'ROUND ') + (idx + 1) + ' / ' + LIST.length +
-        '  ·  ' + (isZh() ? '已敲 ' : 'SENT ') + typed.length + ' / ' + target.length;
-      code.textContent = buf ? buf.replace(/\./g, '·').replace(/-/g, '—') : (isZh() ? '按下 · 短为点，长为划' : 'PRESS · SHORT = DOT, LONG = DASH');
-      hint.textContent = isZh() ? '按住不放是划，轻点是点；松开即输入一个字母' : 'HOLD FOR A DASH, TAP FOR A DOT · RELEASE TO COMMIT';
-      reset.textContent = isZh() ? '重新开始' : 'RESET';
-      key.querySelector('b').textContent = isZh() ? '按住' : 'PRESS';
+      outEl.innerHTML = out
+        ? out.split('').map(function (ch) {
+            return ch === ' ' ? '<i class="mo__sp">␣</i>' : '<span class="mo__ch">' + ch + '</span>';
+          }).join('') + '<b class="mo__caret"></b>'
+        : '<span class="mo__empty">' + tx('TYPE A LETTER…', '敲一个字母…') + '</span>';
+      status.textContent = buf
+        ? tx('COMPOSING · WAIT FOR THE GAP', '正在拼写 · 停顿即成字')
+        : tx('26 LETTERS · A–Z', '26 个字母 · A–Z');
+      codeEl.textContent = buf
+        ? buf.replace(/\./g, '·').replace(/-/g, '—')
+        : tx('TAP · HOLD', '轻点 · 长按');
+      codeEl.classList.toggle('is-bad', bad);
+      key.querySelector('b').textContent = tx('PRESS', '按住');
+      del.textContent = tx('⌫ DEL', '⌫ 删除');
+      space.textContent = tx('␣ SPACE', '␣ 空格');
+      reset.textContent = tx('CLEAR', '清空');
+      hint.textContent = tx(
+        'TAP = DOT · HOLD = DASH · DOUBLE-CLICK = UNDO · RIGHT-CLICK = SPACE',
+        '轻点＝点 · 长按＝划 · 双击＝退格 · 右键＝空格');
+      Array.prototype.forEach.call(map.querySelectorAll('.mo__cell'), function (cell) {
+        var ch = cell.getAttribute('data-ch');
+        cell.classList.toggle('is-live', !!buf && CODE[ch] === buf);
+        cell.classList.toggle('is-prefix', !!buf && buf.length < CODE[ch].length && CODE[ch].slice(0, buf.length) === buf);
+        cell.classList.toggle('is-done', out.charAt(out.length - 1) === ch);
+      });
     }
-    function isZh() { return doc.documentElement.getAttribute('lang') === 'zh-CN'; }
 
     function audio() {
       if (ctx) return ctx;
       try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ctx = null; }
       return ctx;
     }
-    function beep(on) {
+    function beep(on, long) {
       var a = audio(); if (!a) return;
       if (on) {
         if (tone) return;
         tone = a.createOscillator(); var g = a.createGain();
-        tone.frequency.value = 620; tone.type = 'sine';
+        tone.frequency.value = long ? 480 : 760; tone.type = 'sine';
         g.gain.value = 0.0001;
         g.gain.exponentialRampToValueAtTime(0.07, a.currentTime + 0.01);
         tone.connect(g); g.connect(a.destination); tone.start();
@@ -336,44 +361,65 @@
       }
     }
 
-    function commit(dur) {
-      var sym = dur < 190 ? '.' : '-';
+    function clearBad() {
+      if (!bad) return;
+      bad = false; buf = ''; paint();
+    }
+    function addSignal(sym) {
+      clearTimeout(settle); clearBad();
       buf += sym;
-      if (buf.length > 4) buf = buf.slice(-4);
-      var letter = null;
-      for (var k in CODE) if (CODE[k] === buf) letter = k;
-      if (letter) {
-        typed += letter; buf = '';
-        if (typed.length >= LIST[idx].length) {
-          var okAll = typed === LIST[idx];
-          if (okAll) {
-            setTimeout(function () {
-              idx = (idx + 1) % LIST.length; typed = ''; paint();
-            }, 520);
-          } else {
-            setTimeout(function () { typed = typed.slice(0, -1); paint(); }, 420);
-          }
-        }
+      if (buf.length > 4 || !PREFIX[buf]) {
+        bad = true; paint();
+        setTimeout(function () { buf = ''; bad = false; paint(); }, 420);
+        return;
       }
       paint();
+      settle = setTimeout(commit, 430);
+    }
+    function commit() {
+      if (!buf || bad) return;
+      var letter = REVERSE[buf];
+      if (!letter) { bad = true; paint(); return; }
+      out += letter; buf = ''; paint();
+      var cell = map.querySelector('[data-ch="' + letter + '"]');
+      if (cell) {
+        cell.classList.remove('is-hit');
+        void cell.offsetWidth;
+        cell.classList.add('is-hit');
+        setTimeout(function () { cell.classList.remove('is-hit'); }, 620);
+      }
+    }
+    function backspace() {
+      clearTimeout(settle); clearBad();
+      if (buf) { paint(); return; }
+      out = out.slice(0, -1); paint();
+    }
+    function addSpace() {
+      clearTimeout(settle);
+      if (buf) commit();
+      out += ' '; paint();
     }
 
-    var pressed = 0, ticking = false;
     function startHold(e) {
+      if (e.button !== undefined && e.button !== 0) return;
       e.preventDefault();
-      holding = true; down = performance.now();
-      key.classList.add('is-down'); beep(true);
+      holding = true; longNow = false; down = performance.now();
+      key.classList.add('is-down'); beep(true, false);
       if (!ticking) { ticking = true; requestAnimationFrame(tick); }
     }
     function endHold() {
       if (!holding) return;
-      holding = false; key.classList.remove('is-down'); beep(false);
-      commit(performance.now() - down);
+      holding = false; beep(false);
+      key.classList.remove('is-down', 'is-long');
+      key.style.setProperty('--hold', '0');
+      addSignal(performance.now() - down > 260 ? '-' : '.');
     }
     function tick() {
       if (!holding) { ticking = false; return; }
       var d = performance.now() - down;
-      key.classList.toggle('is-long', d > 190);
+      var long = d > 260;
+      if (long !== longNow) { longNow = long; beep(false); beep(true, long); }
+      key.classList.toggle('is-long', long);
       key.style.setProperty('--hold', Math.min(1, d / 320).toFixed(2));
       requestAnimationFrame(tick);
     }
@@ -382,11 +428,18 @@
     key.addEventListener('pointerup', endHold);
     key.addEventListener('pointerleave', endHold);
     key.addEventListener('pointercancel', endHold);
-    reset.addEventListener('click', function () { idx = 0; typed = ''; buf = ''; paint(); });
-    doc.addEventListener('kasper:lang', paint);
+    key.addEventListener('dblclick', function (e) { e.preventDefault(); backspace(); });
+    key.addEventListener('contextmenu', function (e) { e.preventDefault(); addSpace(); });
+    del.addEventListener('click', backspace);
+    space.addEventListener('click', addSpace);
+    reset.addEventListener('click', function () {
+      clearTimeout(settle); buf = ''; out = ''; bad = false; paint();
+    });
+    doc.addEventListener('kasper:lang', langHandler);
 
     paint();
-    return function () { beep(false); };
+    /* DOM-only specimen: must not return a cleanup function — the shared rAF
+       would call it every frame and clear the settle timer. */
   };
 
   /* EX-07 · wave type ------------------------------------------------------- */

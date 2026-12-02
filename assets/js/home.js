@@ -101,82 +101,51 @@
   size = function () { origSize(); sizeFront(); };
   win.addEventListener('resize', sizeFront, { passive: true });
 
-  /* pointer state — normalised to the hero box, plus a smoothed follow */
+  /* pointer state — normalised to the hero box, plus a smoothed follow.
+     The cursor pushes the point cloud and attracts the wordmark; no ribbon
+     or trail is drawn anywhere in the hero. */
   var mx = -9999, my = -9999, gx = 0, gy = 0, sx = 0, sy = 0;
+  var px = -9999, py = -9999;   /* viewport-space pointer, for the name */
+  var nx = 0, ny = 0;           /* eased pointer for the name's 3D tilt */
   hero.addEventListener('pointermove', function (e) {
     var r = hero.getBoundingClientRect();
     mx = e.clientX - r.left; my = e.clientY - r.top;
-    sampleWake(mx, my);
+    px = e.clientX; py = e.clientY;
     gx = (mx / r.width - 0.5) * 2;
     gy = (my / r.height - 0.5) * 2;
   }, { passive: true });
-  hero.addEventListener('pointerleave', function () { mx = -9999; my = -9999; gx = 0; gy = 0; lastPt = null; }, { passive: true });
+  hero.addEventListener('pointerleave', function () {
+    mx = -9999; my = -9999; px = -9999; py = -9999; gx = 0; gy = 0;
+  }, { passive: true });
 
   /* ------------------------------------------------------------------ *
-   * 2a. THE WAKE — a ribbon of light that follows the cursor across the
-   *     field. Points are recorded only when the pointer actually travels,
-   *     so a resting cursor leaves a clean halo instead of a pile-up.
+   * 2a. THE NAME — the only cursor-driven effect in the hero.
+   *     Each glyph leans toward the pointer and brightens; the whole
+   *     wordmark tilts in 3D. Independent translate/scale properties are
+   *     used so kdrift's transform animation keeps running underneath.
    * ------------------------------------------------------------------ */
-  var WAKE = [], lastPt = null;
-
-  function sampleWake(x, y) {
-    if (lastPt) {
-      var dx = x - lastPt.x, dy = y - lastPt.y;
-      var d = Math.sqrt(dx * dx + dy * dy);
-      if (d > 2.5) {
-        WAKE.push({ x: x, y: y, px: lastPt.x, py: lastPt.y, life: 1, heat: Math.min(1, d / 46) });
-        if (WAKE.length > 64) WAKE.shift();
-      }
-    }
-    lastPt = { x: x, y: y };
-  }
-
-  /* decay once per frame, then draw at two weights: a soft pass under the
-     frosted sheet for depth, and a sharp additive pass on top of it so the
-     light actually reads as light instead of dissolving into the blur */
-  function stepWake() {
-    for (var i = WAKE.length - 1; i >= 0; i--) {
-      WAKE[i].life -= 0.0115;
-      if (WAKE[i].life <= 0) WAKE.splice(i, 1);
+  var letters = [];
+  function cacheLetters() {
+    letters = [];
+    if (!title) return;
+    var els = title.querySelectorAll('.k');
+    for (var i = 0; i < els.length; i++) {
+      letters.push({
+        el: els[i],
+        ox: els[i].offsetLeft + els[i].offsetWidth / 2,
+        oy: els[i].offsetTop + els[i].offsetHeight / 2,
+        e: 0, kx: 0, ky: 0
+      });
     }
   }
-
-  function drawWake(ctx, boost) {
-    if (reduced || !WAKE.length) return;
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.lineCap = 'round';
-    for (var i = 0; i < WAKE.length; i++) {
-      var wp = WAKE[i];
-      var k = wp.life;
-      var lw = (1.6 + 26 * wp.life * wp.life) * (0.45 + wp.heat * 0.95);
-      ctx.globalAlpha = 0.13 * k * boost;
-      ctx.strokeStyle = '#9FE8E0';
-      ctx.lineWidth = lw * 3.2;
-      ctx.beginPath(); ctx.moveTo(wp.px, wp.py); ctx.lineTo(wp.x, wp.y); ctx.stroke();
-
-      ctx.globalAlpha = 0.24 * k * boost;
-      ctx.strokeStyle = '#BFF3EC';
-      ctx.lineWidth = lw;
-      ctx.beginPath(); ctx.moveTo(wp.px, wp.py); ctx.lineTo(wp.x, wp.y); ctx.stroke();
-
-      ctx.globalAlpha = 0.52 * k * boost;
-      ctx.strokeStyle = '#FFF6E2';
-      ctx.lineWidth = Math.max(0.9, lw * 0.22);
-      ctx.beginPath(); ctx.moveTo(wp.px, wp.py); ctx.lineTo(wp.x, wp.y); ctx.stroke();
-    }
-    if (lastPt && mx > -9000) {
-      var R = 170;
-      var hg = ctx.createRadialGradient(mx, my, 0, mx, my, R);
-      hg.addColorStop(0, 'rgba(159,232,224,' + (0.20 * boost).toFixed(3) + ')');
-      hg.addColorStop(0.45, 'rgba(255,233,201,' + (0.08 * boost).toFixed(3) + ')');
-      hg.addColorStop(1, 'rgba(159,232,224,0)');
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = hg;
-      ctx.beginPath(); ctx.arc(mx, my, R, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-    ctx.globalCompositeOperation = 'source-over';
+  function syncLetters() {
+    var els = title ? title.querySelectorAll('.k') : null;
+    if (!els || !els.length) return;
+    if (!letters.length || letters[0].el !== els[0]) cacheLetters();
   }
+  syncLetters();
+  win.addEventListener('load', function () { setTimeout(syncLetters, 500); }, { once: true });
+  doc.addEventListener('kasper:lang', function () { setTimeout(syncLetters, 140); });
 
   /* scroll progress across the first viewport */
   var p = 0, pTarget = 0, visible = true;
@@ -207,10 +176,47 @@
       glass.style.backdropFilter = 'blur(' + blur.toFixed(1) + 'px) saturate(135%)';
       glass.style.webkitBackdropFilter = 'blur(' + blur.toFixed(1) + 'px) saturate(135%)';
     }
-    if (title && !reduced) {
+    if (title) {
       title.style.letterSpacing = (-0.055 + p * 0.185).toFixed(4) + 'em';
-      title.style.transform = 'scale(' + (1 + p * 0.11).toFixed(4) + ')';
       title.style.opacity = (1 - p * 0.58).toFixed(3);
+      nx += (gx - nx) * 0.085;
+      ny += (gy - ny) * 0.085;
+      if (reduced) {
+        title.style.transform = 'scale(' + (1 + p * 0.11).toFixed(4) + ')';
+      } else {
+        title.style.transform =
+          'perspective(1100px) translate3d(' + (nx * 10).toFixed(1) + 'px,' + (ny * 7).toFixed(1) + 'px,0) ' +
+          'rotateX(' + (-ny * 5.4).toFixed(2) + 'deg) rotateY(' + (nx * 8.2).toFixed(2) + 'deg) ' +
+          'scale(' + (1 + p * 0.11).toFixed(4) + ')';
+        title.style.setProperty('--sheen', (50 + nx * 44).toFixed(1) + '%');
+
+        syncLetters();
+        if (letters.length) {
+          var tr = title.getBoundingClientRect();
+          var tcx = tr.left + tr.width / 2, tcy = tr.top + tr.height / 2;
+          var ow = title.offsetWidth || tr.width, oh = title.offsetHeight || tr.height;
+          var fadeName = 1 - p * 0.8;
+          for (var li = 0; li < letters.length; li++) {
+            var L = letters[li];
+            var lx = tcx + (L.ox - ow / 2), ly = tcy + (L.oy - oh / 2);
+            var target = 0, ddx = 0, ddy = 0;
+            if (px > -9000) {
+              ddx = px - lx; ddy = py - ly;
+              var dist = Math.sqrt(ddx * ddx + ddy * ddy);
+              var f = clamp(1 - dist / 300, 0, 1);
+              target = f * f * (3 - 2 * f) * fadeName;
+            }
+            var ease = Math.max(0.07, 0.16 - li * 0.014);
+            L.e += (target - L.e) * ease;
+            L.kx += (ddx * 0.09 * L.e - L.kx) * 0.18;
+            L.ky += (ddy * 0.09 * L.e - L.ky) * 0.18;
+            L.el.style.setProperty('--kx', L.kx.toFixed(2) + 'px');
+            L.el.style.setProperty('--ky', L.ky.toFixed(2) + 'px');
+            L.el.style.setProperty('--ks', (1 + L.e * 0.17).toFixed(3));
+            L.el.style.setProperty('--kg', L.e.toFixed(3));
+          }
+        }
+      }
     }
     if (track) track.style.width = (p * 100).toFixed(1) + '%';
     if (stageLabel) {
@@ -310,10 +316,6 @@
     g.fillStyle = ng;
     g.beginPath(); g.arc(ox, oy, nr, 0, Math.PI * 2); g.fill();
 
-    /* --- the wake: a soft ribbon in the field, redrawn sharp above the glass --- */
-    stepWake();
-    drawWake(g, 0.5);
-
     g.globalCompositeOperation = 'source-over';
 
     if (fg) {
@@ -341,7 +343,6 @@
         fg.beginPath(); fg.moveTo(fx, fy + fr * 2.5); fg.lineTo(fx, fy + fr * 9); fg.stroke();
       }
       fg.globalAlpha = 1; fg.globalCompositeOperation = 'source-over';
-      drawWake(fg, 1);
     }
 
     if (reduced) { /* still draw one frame, then let the loop idle cheaply */ }

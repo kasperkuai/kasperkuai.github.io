@@ -829,9 +829,13 @@ html[lang="zh-CN"] h3 em {
   .works--full > .pcard .pcard__media { min-height: 0; }
 }
 
-/* keep the second row on one baseline instead of pulling the right card up */
+/* keep rows on one baseline: a margin on a height:100% grid item is added
+   on top of the track, so the last card used to poke below .works and its
+   caption got cut by the footer's top rule */
 .works--full > :nth-child(4) { margin-top: 0; }
+.works--full > :nth-child(6) { margin-top: 0; }
 .works--full > :nth-child(2) { margin-top: clamp(1.5rem, 4vw, 3.5rem); }
+.works--full { padding-bottom: clamp(1rem, 2.5vw, 2rem); }
 
 /* ==========================================================================
    ABOUT — one size up

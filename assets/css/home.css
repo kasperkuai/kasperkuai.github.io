@@ -37,6 +37,57 @@
 }
 @keyframes ldScan { 0% { top: -2%; opacity: 0 } 12% { opacity: 1 } 88% { opacity: 1 } 100% { top: 102%; opacity: 0 } }
 
+/* axes grow out of the centre — dark at the ends, bright at the origin */
+.ld__axes { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.ld__axis-h, .ld__axis-v { position: absolute; display: block; }
+.ld__axis-h {
+  left: 0; right: 0; top: 50%; height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%, rgba(246,239,227,.05) 14%, rgba(159,232,224,.26) 42%,
+    rgba(198,242,75,.42) 50%, rgba(159,232,224,.26) 58%,
+    rgba(246,239,227,.05) 86%, transparent 100%);
+  transform: scaleX(0); transform-origin: 50% 50%;
+  animation: ldAxisX 1.7s cubic-bezier(.16,1,.3,1) forwards;
+}
+.ld__axis-v {
+  top: 0; bottom: 0; left: 50%; width: 1px;
+  background: linear-gradient(180deg,
+    transparent 0%, rgba(246,239,227,.05) 14%, rgba(159,232,224,.22) 42%,
+    rgba(198,242,75,.34) 50%, rgba(159,232,224,.22) 58%,
+    rgba(246,239,227,.05) 86%, transparent 100%);
+  transform: scaleY(0); transform-origin: 50% 50%;
+  animation: ldAxisY 1.9s .14s cubic-bezier(.16,1,.3,1) forwards;
+}
+@keyframes ldAxisX { to { transform: scaleX(1); } }
+@keyframes ldAxisY { to { transform: scaleY(1); } }
+/* a marker on the horizontal axis rides the real counter */
+.ld__axis-h::after {
+  content: ""; position: absolute; top: -3px;
+  left: calc(var(--lp, 0) * 100%); width: 7px; height: 7px;
+  background: var(--acid); box-shadow: 0 0 16px rgba(198,242,75,.9);
+  transform: translateX(-50%) rotate(45deg);
+  opacity: 0; animation: ldMarkIn .6s .8s forwards;
+}
+@keyframes ldMarkIn { to { opacity: 1; } }
+/* four registration corners frame the sequence without boxing it in */
+.ld__corner {
+  position: absolute; width: 20px; height: 20px;
+  border: 0 solid rgba(246,239,227,.3);
+  opacity: 0; animation: ldCornerIn .9s 1s forwards;
+}
+.ld__corner.c1 { top: 13%; left: 5%; border-top-width: 1px; border-left-width: 1px; }
+.ld__corner.c2 { top: 13%; right: 5%; border-top-width: 1px; border-right-width: 1px; }
+.ld__corner.c3 { bottom: 13%; left: 5%; border-bottom-width: 1px; border-left-width: 1px; }
+.ld__corner.c4 { bottom: 13%; right: 5%; border-bottom-width: 1px; border-right-width: 1px; }
+@keyframes ldCornerIn { to { opacity: 1; } }
+.ld__code {
+  position: absolute; top: 50%; left: 2.2vw;
+  writing-mode: vertical-rl; font-size: .5rem; letter-spacing: .3em;
+  color: rgba(246,239,227,.24); transform: translateY(-50%);
+  opacity: 0; animation: ldCornerIn 1s 1.15s forwards;
+}
+.ld__code--r { left: auto; right: 2.2vw; writing-mode: vertical-lr; transform: translateY(-50%); }
+
 .loader .ld {
   position: absolute;
   left: 50%; top: 50%;
@@ -67,12 +118,12 @@
 .ld__stage {
   position: relative;
   display: flex; align-items: center; justify-content: space-between;
-  gap: 2rem;
-  margin: clamp(.6rem, 2vh, 1.6rem) 0 clamp(1.2rem, 3vh, 2.2rem);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  margin: clamp(.6rem, 2vh, 1.6rem) 0 clamp(1.4rem, 3.4vh, 2.6rem);
 }
 .ld__num {
   font-family: var(--f-didone, "Bodoni Moda", Georgia, serif);
-  font-size: clamp(6rem, 19vw, 15.5rem);
+  font-size: clamp(8rem, 26vw, 22rem);
   line-height: .78;
   letter-spacing: -.055em;
   font-variant-numeric: tabular-nums;
@@ -88,7 +139,7 @@
   -webkit-text-stroke: 0; color: var(--acid); margin-left: .18em;
   align-self: flex-start; margin-top: .5em;
 }
-.ld__ring { width: clamp(90px, 15vw, 168px); height: clamp(90px, 15vw, 168px); flex: none; }
+.ld__ring { width: clamp(110px, 18vw, 200px); height: clamp(110px, 18vw, 200px); flex: none; }
 .ld__ring circle { fill: none; stroke-width: 1.2; }
 .ld__ring .ld__ring-bg { stroke: rgba(246,239,227,.13); }
 .ld__ring .ld__ring-fg { stroke: var(--aqua, #9FE8E0); stroke-linecap: round; filter: drop-shadow(0 0 7px rgba(159,232,224,.6)); }
@@ -102,7 +153,14 @@
   margin-top: 0; padding-bottom: 0;
   font-size: .52rem; letter-spacing: .2em;
 }
-.loader .ld__bar { height: 1px; margin-top: .9rem; background: rgba(246,239,227,.12); }
+.loader .ld__bar { height: 2px; margin-top: 1.1rem; background: rgba(246,239,227,.12); }
+/* a fine ruler under the readout gives the count a measured, instrument feel */
+.loader .ld__bar::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 6px;
+  background: repeating-linear-gradient(90deg,
+    rgba(246,239,227,.28) 0 1px, transparent 1px 4%);
+  opacity: .55;
+}
 .loader .ld__bar i { box-shadow: 0 0 18px rgba(199,255,77,.8); transition: transform .12s linear; }
 
 .loader.is-done .ld__num { animation: ldNumOut .7s var(--ease) forwards; }
@@ -222,6 +280,7 @@
   background: linear-gradient(to bottom, rgba(198,242,75,.8), transparent);
 }
 .hglass .hero__title {
+  position: relative;
   font-family: var(--f-didone, "Bodoni Moda", Georgia, serif);
   font-weight: 400;
   font-size: clamp(5.2rem, 20.5vw, 19rem);
@@ -233,6 +292,33 @@
   -webkit-text-stroke: 1.4px rgba(246,239,227,.88);
   text-shadow: 0 0 70px rgba(159,232,224,.10);
   will-change: transform, opacity, letter-spacing;
+}
+/* each glyph leans toward the pointer; independent translate/scale leave
+   kdrift's transform animation free to keep breathing underneath */
+.hglass .hero__title .k {
+  translate: var(--kx, 0px) var(--ky, 0px);
+  scale: var(--ks, 1);
+  -webkit-text-stroke-color: rgba(246,239,227,calc(.88 + var(--kg, 0) * .12));
+  text-shadow: 0 0 calc(var(--kg, 0) * 36px) rgba(255,246,226,calc(var(--kg, 0) * .52));
+}
+/* a specular sweep across the wordmark, sliding with the pointer */
+.hglass .hero__title::after {
+  content: "Kasper";
+  position: absolute; top: 0; left: 50%;
+  transform: translateX(-50%);
+  z-index: 2; pointer-events: none;
+  font: inherit; line-height: inherit; letter-spacing: inherit;
+  white-space: nowrap;
+  color: transparent; -webkit-text-stroke: 0;
+  background: linear-gradient(100deg,
+    transparent 34%, rgba(255,246,226,.92) 45%,
+    rgba(198,242,75,.72) 50%, rgba(255,246,226,.92) 55%, transparent 66%);
+  background-size: 260% 100%;
+  background-position: var(--sheen, 50%) 50%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: .82;
+  mix-blend-mode: screen;
 }
 /* alternate solid / outline glyphs: a typefoundry sheet, not one font */
 .hglass .hero__title .k:nth-of-type(3n+1) {
@@ -290,12 +376,16 @@ html:not([lang="zh-CN"]) .hx-zh { display: none !important; }
   .hglass__meta, .hglass__coord { text-align: left; align-items: flex-start; }
   .hglass__foot { flex-direction: column; }
   .ld__stage { gap: 1rem; }
-  .ld__ring { width: 76px; height: 76px; }
-  .ld__num { font-size: clamp(4.6rem, 24vw, 8rem); }
+  .ld__ring { width: 92px; height: 92px; }
+  .ld__num { font-size: clamp(6rem, 30vw, 11rem); }
+  .ld__code { display: none; }
+  .ld__corner { width: 14px; height: 14px; }
   .hfoot { flex-direction: column; align-items: flex-start; gap: .4rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hx__glow, .hglass::before { animation: none; }
+  .hglass .hero__title::after { display: none; }
+  .hglass .hero__title .k { translate: none; scale: none; }
 }
 
 /* the hero footer now carries a single edition label, flush right */

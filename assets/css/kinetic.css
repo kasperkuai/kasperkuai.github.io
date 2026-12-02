@@ -1,0 +1,38 @@
+/* ==========================================================================
+   KINETIC — Mat Voyce-style kinetic headlines + large-image narrative.
+   Additive layer for index.html (and case.html, footer only). Words are
+   split by kinetic.js into .kwm masks; this file only styles the masks —
+   no word is ever hidden by CSS, so without JS/GSAP the headings read
+   exactly as before. All motion is transform/opacity only.
+   ========================================================================== */
+
+/* ---- word masks: one hidden overflow box per word ---------------------- */
+.kwm {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  white-space: nowrap;
+  /* descenders (g, y, j) must not clip while a word rises out of its mask */
+  padding-bottom: .09em;
+  margin-bottom: -.09em;
+}
+.kw {
+  display: inline-block;
+  will-change: transform;
+  transform-origin: 0 100%;
+}
+
+/* ---- large-image narrative: clip reveal + slow settle ------------------ */
+.kn-img {
+  will-change: transform, clip-path;
+  transform-origin: 50% 50%;
+}
+
+/* keep the featured image from painting outside its own band while the
+   clip-path is mid-reveal */
+.feat { overflow: clip; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kw { will-change: auto; }
+  .kn-img { will-change: auto; }
+}

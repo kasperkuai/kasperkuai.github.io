@@ -180,6 +180,58 @@
 }
 
 /* --------------------------------------------------------------------------
+   1b. DOOR FINALE — the last beat after 100.
+   The counter stage fades, a thin white-outline doorway appears centre
+   screen, its leaf swings open on a perspective hinge (~700ms) and a small
+   astronaut silhouette sinks through it (~900ms). Then the loader lifts
+   exactly as before. Total added time ~1s over the old hold.
+   -------------------------------------------------------------------------- */
+.ld__door {
+  position: absolute; left: 50%; top: 50%; z-index: 4;
+  width: 132px; height: 196px;
+  transform: translate(-50%, -50%);
+  opacity: 0; pointer-events: none;
+  perspective: 640px;
+}
+.loader.is-door .ld__door { opacity: 1; transition: opacity .45s ease; }
+.loader.is-door .ld,
+.loader.is-door .ld__axes,
+.loader.is-door .ld__scan { opacity: 0; transition: opacity .45s ease; }
+.ld__door-frame {
+  position: relative; width: 100%; height: 100%;
+  border: 1px solid rgba(246,239,227,.85); border-bottom: 0;
+}
+.ld__door-l {
+  position: absolute; top: 10px; left: 10px; width: 34px; height: 34px;
+  opacity: .9;
+}
+.ld__door-panel {
+  position: absolute; inset: 0; z-index: 2;
+  background: #0a0b0d;
+  border: 1px solid rgba(246,239,227,.55);
+  transform-origin: left center;
+  transition: transform .7s cubic-bezier(.65, 0, .35, 1);
+  backface-visibility: hidden;
+}
+.loader.is-door-open .ld__door-panel { transform: rotateY(-78deg); }
+.ld__astro {
+  position: absolute; left: 50%; top: 46%; z-index: 1;
+  width: 44px; height: 58px; margin: -29px 0 0 -22px;
+  opacity: 0;
+}
+.loader.is-door-open .ld__astro {
+  animation: ldAstroSink .9s .25s cubic-bezier(.5, 0, .75, .4) forwards;
+}
+@keyframes ldAstroSink {
+  0%   { opacity: 0; transform: translateY(-10px) rotate(-5deg); }
+  25%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(96px) rotate(14deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ld__door { display: none; }
+}
+
+/* --------------------------------------------------------------------------
    2. HERO — "Kasper" is the single visual centre. The particle sculpture
    lives BEHIND a sheet of frosted glass; scrolling morphs both.
    -------------------------------------------------------------------------- */

@@ -28,11 +28,14 @@
     '<div class="atmos__wash"></div>' +
     '<div class="atmos__grid"></div>' +
     '<div class="atmos__beam"></div>' +
-    '<div class="atmos__horizon"></div>';
+    '<div class="atmos__horizon"></div>' +
+    '<div class="atmos__glow"></div>' +
+    '<div class="atmos__grain"></div>';
   body.insertBefore(layer, body.firstChild);
   var wash = layer.querySelector('.atmos__wash');
   var grid = layer.querySelector('.atmos__grid');
   var beam = layer.querySelector('.atmos__beam');
+  var glow = layer.querySelector('.atmos__glow');
 
   /* ---- per-zone colour: watch top-level blocks crossing the viewport ---- */
   var ZONES = [
@@ -88,6 +91,42 @@
     wash.style.transform = 'translate3d(0,' + (-y * .10 + band).toFixed(1) + 'px,0)';
     grid.style.transform = 'translate3d(0,' + (-y * .04).toFixed(1) + 'px,0)';
     if (beam) beam.style.transform = 'translate3d(0,' + (-y * .07).toFixed(1) + 'px,0) rotate(18deg)';
+  }
+
+  /* ---------------- 1b. cursor glow (desktop fine pointer only) --------- */
+  /* Immersive Garden-style: a large soft light that follows the pointer and
+     tints the background as it moves. One rAF loop, transform-only, so it
+     costs a single composited layer. The glow's colours come from CSS
+     variables, which the per-zone rules in atmosphere.css re-tint as the
+     visible section changes. Never intercepts input (pointer-events: none
+     in CSS); touch and reduced-motion never start the loop. */
+  var finePointer = !reduced && !coarse;
+  if (finePointer && glow) {
+    var gx = win.innerWidth / 2, gy = win.innerHeight * 0.4;
+    var tx = gx, ty = gy, glowOn = false, glowRunning = false;
+    doc.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      if (!glowOn) {
+        glowOn = true;
+        gx = tx; gy = ty;
+        glow.classList.add('is-on');
+      }
+      if (!glowRunning) { glowRunning = true; requestAnimationFrame(glowTick); }
+    }, { passive: true });
+    doc.addEventListener('pointerleave', function () {
+      glowOn = false;
+      glow.classList.remove('is-on');
+    });
+    function glowTick() {
+      if (!glowRunning) return;
+      if (!doc.hidden && glowOn) {
+        gx += (tx - gx) * 0.08;                 /* slow lerp: light lags the hand */
+        gy += (ty - gy) * 0.08;
+        glow.style.transform = 'translate3d(' + (gx - 320).toFixed(1) + 'px,' + (gy - 320).toFixed(1) + 'px,0)';
+      }
+      if (glowOn) requestAnimationFrame(glowTick);
+      else glowRunning = false;
+    }
   }
 
   /* ---------------- 2. smooth scroll (Lenis, desktop wheel only) -------- */

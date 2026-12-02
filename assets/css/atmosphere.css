@@ -72,12 +72,45 @@ body {
   opacity: .55;
 }
 
+/* ---- cursor glow: a soft light that follows the pointer ----------------
+   The light itself is a 640px radial wash, moved only with transform by
+   atmosphere.js (lerp 0.08). Colours come from --glow-a/--glow-b so the
+   per-zone rules below can re-tint it as the visible section changes.
+   Grain is a static SVG-noise overlay at very low opacity. Both are
+   pointer-events: none via the .atmos sheet itself. */
+.atmos__glow {
+  position: absolute; top: 0; left: 0; width: 640px; height: 640px;
+  background: radial-gradient(closest-side,
+    rgba(var(--glow-a, 198, 242, 75), .10),
+    rgba(var(--glow-b, 255, 226, 184), .05) 46%,
+    transparent 72%);
+  opacity: 0;
+  transition: opacity .8s ease;
+  will-change: transform;
+}
+.atmos__glow.is-on { opacity: 1; }
+.atmos__grain {
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: .05;
+  mix-blend-mode: overlay;
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .atmos__glow, .atmos__grain { display: none; }
+}
+
 /* ---- per-zone colour stories -------------------------------------------- */
 body[data-atm-zone="work"]    { --atm-a: 255, 226, 184; --atm-b: 159, 232, 224; }
 body[data-atm-zone="system"]  { --atm-a: 198, 242, 75;  --atm-b: 159, 232, 224; }
 body[data-atm-zone="explore"] { --atm-a: 166, 155, 255; --atm-b: 255, 226, 184; }
 body[data-atm-zone="lab"]     { --atm-a: 159, 232, 224; --atm-b: 198, 242, 75; }
 body[data-atm-zone="foot"]    { --atm-tone: .6; }
+/* cursor-glow tints follow the same zones, one step behind the wash */
+body[data-atm-zone="work"]    { --glow-a: 255, 226, 184; --glow-b: 159, 232, 224; }
+body[data-atm-zone="system"]  { --glow-a: 198, 242, 75;  --glow-b: 159, 232, 224; }
+body[data-atm-zone="explore"] { --glow-a: 166, 155, 255; --glow-b: 255, 226, 184; }
+body[data-atm-zone="lab"]     { --glow-a: 159, 232, 224; --glow-b: 198, 242, 75; }
+body[data-atm-zone="foot"]    { --glow-a: 242, 241, 237; --glow-b: 198, 242, 75; }
 
 /* page-level accents so each section of the site has its own climate */
 body[data-page="work"]        { --atm-b: 255, 226, 184; }

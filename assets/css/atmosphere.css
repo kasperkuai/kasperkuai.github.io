@@ -50,15 +50,25 @@ body {
   position: absolute; inset: -4%;
   background-image: url("../img/site-background.webp");
   background-size: cover;
-  background-position: center 78%;
+  background-position: 50% 78%;
   background-repeat: no-repeat;
-  opacity: .85;
+  opacity: .8;
+  /* slow wave flow: background-position drifts side to side; JS owns
+     transform (parallax), so the flow must not touch transform. */
+  animation: bgFlow 90s ease-in-out infinite alternate;
+}
+@keyframes bgFlow {
+  from { background-position: 38% 78%; }
+  to   { background-position: 62% 78%; }
 }
 .atmos__bg-shade {
   position: absolute; inset: 0;
+  /* bottom veil strengthened: the chrome waves sit at the viewport bottom
+     right where the footer links are, so the last 20% gets a real dark
+     scrim instead of .22 — waves still show through, text stays readable. */
   background: linear-gradient(180deg,
     rgba(9, 10, 11, .85) 0%, rgba(9, 10, 11, .28) 42%,
-    transparent 68%, rgba(9, 10, 11, .22) 100%);
+    transparent 60%, rgba(9, 10, 11, .45) 80%, rgba(9, 10, 11, .72) 100%);
 }
 
 /* ---- scroll progress: 2px acid bar, viewport top, below loader/cursor --- */
@@ -170,5 +180,6 @@ body[data-page="case"]        { --atm-b: 255, 226, 184; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .atmos__wash { transition: none; }
+  .atmos__bg { animation: none; }
   [data-rv], .shead, .phead__t, .cs__hero .cs__t { transition-duration: .01ms !important; }
 }

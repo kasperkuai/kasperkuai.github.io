@@ -128,8 +128,12 @@
         elBg.style.backgroundColor = plate || '#101112';
       }
     }
-    /* the room takes the sleeve's own colour */
-    if (src) {
+    /* Every sleeve owns a distinct room. A printed tone wins (no grey flash);
+       sleeves added later fall back to sampling their own artwork. */
+    var preset = card.getAttribute('data-tone') || '';
+    if (preset) {
+      applyTone(preset);
+    } else if (src) {
       applyTone(hexToRgb('#808080'));
       toneOf(src, function (tone) { if (cards[current] === card) applyTone(tone); });
     } else {
@@ -181,7 +185,10 @@
     var img = card.querySelector('img');
     var plate = card.getAttribute('data-plate');
     var src = img ? img.getAttribute('src') : '';
-    if (src) {
+    var preset = card.getAttribute('data-tone') || '';
+    if (preset) {
+      card.style.setProperty('--tone', preset);
+    } else if (src) {
       toneOf(src, function (t) { card.style.setProperty('--tone', t); });
     } else if (plate) {
       card.style.setProperty('--tone', hexToRgb(plate));

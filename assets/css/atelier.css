@@ -987,3 +987,69 @@ body[data-page="about"] .step:last-child { border-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   .pnext, .pnext * { transition-duration: .01s !important; }
 }
+
+/* --------------------------------------------------------------------------
+   CROSS-DOCUMENT HAND-OFF
+   The destination restores the outgoing overlay's final frame with no entry
+   animation, then releases it only after the case has rendered. This removes
+   the one-frame black flash that a hard navigation would otherwise create.
+   -------------------------------------------------------------------------- */
+.pnext.is-arrive,
+.pnext.is-arrive::before,
+.pnext.is-arrive .pnext__rule,
+.pnext.is-arrive .pnext__in,
+.pnext.is-arrive .pnext__lab,
+.pnext.is-arrive .pnext__no,
+.pnext.is-arrive .pnext__t,
+.pnext.is-arrive .pnext__cat,
+.pnext.is-arrive .pnext__arrow { transition: none !important; }
+.pnext.is-arrive::before { opacity: .7; transform: scale(1); }
+.pnext.is-arrive .pnext__rule { transform: translate(-50%, -50%) scaleX(1); }
+.pnext.is-arrive .pnext__in { transform: translateY(0); }
+.pnext.is-arrive .pnext__lab,
+.pnext.is-arrive .pnext__no,
+.pnext.is-arrive .pnext__t,
+.pnext.is-arrive .pnext__cat,
+.pnext.is-arrive .pnext__arrow { opacity: 1; filter: blur(0); transform: none; }
+
+/* the new case breathes in underneath the held frame */
+main { transition: opacity .95s cubic-bezier(.4,0,.2,1), transform 1.05s cubic-bezier(.4,0,.2,1); }
+html.pnext-arriving main { opacity: 0; transform: translateY(20px) scale(.994); }
+
+.pnext.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .95s cubic-bezier(.4,0,.2,1), visibility 0s .95s;
+}
+.pnext.is-leaving::before {
+  opacity: 0; transform: scale(1.05);
+  transition: opacity .55s var(--ease), transform .86s var(--ease);
+}
+.pnext.is-leaving .pnext__rule {
+  opacity: 0; transform: translate(-50%, -50%) scaleX(.84);
+  transition: transform .82s cubic-bezier(.16,1,.3,1), opacity .42s var(--ease);
+}
+.pnext.is-leaving .pnext__in {
+  transform: translateY(-18px);
+  transition: transform .82s cubic-bezier(.16,1,.3,1);
+}
+.pnext.is-leaving .pnext__t {
+  opacity: 0; filter: blur(14px); transform: translateY(-.14em);
+  transition: opacity .5s var(--ease), filter .68s var(--ease), transform .8s cubic-bezier(.16,1,.3,1);
+}
+.pnext.is-leaving .pnext__lab,
+.pnext.is-leaving .pnext__no,
+.pnext.is-leaving .pnext__cat,
+.pnext.is-leaving .pnext__arrow {
+  opacity: 0; transform: translateY(-8px);
+  transition: opacity .42s var(--ease), transform .6s cubic-bezier(.16,1,.3,1);
+}
+
+/* First-frame cover: the destination paints this from <head>, before the
+   overlay node exists, so the navigation itself never exposes a bare page. */
+html.pnext-pending::before {
+  content: ""; position: fixed; inset: 0; z-index: 230;
+  background: radial-gradient(120% 90% at 50% 46%, #111519 0%, #08090B 62%, #050607 100%);
+}
+html.pnext-pending .loader,
+html.pnext-pending .veil { display: none !important; }

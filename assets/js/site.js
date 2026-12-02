@@ -87,10 +87,32 @@
   /* arriving from a designed next-project hand-off? then there is nothing to
      measure — skip the numeric loader so the progress count never replays */
   var skipLoader = false;
+  var pnextReleased = false;
   try {
-    skipLoader = sessionStorage.getItem('kasper:pnext') === '1';
-    if (skipLoader) sessionStorage.removeItem('kasper:pnext');
+    skipLoader = root.dataset.pnextHandoff === '1';
+    if (skipLoader) delete root.dataset.pnextHandoff;
   } catch (e) {}
+
+  /* The destination keeps the hand-off frame alive until the new case is
+     actually rendered, then lets it dissolve instead of cutting to content. */
+  function finishPnextArrival() {
+    if (pnextReleased) return;
+    var st = $('[data-pnext-stage]');
+    if (!st || !st.classList.contains('is-arrive')) return;
+    pnextReleased = true;
+    requestAnimationFrame(function () {
+      st.classList.remove('is-arrive');
+      st.classList.add('is-leaving');
+      root.classList.remove('pnext-arriving');
+      setTimeout(function () {
+        st.classList.remove('is-on', 'is-leaving');
+        st.setAttribute('aria-hidden', 'true');
+      }, 1000);
+    });
+  }
+  doc.addEventListener('kasper:case-ready', function () {
+    if (skipLoader) setTimeout(finishPnextArrival, 420);
+  });
 
   if (loader && !skipLoader) {
     var letters = $$('.ld__l', loader);
@@ -134,6 +156,7 @@
     body.classList.remove('is-lock');
     revealNow();
     doc.dispatchEvent(new CustomEvent('kasper:ready'));
+    if (skipLoader) setTimeout(finishPnextArrival, 420);
   }
   function done() {
     if (finished) return;
@@ -397,9 +420,15 @@
     /* make sure a finishing loader cannot intercept the hand-off */
     if (loader && !loader.hasAttribute('hidden')) loader.setAttribute('hidden', '');
     pstage.classList.add('is-on');
-    /* tell the destination case to skip its numeric loader — the designed
-       hand-off already carried the transition, a progress count would repeat it */
-    try { sessionStorage.setItem('kasper:pnext', '1'); } catch (e) {}
+    /* Hand the exact frame to the destination: it restores this overlay at
+       first paint and dissolves it, so navigation never reads as a flash cut. */
+    var frame = {
+      title: a.getAttribute('data-pnext-title') || '',
+      no: a.getAttribute('data-pnext-no') || '',
+      cat: a.getAttribute('data-pnext-cat') || '',
+      lab: lang === 'zh' ? '下一个项目' : 'NEXT PROJECT'
+    };
+    try { sessionStorage.setItem('kasper:pnext', JSON.stringify(frame)); } catch (e) {}
     setTimeout(function () { location.href = href; }, 1750);
     return true;
   }
@@ -420,7 +449,10 @@
   });
   window.addEventListener('pageshow', function () {
     if (veil) veil.classList.remove('is-out');
-    if (pstage) pstage.classList.remove('is-on');
+    /* an arriving hand-off is still on screen — never strip it here */
+    if (pstage && !pstage.classList.contains('is-arrive') && !pstage.classList.contains('is-leaving')) {
+      pstage.classList.remove('is-on');
+    }
     pBusy = false;
   });
 

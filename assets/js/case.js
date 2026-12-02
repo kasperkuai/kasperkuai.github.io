@@ -241,6 +241,7 @@
   }
 
   render();
+  doc.dispatchEvent(new CustomEvent('kasper:case-ready'));
   doc.addEventListener('kasper:lang', function (e) {
     lang = e.detail.lang;
     render();

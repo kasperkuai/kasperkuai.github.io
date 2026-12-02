@@ -22,6 +22,25 @@
 <link rel="stylesheet" href="assets/css/artifacts.css">
 <link rel="stylesheet" href="assets/css/atelier.css">
 <link rel="stylesheet" href="assets/css/moments.css">
+<script>
+/* Paint a hand-off cover from the very first frame of the destination, before
+   the body (and the overlay node) is even parsed. */
+(function () {
+  var raw;
+  try { raw = sessionStorage.getItem('kasper:pnext'); } catch (e) {}
+  if (!raw) return;
+  var d = {};
+  try { d = JSON.parse(raw) || {}; } catch (e) {}
+  var r = document.documentElement;
+  r.classList.add('pnext-pending');
+  r.dataset.pnextTitle = d.title || '';
+  r.dataset.pnextNo = d.no || '';
+  r.dataset.pnextCat = d.cat || '';
+  r.dataset.pnextLab = d.lab || '';
+  r.dataset.pnextHandoff = '1';
+  try { sessionStorage.removeItem('kasper:pnext'); } catch (e) {}
+})();
+</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body data-page="case">
@@ -46,6 +65,27 @@
     </span>
   </div>
 </div>
+<script>
+/* Arrival half of the next-project hand-off: restore the exact frame the
+   outgoing page was showing before navigation, so the transition never
+   blinks out between documents. site.js releases it once content is ready. */
+(function () {
+  var r = document.documentElement;
+  if (!r.classList.contains('pnext-pending')) return;
+  var stage = document.querySelector('[data-pnext-stage]');
+  if (!stage) return;
+  function put(sel, v) { var el = stage.querySelector(sel); if (el) el.textContent = v || ''; }
+  put('[data-pnext-name]', r.dataset.pnextTitle);
+  put('[data-pnext-num]', r.dataset.pnextNo);
+  put('[data-pnext-cat]', r.dataset.pnextCat);
+  put('[data-pnext-lab]', r.dataset.pnextLab || 'NEXT PROJECT');
+  stage.classList.add('is-on', 'is-arrive');
+  r.classList.add('pnext-arriving');
+  r.classList.remove('pnext-pending');
+  var loader = document.querySelector('[data-loader]');
+  if (loader) loader.setAttribute('hidden', '');
+})();
+</script>
 <div class="progress" data-progress aria-hidden="true"></div>
 <div class="cur" data-cur aria-hidden="true"><span class="cur__lab" data-curlab></span></div>
 <div class="cur-dot" data-curdot aria-hidden="true"></div>

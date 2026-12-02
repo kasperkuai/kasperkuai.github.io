@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/artifacts.css">
+<link rel="stylesheet" href="assets/css/atelier.css">
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -73,7 +74,7 @@
   </nav>
   <div class="menu__foot">
     <a class="mono" href="resume.html" data-t="nav.resume">Resume</a>
-    <a class="mono" href="mailto:kasper5201314@gmail.com">kasper5201314@gmail.com</a>
+    <a class="mono" href="mailto:19313970406@163.com">19313970406@163.com</a>
     <a class="mono" href="https://github.com/kasperkuai" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     <button class="langbtn" type="button" data-lang aria-label="Switch language" title="Switch language"><span class="langbtn__on">EN</span><span class="langbtn__off">&#20013;</span></button>
   </div>
@@ -85,7 +86,7 @@
   <h1 class="phead__t" style="margin-top:1.4rem"><span class="mask"><span data-t="lab.t1">INTELLIGENCE</span></span><span class="mask"><span><em data-t="lab.t2">IN MOTION.</em></span></span></h1>
   <div class="phead__meta">
     <p class="phead__lead" data-t="lab.lead">Three views of the same question: what a model can actually do, what a person can actually use, and where the two meet. Technology is shown as a pipeline, not as a mood.</p>
-    <p class="mono">03 MODULES / 01 SHIPPED · 01 CONCEPT</p>
+    <p class="mono" data-t="lab.count">03 MODULES / 01 SHIPPED · 02 LIVE DEMOS</p>
   </div>
 </header>
 
@@ -128,36 +129,51 @@
       <figure class="lab__fig"><img src="assets/img/live-virtuwear.webp" alt="Live capture session in front of a plain wall with a wireframe body on screen" width="1536" height="957" loading="lazy" decoding="async"></figure>
     </article>
 
-    <article class="lab__row" data-rv>
+    <article class="lab__row lab__row--demo" data-rv>
       <span class="lab__no">02</span>
       <div>
-        <h2 class="lab__t" data-t="lab.s2t">AI RESEARCH ASSISTANT</h2>
-        <p class="lab__d" data-t="lab.s2d">A concept for literature-heavy work. The bottleneck is not summarisation — it is keeping track of which sentence came from which document. The design puts citation structure before fluent prose.</p>
-        <div class="lab__tags"><span>CONCEPT DESIGN</span><span>LLM workflow</span><span>Citation-first</span></div>
-        <div class="steps" style="margin-top:1.6rem">
-          <div class="step"><b>01</b><span class="mono">Upload</span><span data-t="lab.q1">Bulk PDF intake with page-level anchors preserved.</span></div>
-          <div class="step"><b>02</b><span class="mono">Extract</span><span data-t="lab.q2">Claims, definitions and figures pulled into a structured table.</span></div>
-          <div class="step"><b>03</b><span class="mono">Compare</span><span data-t="lab.q3">Cross-document alignment; disagreements between sources surfaced first.</span></div>
-          <div class="step"><b>04</b><span class="mono">Answer</span><span data-t="lab.q4">Every generated sentence carries a citation or is marked as inference.</span></div>
-          <div class="step"><b>05</b><span class="mono">Limit</span><span data-t="lab.q5">Stated honestly: the model still miscites long tables and non-English sources.</span></div>
+        <h2 class="lab__t" data-t="lab.s2t">DESIGNING FOR THE WRONG ANSWER</h2>
+        <p class="lab__d" data-t="lab.s2d">Move the slider: it is the model's confidence, and the interface has to change with it. This is the part of AI product work I care about most — what the screen does on the fifth attempt, not the first.</p>
+        <div class="aiw" data-confidence>
+          <div class="aiw__head mono"><span data-t="lab.cLabel">MODEL CONFIDENCE</span><b data-c-val>82%</b></div>
+          <input class="aiw__range" type="range" min="0" max="100" value="82" aria-label="Model confidence" data-c-range>
+          <div class="aiw__states">
+            <button type="button" class="aiw__st" data-c-set="94" data-t="lab.cAuto">AUTO</button>
+            <button type="button" class="aiw__st" data-c-set="72" data-t="lab.cSuggest">SUGGEST</button>
+            <button type="button" class="aiw__st" data-c-set="44" data-t="lab.cAsk">ASK</button>
+            <button type="button" class="aiw__st" data-c-set="16" data-t="lab.cStop">BLOCK</button>
+          </div>
+          <div class="aiw__mock" data-c-mock>
+            <div class="aiw__row"><span class="aiw__label mono" data-t="lab.cField">FIELD</span><span class="aiw__value">¥ 128.00</span></div>
+            <div class="aiw__row"><span class="aiw__label mono" data-t="lab.cSource">SOURCE</span><span class="aiw__value">invoice_0412.pdf · p.2</span></div>
+            <p class="aiw__act" data-c-act>Applied automatically</p>
+            <p class="aiw__why" data-c-why>High confidence: the figure appears once, with a matching currency token.</p>
+          </div>
         </div>
       </div>
-      <figure class="lab__fig"><div class="pcard__plate plate--violet" aria-hidden="true"><span>LLM</span><i></i></div></figure>
+      <figure class="lab__fig lab__fig--demo"><div class="aiw__legend mono">
+        <p data-t="lab.cL1">94–100 · AUTO</p><p data-t="lab.cL2">60–93 · SUGGEST + CONFIRM</p>
+        <p data-t="lab.cL3">30–59 · ASK, SHOW ALTERNATIVES</p><p data-t="lab.cL4">0–29 · BLOCK, HAND BACK</p>
+      </div></figure>
     </article>
 
-    <article class="lab__row" data-rv>
+    <article class="lab__row lab__row--demo" data-rv>
       <span class="lab__no">03</span>
       <div>
-        <h2 class="lab__t" data-t="lab.s3t">AI PRODUCT THINKING</h2>
-        <p class="lab__d" data-t="lab.s3d">A working sequence I use before any interface exists. It keeps the technology in service of a decision rather than the reverse.</p>
-        <div class="cs-flat" style="margin-top:1.4rem">
-          <span data-t="lab.f1">PROBLEM DEFINITION</span><span>→</span><span data-t="lab.f2">USER NEEDS</span><span>→</span>
-          <span data-t="lab.f3">AI CAPABILITY MAP</span><span>→</span><span data-t="lab.f4">PRODUCT FUNCTION</span><span>→</span>
-          <span data-t="lab.f5">HUMAN–AI INTERACTION</span><span>→</span><span data-t="lab.f6">EVALUATION</span>
+        <h2 class="lab__t" data-t="lab.s3t">A 33 MILLISECOND BUDGET</h2>
+        <p class="lab__d" data-t="lab.s3d">Every frame in the try-on pipeline has 33ms. Below is where it goes, measured on the development machine. Hover a band to read the stage; the strip re-scales if you change the target framerate.</p>
+        <div class="aiw aiw--budget" data-budget>
+          <div class="aiw__head mono"><span data-t="lab.bLabel">FRAME BUDGET</span><b data-b-total>33.3 ms</b></div>
+          <div class="aiw__fps">
+            <button type="button" data-b-fps="60" data-t="lab.b60">60 FPS</button>
+            <button type="button" data-b-fps="30" class="is-on" data-t="lab.b30">30 FPS</button>
+            <button type="button" data-b-fps="24" data-t="lab.b24">24 FPS</button>
+          </div>
+          <div class="aiw__bar" data-b-bar></div>
+          <p class="aiw__tip mono" data-b-tip>HOVER A STAGE</p>
         </div>
-        <div class="cs-quote" style="margin-top:2rem" data-t="lab.quote">If the model is wrong one time in five, the interface has to be designed for the fifth time — not the first.</div>
       </div>
-      <figure class="lab__fig"><div class="pcard__plate plate--acid" aria-hidden="true"><span>MAP</span><i></i></div></figure>
+      <figure class="lab__fig lab__fig--demo"><div class="aiw__note" data-t="lab.bNote">Capture and inference are the two costs you cannot design away; transport is the one you can. That is why the pipeline is a single UDP hop instead of three services.</div></figure>
     </article>
   </div>
 </section>
@@ -187,7 +203,7 @@
     </div>
     <div class="foot__col">
       <h4 data-t="foot.connect">Connect</h4>
-      <a href="mailto:kasper5201314@gmail.com">kasper5201314@gmail.com</a>
+      <a href="mailto:19313970406@163.com">19313970406@163.com</a>
       <a href="https://github.com/kasperkuai" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       <a href="https://kasperkuai.github.io" target="_blank" rel="noopener noreferrer" data-t="foot.live">Live site ↗</a>
     </div>
@@ -210,7 +226,9 @@
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script defer src="assets/js/data.js"></script>
 <script defer src="assets/js/site.js"></script>
+<script defer src="assets/js/atelier.js"></script>
 <script type="module" src="assets/js/gl/lab.js"></script>
+<script defer src="assets/js/ai-lab.js"></script>
 
 </body>
 </html>

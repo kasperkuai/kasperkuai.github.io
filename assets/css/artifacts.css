@@ -2149,3 +2149,17 @@ body.has-gl .hero__stage::after {
     height: clamp(240px, 62vw, 320px);
   }
 }
+
+/* research: peer-reviewed entry */
+.res__item--paper { background: linear-gradient(90deg, rgba(199,255,77,.04), transparent 60%); }
+.res__cite {
+  margin-top: .9rem; color: var(--grey); font-size: .625rem; line-height: 1.7;
+  letter-spacing: .04em; text-transform: none; max-width: 62ch;
+}
+.res__cite i { font-style: italic; color: var(--ivory-2); }
+.res__links { display: flex; gap: 1.2rem; margin-top: .8rem; }
+.res__links a {
+  font: 500 .625rem/1 var(--f-mono); letter-spacing: .12em; color: var(--acid);
+  border-bottom: 1px solid rgba(199,255,77,.3); padding-bottom: .2rem;
+}
+.res__links a:hover { border-color: var(--acid); }

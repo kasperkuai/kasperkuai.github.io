@@ -10,10 +10,12 @@
       about: '关于', resume: '简历', contact: '联系'
     },
     hero: {
-      pos: '创意技术专家<br>2026 作品集',
-      l1: '产品', l3: '人类', l4: '体验',
-      sub: '把想法转化为有智能的体验。',
-      b1: '查看精选作品', b2: '关于我', scroll: '向下'
+      pos: '产品设计师 · AI / UI / 交互<br>武汉 30.59°N · 2026',
+      l1: '产品', l3: '交互', l4: '与游戏',
+      sub: '把模型的能力，翻译成真正能上手的界面，和让人愿意玩下去的系统。',
+      now: '目前在 · 上海，AI 产品实习',
+      b1: '查看精选作品', b2: '关于我', scroll: '向下',
+      foot1: '向下滚动', foot2: '06 个项目 · 08 个实时样张 · 01 篇 EI 论文'
     },
     sec: {
       works: '精选作品', worksNote: '想法被转译为体验。',
@@ -21,10 +23,10 @@
       about: '界面之后', aboutNote: '服装设计 → 数字媒体 → AI 产品。'
     },
     band: {
-      k: '实时 / WEBGL',
+      k: '实时 / 1400 颗粒子',
       t1: '这一套系统，', t2: '就在你眼前跑。',
-      p: '这一节里没有视频，也没有预渲染的帧。金属、粒子与镜头都在浏览器里按屏幕刷新率实时计算；下面的数字读自正在运行的渲染器。',
-      s1: '渲染器', s2: '粒子数', s3: '帧率', s4: '像素比'
+      p: '这一节里没有视频，也没有预渲染的帧。大约 1400 个粒子在这个标签页里逐帧积分，被你的光标推开，又被一股缓慢的流场拉回来。下面的数字全部读自正在画它们的那个循环。',
+      s1: '引擎', s2: '粒子数', s3: '帧率', s4: '像素比'
     },
     play: {
       k: 'EX-00 / 实时 GPU 实验场',
@@ -40,10 +42,11 @@
       hover: '悬停关节', hud: '13 个点 · 14 根骨骼 · WEBGL'
     },
     about: {
-      disc1: '服装设计', disc2: '数字媒体', disc3: '交互设计', disc4: 'AI 产品体验'
+      disc1: '服装设计', disc2: '数字媒体', disc3: '交互设计', disc4: 'AI 产品设计'
     },
     resumePage: { updated: '2026.11 更新' },
     btn: { all: '全部项目 — 06', more: '更多关于我' },
+    workNote: { c: '06 个项目 · 4 个完整案例 · 2 个开发中' },
     w1: {
       t: 'AI 虚拟试衣', c: 'AI / 计算机视觉 / UNREAL ENGINE',
       d: '一条实时试衣管线：Python 捕捉 13 个身体关键点，经 UDP 传输，驱动 Unreal Engine 5 中的骨骼与服装。'
@@ -57,21 +60,25 @@
       d: '一款带侧向气囊的曲面枕，从 42 份关于侧睡与面部压痕的问卷中定义出来。'
     },
     w4: {
-      t: 'ECOREA', c: '游戏设计 / 交互 / 世界观',
-      d: '一个横跨三条时间线的世界。交互与叙事结构已定义，制作素材暂不公开。'
+      t: 'ECO · 茶餐厅模拟', c: '游戏 / 系统设计 / UNREAL ENGINE',
+      d: '一间茶餐厅，三个可扮演的位子。比谁点单更准，而不是谁上菜更快。'
+    },
+    w7: {
+      t: 'KASPER UI 图标系统', c: '设计系统 / 图标 / 动效',
+      d: '36 枚图标画在同一套网格上，每枚配动效规格与 token，以带类型的 React 包和公开仓库交付。'
     },
     w5: {
       t: '香港茶餐厅', c: '文化研究 / 视觉叙事 / 体验',
       d: '把粤语点单缩写拆成规则，做成 11 屏、可以举给侍应看的点单卡。'
     },
     w6: {
-      t: '未来科技时尚', c: '服装 / 材料研究 / 实验',
-      d: '一次关于机能外套的材料与廓形研究——只有服装本体，不主张任何商业结果。'
+      t: 'KASPER UI 图标系统', c: '设计系统 / 图标 / 动效',
+      d: '36 枚图标、八种动效、一份 token 文件——公开仓库，加上一个可筛选的实时矩阵。'
     },
     proj: { concept: '概念设计', progress: '进行中', study: '材料研究' },
-    mod1: { t: '产品思维', d: '先定义问题，再画东西。范围、顺序，以及一句在会议上站得住的话。',
-      g1: '研究', g2: '信息架构', g3: '路线图' },
-    mod2: { t: 'AI 与技术', d: '姿态识别、大模型工作流、实时管线。知道模型的边界，才算会用它做设计。' },
+    mod1: { t: '游戏与系统', d: '一个循环、一个动词、一条反馈曲线。游戏教会我：系统是被手理解的，不是被图理解的。',
+      g1: '循环', g2: '反馈', g3: '平衡' },
+    mod2: { t: 'AI 产品', d: '提示流程、模型边界、评估方式。我设计「模型答错的那一下」，因为产品就活在那里。' },
     mod3: { t: '人的体验', d: '田野笔记优先于人设。坐到现场去，数秒数，为那个犹豫的瞬间做设计。',
       g1: '田野研究', g2: '旅程图', g3: '可用性' },
     mod4: { t: '创意开发', d: '我把它做出来，而不只是画出它的样子。手写 HTML、CSS、JS；需要深度时用 Three.js。',
@@ -88,15 +95,21 @@
       figCap: '器物 002 — 铬结，习作',
       kicker: '关于 / 界面之后',
       t1: '说点', t2: '关于我。',
-      sub: '从服装，到数字体验。',
-      lede: '我是 Kasper——一个在视觉思维、新兴技术与以人为中心的设计之间工作的跨领域设计者。',
-      p1: '在武汉商学院读服装与服饰设计。大一想给社团做一张招新海报，第一次打开 Figma，然后发现自己更在意点下去之后发生什么。',
-      p2: '之后作品就在三种材料之间移动：布、屏幕、代码。一条虚拟试衣管线、一只曲面睡眠枕、一张茶餐厅点单卡。物件不同，问题相同——人在哪里犹豫，什么能消除这个犹豫。',
-      p3: '我喜欢做不需要说明书的东西。需要教才会用，说明设计还没做完。',
-      bg: '背景', bgNote: '一条线，四种材料。',
+      sub: '从服装，到产品 AI、交互与游戏。',
+      lede: '我是蒯义泉，产品设计师。我把模型能做的事，翻译成第一次就能上手的界面——或者一个让人想再玩一局的游戏。',
+      p1: '武汉商学院服装与服饰设计专业（2023—2027），综合测评前 3%，2025 年在澳门大学交换一学期。大二从服装转进界面：版型是身体的界面，流程是行为的版型。',
+      p2: '三段实习塑成了我的工作方式：广州的 AI 数字创意策划、北京的 AI 产品实习，以及更早的平面设计。实际做的事是竞品拆解、没人要求我写的 PRD、Figma 流程，和追着一个功能过评审、开发与验收。',
+      p3: '作品现在落在四个地方：我作为负责人推进的实时试衣管线（国家级大创）、以第二作者发表 EI 论文的智能睡眠枕、一套 36 枚图标的图标系统、以及一个 Unreal 里的餐厅模拟。四件事问的是同一个问题——人在哪里犹豫，什么能消除它。',
+      p4: '求职方向是 AI 产品经理 / 产品设计，上海，2027 届。',
+      bg: '背景', bgNote: '服装 → 数字媒体 → 交互 → AI 产品。',
       eduH: '教育', edu1: '武汉商学院', edu1s: '服装与服饰设计 · 本科',
       edu2: '澳门大学', edu2s: '联合工作坊 — 旧城服务触点',
-      intH: '职业方向', i1: 'AI 产品', i2: '产品体验', i3: '人机交互', i4: '创意技术',
+      intH: '职业方向', i1: 'AI 产品经理', i2: '产品设计', i3: '人机交互', i4: '游戏与交互',
+      expH: '实习与项目', expNote: '三段实习，一个国家级项目。',
+      x1: '广州智界艺述创意科技', x1s: 'AI 数字创意产品策划实习 — 概念、AIGC 视觉素材、Figma 交互方案。',
+      x2: '半米阳光（北京）国际文化传媒', x2s: 'AI 产品实习 — 竞品分析、需求拆解、PRD、原型流程与功能验收。',
+      x3: '国家级大学生创新创业训练计划', x3s: '项目负责人 — 虚拟试衣与云端协同设计平台；时延从约 400ms 降到 120ms 以内。',
+      x4: '湖北星驿传媒', x4s: '平面设计 — 5 个项目、40+ 项数字视觉、20+ 项印刷物料。',
       capH: '能力', capNote: '我能独自走完的部分。',
       toolsH: '工具', philH: '工作方法',
       ph1n: '想清', ph1: '把问题写成一句话。如果需要两句，那其实是两个项目。',
@@ -104,16 +117,16 @@
       ph3n: '做出来', ph3: '在真实媒介里做原型。间距、缓动、第一帧，都是设计决定。',
       ph4n: '复盘', ph4: '留一页写没做成的部分。那是下一个项目唯一能复用的东西。'
     },
-    cap1: { t: '产品思维', d: '问题定义、范围收敛、用户研究、信息架构，以及让开发可行的排序。' },
-    cap2: { t: 'AI 技术', d: 'MediaPipe 姿态识别、大模型工作流设计、实时数据传输，以及清楚模型在哪里会坏。' },
-    cap3: { t: '人机交互', d: '为不确定性做设计：置信度呈现、纠正路径，以及在推断出错时仍然可读的界面。' },
-    cap4: { t: '用户体验', d: '旅程地图、流程设计、低保真到高保真原型，以及针对真实任务可用性检查。' },
-    cap5: { t: '创意开发', d: '手写 HTML / CSS / JavaScript；需要空间感时用 Three.js；实时 3D 原型用 Unity 与 Unreal。' },
-    cap6: { t: '视觉传达', d: '字体、版式系统、三维渲染与动态——让一个论点被看见的那一层。' },
+    cap1: { t: 'AI 产品', d: '需求拆解、竞品拆解、PRD 撰写、优先级取舍——以及在它上线前砍掉一个功能的判断力。' },
+    cap2: { t: '交互与界面', d: '信息架构、流程、Figma 从低保真到高保真原型，以及针对真实任务的可用性检查。' },
+    cap3: { t: '游戏与系统', d: '循环、动词、反馈曲线、难度节奏——在定稿之前先用 Unreal 与 Twine 做出来。' },
+    cap4: { t: '技术实现', d: 'Python 与 MediaPipe 做视觉，UE5 做实时 3D，Three.js 与原生 JS 做网页，Blender 做几何。' },
+    cap5: { t: '视觉与动效', d: '字体、版式系统、三维渲染与动态——让一个论点在被读完之前先被看见的那一层。' },
+    cap6: { t: '研究与写作', d: '访谈、问卷、田野笔记——以及一篇以第二作者发表的 EI 论文（人体工学美容枕）。' },
     work: {
       kicker: '索引 / 2023 — 2026',
       t1: '一堆想法、', t2: '研究和', t3: '实验。',
-      lead: '六个项目，跨越 AI 产品、智能硬件、文化研究与材料实验。三个是完整案例研究；三个如实标注为概念或进行中。'
+      lead: '六个项目，横跨 AI 产品、设计系统、游戏与田野研究。四个是完整案例；两个如实标注为进行中。'
     },
     filter: {
       all: '全部', ai: 'AI 与智能产品', ux: '产品与体验',
@@ -121,6 +134,7 @@
     },
     view: { grid: '网格', list: '列表' },
     lab: {
+      count: '03 个模块 / 01 已上线 · 02 个实时演示',
       kicker: 'AI 实验室 / 应用智能', t1: '流动中的', t2: '智能。',
       lead: '同一个问题的三个切面：模型实际能做什么，人实际能用什么，两者在哪里相遇。技术以管线呈现，而不是以气氛呈现。',
       s1t: 'AI 虚拟试衣',
@@ -130,35 +144,39 @@
       p3n: '传输', p3: '本地单跳 UDP，不排队、不握手，额外延迟约 4ms。',
       p4n: '驱动', p4: 'UE5 把关键点映射到 Control Rig 骨骼，布料在动画后的身体上解算。',
       p5n: '呈现', p5: '服装与实时姿态一起渲染，端到端保持在 30fps 的帧预算内。',
-      s2t: 'AI 研究助手',
-      s2d: '面向重文献工作的概念设计。瓶颈不是摘要，而是记住哪句话来自哪份文件。这个设计把引用结构放在流畅文笔之前。',
-      q1: '批量导入 PDF，保留页级锚点。',
-      q2: '把论断、定义与数据抽成结构化表格。',
-      q3: '跨文档对齐，先呈现来源之间的分歧。',
-      q4: '每句生成内容都带引用，否则标记为推断。',
-      q5: '如实说明局限：模型仍会误引长表格与非英文来源。',
-      s3t: 'AI 产品思维',
-      s3d: '在任何界面存在之前，我会走一遍的顺序。它让技术服务于一个判断，而不是反过来。',
-      f1: '问题定义', f2: '用户需求', f3: 'AI 能力映射', f4: '产品功能', f5: '人机交互', f6: '评估方案',
+      s2t: '为「答错」做设计',
+      s2d: '拖一下滑块：它就是模型的置信度，界面必须跟着变。这是 AI 产品里我最在意的部分——第五次出错时屏幕做什么，而不是第一次。',
+      cLabel: '模型置信度', cAuto: '自动', cSuggest: '建议', cAsk: '追问', cStop: '拦截',
+      cField: '字段', cSource: '来源',
+      cL1: '94–100 · 自动写入', cL2: '60–93 · 建议 + 确认',
+      cL3: '30–59 · 追问，给出候选', cL4: '0–29 · 拦截，交回人工',
+      s3t: '33 毫秒的预算',
+      s3d: '试衣管线每一帧只有 33ms。下面是一帧花在哪里（开发机实测）。悬停任一色块读阶段；切换帧率，整条带子会重新分配。',
+      bLabel: '单帧预算', b60: '60 帧', b30: '30 帧', b24: '24 帧',
+      bNote: '采集与推理是设计不掉的成本；传输才是可以设计的那个。所以管线是单跳 UDP，而不是三个服务。',
       quote: '如果模型五次里错一次，界面就要为那第五次而设计——而不是第一次。'
     },
     exp: {
       kicker: '实验 / 界面之外', t1: '小规模测试，', t2: '诚实的结论。',
       lead: '项目之间做的自发研究档案。每一个都为回答一个很窄的技术或视觉问题而存在——不是为了在网格里好看，虽然那是副作用。下面七件都在你的浏览器里逐帧运行，没有一件是录屏。',
-      gridK: '七件正在运行的小样 — 下面没有一件是视频'
+      gridK: '八件正在运行的小样 — 下面没有一件是视频'
     },
-    e1: { t: '打字机 — 被删掉的那句', m: 'JS / DOM / 时序', h: '会自己重播，无需操作' },
+    e1: { t: '摩斯电键 — 上手试试', m: 'JS / 音频 / 输入', h: '按住是划，轻点是点' },
+    morse: { press: '按住' },
     e2: { t: '字形位移场', m: 'CANVAS 2D / 指针', h: '把鼠标移过去' },
-    e3: { t: '有序抖动 4×4', m: 'CANVAS / 贝叶矩阵' },
-    e4: { t: '康威生命游戏，一位', m: 'CANVAS / 元胞自动机' },
-    e5: { t: '谐波仪 3:2', m: 'CANVAS / 参数方程' },
-    e6: { t: 'ASCII 绽放', m: 'CANVAS / 字符梯度' },
-    e7: { t: '波浪字', m: 'CSS 关键帧 / 逐字延迟' },
-    e8: { t: '动态遮罩', m: 'CSS / 仅用 transform' },
+    e3: { t: '有序抖动 4×4', m: 'CANVAS / 贝叶矩阵', h: '移动即光源 · 按住加对比' },
+    e4: { t: '康威生命游戏，一位', m: 'CANVAS / 元胞自动机', h: '按住屏幕，直接画出活细胞' },
+    e5: { t: '谐波仪 3:2', m: 'CANVAS / 参数方程', h: '左右拖动改变频率比 · 按住加速' },
+    e6: { t: 'ASCII 绽放', m: 'CANVAS / 字符梯度', h: '移动定位 · 点击引爆一次' },
+    e7: { t: '波浪字', m: 'CSS 关键帧 / 逐字延迟', h: '把光标从字下面扫过去' },
+    e8: { t: '光标遮罩', m: 'CSS 遮罩 / 指针', h: '拖动光标，光只跟着你走' },
     res: {
       kicker: '研究 / 把思考说出来', t1: '来自现场的', t2: '笔记。',
       lead: '研究、观察与一篇随笔。列在这里的每一件都真实存在——方法写明，局限保留可见。未完成的会直接标注。'
     },
+    rp: { t: '多功能人体工学美容枕 — EI 论文',
+      a: '一篇要同时守住三件事的论文：面部压力、颈椎曲度、以及睡眠中的护肤。贡献在参数化曲面与 PE 纳米软管填充系统，并在压力分布与含水率上与传统枕做了对比。第二作者，与于康平合作。',
+      m: '已发表 · EI / FAIA 2026', link1: '产品案例 →' },
     r1: {
       t: '实时虚拟试衣管线',
       a: '普通摄像头能否达到可接受的试衣延迟。管线从三进程串行改为 Python → UDP → UE5 单跳，并量化了关键点丢失对布料形变误差的影响。',
@@ -186,9 +204,9 @@
     },
     cv: {
       kicker: '简历 / 职业档案', t1: '蒯义泉', t2: 'KASPER KUAI',
-      lead: '服装设计出身的跨领域设计者，做 AI 产品、交互设计与实时 3D。寻找产品体验方向的实习与校招机会。',
+      lead: '服装设计出身的产品设计师，做 AI 产品、界面系统、交互与游戏。目标岗位：AI 产品经理 / 产品设计，上海，2027 届。',
       profileH: '简介',
-      profile: '武汉商学院服装与服饰设计本科（2027 届）。为 AI 驱动的产品做研究、界面与原型。能从田野笔记一路走到可运行的构建。',
+      profile: '武汉商学院服装与服饰设计本科（2027 届），综合测评前 3%，澳门大学交换一学期。三段 AI 产品与创意技术实习。能从田野笔记走到可运行的原型，也能从 PRD 走到可玩的版本。',
       dl: '下载简历（PDF）', view: '查看 PDF',
       eduH: '教育',
       edu1: '武汉商学院', edu1s: '服装与服饰设计 · 本科 · 武汉',
@@ -198,12 +216,19 @@
       pr2: '从 42 份问卷与两次访谈定义产品；侧向气囊结构；1:1 模型与 7 屏伴生 App。尚未做量产级物理验证。',
       pr3: '点单语言的田野研究；规则化信息架构；11 屏高保真，覆盖 32 条粤语缩写。',
       expH: '经历与活动',
-      ex1: '国家级大学生创新创业训练计划',
-      ex1s: '项目负责人，2025 — 至今。实时虚拟试衣管线；延迟从约 400ms 降到 120ms 以内。',
-      ex2: '澳门大学访学工作坊',
-      ex2s: '小组成员，2025。为旧城游客服务提案负责用户旅程与界面。',
-      ex3: '中国好创意设计大赛',
-      ex3s: '三人团队、主设计，2024。全国二等奖——数字版型工具原型。',
+      ex1: '广州智界艺述创意科技',
+      ex1s: 'AI 数字创意产品策划实习，2026.07—09。ChatGPT 辅助概念、AIGC 视觉生产、Figma 交互方案与阶段性交付。',
+      ex2: '半米阳光（北京）国际文化传媒',
+      ex2s: 'AI 产品实习，2025.06—2026.08。AI 内容工具竞品分析、需求拆解、PRD、原型流程、评审与功能验收。',
+      ex4: '国家级大学生创新创业训练计划',
+      ex4s: '项目负责人，2025.04—2026.08。虚拟试衣与云端协同设计平台；时延从约 400ms 降到 120ms 以内。',
+      ex3: '湖北星驿传媒',
+      ex3s: '平面设计，2024.07—08。5 个项目、40+ 项数字视觉、20+ 项印刷物料。',
+      pubH: '论文发表',
+      pub1: '多功能人体工学美容枕的研究与产品开发',
+      pub1s: '于康平、蒯义泉。Frontiers in Artificial Intelligence and Applications（FAIA），2026。第二作者——负责人体工学结构、监测模块与评估设计。',
+      aw6: 'HKAIDA 铜奖 · 2026 PREMIO ROCA 铜奖',
+      aw7: 'ICCC 国际学生设计大赛 — 入围奖',
       skillH: '技能',
       s1: '设计', s2: '技术', s3: '媒体', s4: '研究',
       awH: '获奖',
@@ -219,8 +244,9 @@
       kicker: '联系 / 2026',
       t1: '手上有个项目？', t2: '那就做点有意义的。',
       lead: '每一条消息我都会回。一个 brief、一个问题，或者对我某个设计决定的反对意见——都欢迎。',
-      mail: '1952735321@qq.com',
+      mail: '19313970406@163.com',
       cv: '下载简历', copy: '复制邮箱',
+      mapK: '定位 / 武汉', mapNote: '武汉 · 中国 / 可远程协作',
       t: '一起做点<br>有意义的事。'
     },
     foot: {
@@ -428,38 +454,48 @@
 
   P.push({
     slug: 'ecorea', no: '04',
-    title: 'ECOREA', titleZh: 'ECOREA',
-    cat: 'GAME DESIGN / INTERACTION / WORLDBUILDING',
-    catZh: '游戏设计 / 交互 / 世界观',
-    year: '2025', role: 'Concept, narrative structure, interaction', roleZh: '概念、叙事结构、交互',
-    tools: 'Figma · Twine · Unity prototype',
-    type: 'In progress', typeZh: '进行中',
-    status: 'progress', cover: '',
-    summary: 'A world told across three timelines, where the player changes the past by repairing the present.',
-    summaryZh: '一个横跨三条时间线的世界：玩家通过修复当下，改变过去。',
+    title: 'ECO — SERVICE SIM', titleZh: 'ECO · 茶餐厅服务模拟',
+    cat: 'GAME / SYSTEM DESIGN / UNREAL ENGINE / UI',
+    catZh: '游戏 / 系统设计 / UNREAL ENGINE / 界面',
+    year: '2026', role: 'Gameplay, interaction and UI, solo', roleZh: '玩法、交互与界面，独立',
+    tools: 'Unreal Engine 5 · Blueprint · Blender · Figma',
+    type: 'Game prototype', typeZh: '游戏原型',
+    status: 'progress', cover: 'assets/img/scene-eco.webp',
+    coverAlt: 'Three in-game screens on a dark backdrop: character select, customer briefing, menu',
+    summary: 'A role-switching restaurant sim set in one Hong Kong cha chaan teng: you take the chair of the customer, the chef or the server, and Cantonese ordering shorthand is the language you play in.',
+    summaryZh: '一间茶餐厅，三个可扮演的角色：顾客、厨师、服务员。粤语点单缩写就是这套游戏的玩法语言。',
     sections: [
-      { k: '01', t: 'CONCEPT', tz: '概念', type: 'text',
-        en: ['ECOREA is a narrative interaction concept built on one mechanic: the environment the player repairs in the present becomes the history they walk through in the past.',
-             'The project is in progress. Interaction structure and narrative map are defined; production art and a playable build are not public yet. Nothing on this page is presented as finished.'],
-        zh: ['ECOREA 是一个叙事交互概念，建立在一个机制上：玩家在当下修复的环境，会成为他在过去走过的那段历史。',
-             '项目仍在进行中。交互结构与叙事地图已定义；制作美术与可玩版本尚未公开。本页不把任何内容作为成品呈现。'] },
-      { k: '02', t: 'STRUCTURE', tz: '结构', type: 'text',
-        en: ['Three timelines share one geography. A river is a trade route, then a drained district, then a rebuilt park — the same coordinates, three states.',
-             'The player never time-travels freely. Access is earned by completing a repair, which keeps the causality legible: you can only see the past you have already changed.'],
-        zh: ['三条时间线共用一套地理。一条河先是要道，再是被抽干的城区，最后是重建的公园——同一组坐标，三种状态。',
-             '玩家不能自由穿越。通行权通过完成一次修复获得，这让因果关系保持可读：你只能看见自己已经改变过的过去。'] },
-      { k: '03', t: 'INTERACTION', tz: '交互', type: 'text',
-        en: ['Interaction is deliberately quiet: walking, looking, and one repair verb. No combat, no inventory. The tension comes from seeing the consequence of a repair before you commit to it.',
-             'A Twine prototype was used to test whether players understood the causality without explanation. The first version failed — players read the timelines as three separate levels.'],
-        zh: ['交互刻意安静：行走、观察，和一个修复动词。没有战斗，没有背包。张力来自「在确认之前先看到后果」。',
-             '用 Twine 原型测试玩家能否在没有解释的情况下理解因果。第一版失败了——玩家把三条时间线读成了三个独立关卡。'] },
+      { k: '01', t: 'THE HOOK', tz: '核心机制', type: 'text',
+        en: ['Most restaurant games ask you to serve faster. This one asks you to order correctly. The verb is not cooking — it is translating: "冻柠茶，少甜，走冰" is four decisions compressed into one line, and the whole system is built to make that line legible under time pressure.',
+             'You play all three chairs in the same room. The customer has to speak the shorthand; the chef has to decode it; the server has to carry it without losing a modifier. The loop repeats until the room runs without you.'],
+        zh: ['多数餐厅游戏比谁上菜更快，这一款比谁点得对。动词不是做菜，而是翻译：「冻柠茶，少甜，走冰」把四个决定压进一句话，整套系统就是为了让这句话在压力下依然读得懂。',
+             '同一间店里，三个位子都要你来坐：顾客得说得出缩写，厨师得解得开，服务员得在传菜时不丢任何一个修饰。循环重复，直到这间店不需要你也能转。'] },
+      { k: '02', t: 'THE LOOP', tz: '循环', type: 'steps',
+        en: ['Four beats, one playable minute. Every beat maps to a screen that already exists in the build.'],
+        zh: ['四个节拍，一分钟的可玩循环。每一拍都对应构建里已经存在的界面。'],
+        items: [
+          { n: '01', t: 'Pick a chair', tz: '选位子', d: 'Character select: customer, chef, server. Each role sees the same ticket from a different side.', dz: '角色选择：顾客、厨师、服务员。同一张单，三种视角。' },
+          { n: '02', t: 'Read the ticket', tz: '读单', d: 'The customer briefing states the goal in plain language, then hands over the shorthand.', dz: '顾客简报先用白话说明目标，再把缩写交到你手上。' },
+          { n: '03', t: 'Order in shorthand', tz: '用缩写点单', d: 'Drink, temperature, sweetness, ice, extras. Missing a modifier is a different dish, not a mistake.', dz: '饮品、温度、甜度、冰量、加料。漏掉一个修饰就是另一道菜，而不是「错了」。' },
+          { n: '04', t: 'Run the room', tz: '运转全场', d: 'Stats track accuracy and pace; the shift ends when the room holds without you.', dz: '数据面板记录准确率与节奏；当整间店不需要你也能转，这一班就结束了。' }
+        ] },
+      { k: '03', t: 'WHAT IS BUILT', tz: '已完成的部分', type: 'gallery',
+        en: ['Not a pitch deck: these are screens from the current build. Character select with the three roles, the customer briefing with the ordering rules, and the menu screen the server reads from.',
+             'The Unreal project runs the room and the character logic; the interface layer is being rebuilt screen by screen.'],
+        zh: ['不是概念稿：这些是当前构建里的界面。三角色选择、带点单规则的顾客简报，以及服务员读取的菜单页。',
+             'Unreal 工程负责场景与角色逻辑；界面层正在逐屏重做。'],
+        items: [
+          { src: 'assets/img/eco-select.webp', cap: 'Character select — three roles, one room', capZh: '角色选择 — 三个角色，一间店' },
+          { src: 'assets/img/eco-brief.webp', cap: 'Customer briefing — the ordering rules', capZh: '顾客简报 — 点单规则' },
+          { src: 'assets/img/eco-menu.webp', cap: 'Menu — what the server reads from', capZh: '菜单 — 服务员读取的界面' }
+        ] },
       { k: '04', t: 'STATUS', tz: '状态', type: 'text',
-        en: ['Current state: narrative map, interaction spec, and a grey-box prototype. Next milestone is a vertical slice of one district across all three timelines.',
-             'No release date is claimed and no external playtest data is presented here.'],
-        zh: ['当前状态：叙事地图、交互规格、一个灰盒原型。下一个里程碑是一个街区的三段时态纵向切片。',
-             '不主张任何上线时间，本页也不呈现任何外部测试数据。'] }
+        en: ['In development. Room, characters, character select and the ordering flow exist; scoring, shift progression and audio are not done, so there is no public build and no release date.',
+             'The next milestone is one complete shift: three orders, one wrong modifier, and a score screen that explains what went wrong.'],
+        zh: ['开发中。场景、角色、角色选择与点单流程已经存在；计分、班次推进与音效尚未完成，因此没有公开可玩版本，也没有上线时间。',
+             '下一个里程碑是一整个班次：三张单、一个故意写错的修饰、一屏能解释错在哪里的结算。'] }
     ],
-    next: 'future'
+    next: 'culinary-connect'
   });
 
   P.push({
@@ -519,39 +555,49 @@
   });
 
   P.push({
-    slug: 'future', no: '06',
-    title: 'FUTURE TECH FASHION', titleZh: '未来科技时尚',
-    cat: 'FASHION / MATERIAL RESEARCH / EXPERIMENTAL',
-    catZh: '服装 / 材料研究 / 实验',
-    year: '2024', role: 'Garment design, material study', roleZh: '服装设计、材料研究',
-    tools: 'CLO3D · Pattern drafting · Technical fabric',
-    type: 'Material study', typeZh: '材料研究',
-    status: 'study', cover: 'assets/img/vw-utility.webp',
-    coverAlt: 'A grey technical utility jacket suspended against a warm grey wall',
-    summary: 'A silhouette and material study on technical outerwear — garment studies only.',
-    summaryZh: '一次关于机能外套的廓形与材料研究——只有服装本体。',
+    slug: 'ui-studio', no: '06',
+    title: 'KASPER UI STUDIO', titleZh: 'KASPER UI 图标系统',
+    cat: 'DESIGN SYSTEM / ICONOGRAPHY / MOTION / OPEN SOURCE',
+    catZh: '设计系统 / 图标 / 动效 / 开源',
+    year: '2026', role: 'System design, icon design, front-end, solo', roleZh: '系统、图标、前端，独立',
+    tools: 'Figma · React + TSX · SVG · W3C DTCG tokens',
+    type: 'Open-source design system', typeZh: '开源设计系统',
+    status: 'live', cover: 'assets/img/scene-ui.webp',
+    coverAlt: 'A matrix of thin-line interface icons glowing on a dark grid',
+    summary: 'Thirty-six 24×24 interface icons, each with a motion spec and a token, shipped as a typed React package and a repo anyone can read.',
+    summaryZh: '36 枚 24×24 界面图标，每一枚都配动效规格与设计 token，以带类型的 React 包和公开仓库交付。',
     sections: [
-      { k: '01', t: 'STUDY', tz: '研究', type: 'text',
-        en: ['A garment study rather than a product. Three outerwear silhouettes were drafted, built in CLO3D, and compared for how technical fabric behaves when a pattern assumes woven cotton.',
-             'No commercial outcome, no user testing, no market claim. This is the material groundwork that later fed into the virtual try-on pipeline.'],
-        zh: ['这是服装研究，不是产品。打了三版外套廓形，在 CLO3D 里做成衣，比较当版型仍按梭织棉假设时，机能面料会怎么表现。',
-             '没有商业结果，没有用户测试，没有市场主张。它是后来喂给虚拟试衣管线的材料底子。'] },
-      { k: '02', t: 'MATERIAL', tz: '材料', type: 'text',
-        en: ['Technical fabric does not drape — it holds. Patterns drafted for cotton produce standing seams and collapsed shoulders on laminated nylon. Each silhouette had to be re-drafted rather than adjusted.',
-             'The useful finding was about seam allowance: on a stiff fabric, 4 mm of extra allowance reads as structure, and 8 mm reads as a mistake.'],
-        zh: ['机能面料不垂坠——它支撑。按棉布打的版，用在对贴尼龙上会出现立起的缝份和塌掉的肩。每个廓形都得重打，而不是微调。',
-             '有用的发现关于缝份：在硬挺面料上，多 4mm 读作结构，多 8mm 读作失误。'] },
-      { k: '03', t: 'SILHOUETTE', tz: '廓形', type: 'gallery',
-        en: ['Three garment studies, photographed flat against a neutral wall so the silhouette is the only subject.'],
-        zh: ['三件服装研究，平挂在素墙前拍摄，让廓形成为唯一主体。'],
+      { k: '01', t: 'WHY ICONS', tz: '为什么做图标', type: 'text',
+        en: ['Icon sets usually fail in the same place: the drawing is fine and the behaviour is missing. A heart that "likes" has to move like a heart, not like a button that changed colour. So this set specifies the drawing and the motion together — 24×24, 1.6 stroke, eight motion types, one spring language.',
+             'It is also a test of a product idea: can a designer ship a usable developer artefact without a team? The answer here is a repo you can install, a CSV catalog an agent can read, and a DESIGN.md that states the rules the set refuses to break.'],
+        zh: ['图标库通常在同一个地方失效：画得不错，行为缺失。一个「点赞」的心要像心一样动，而不是像一颗换了颜色的按钮。所以这套图标把图形和动效一起定义——24×24、1.6 描边、八种动效、一套弹簧语言。',
+             '它同时也是一个产品实验：设计师能不能在没有团队的情况下，交付一个开发者真的能用的东西？这里的答案是一个可安装的仓库、一份能被 AI 读取的 CSV 目录，和一份写明「不许破的规则」的 DESIGN.md。'] },
+      { tag: '01B', t: 'THE SET, LIVE', tz: '图标集 · 实时', type: 'icons',
+        en: ['Thirty-six icons, grouped in four series. Filter by series, hover to see the intended motion, click to read the spec and copy the SVG. Everything below is rendered from the repo, not screenshotted.'],
+        zh: ['36 枚图标，四组系列。按系列筛选，悬停看它该有的动效，点击读规格并复制 SVG。下面这整块是从仓库实时渲染的，不是截图。'] },
+      { k: '02', t: 'SYSTEM', tz: '系统', type: 'steps',
+        en: ['Four decisions hold the set together. Each one is written down, because a rule that is not written is a preference.'],
+        zh: ['四个决定撑起整套图标。每一条都写下来了——没写下来的规则，只是个人偏好。'],
         items: [
-          { src: 'assets/img/vw-leather.webp', cap: 'Leather biker — structure without padding', capZh: '皮夹克 — 无填充的结构' },
-          { src: 'assets/img/vw-dress.webp', cap: 'Silk dress — the counter-test for drape', capZh: '真丝长裙 — 垂坠的对照组' },
-          { src: 'assets/img/vw-utility.webp', cap: 'Utility jacket — layered panels', capZh: '机能外套 — 多层分片' }
+          { n: '01', t: 'Grid', tz: '网格', d: '24×24 with a 2px optical margin: shapes may touch the safe area, never the frame.', dz: '24×24，留 2px 光学边距：图形可以碰到安全区，但不能碰到边框。' },
+          { n: '02', t: 'Stroke', tz: '描边', d: '1.6 at 24px, round caps, no fills except one 16% tint per glyph for weight.', dz: '24px 下用 1.6，圆头；除每枚一次 16% 的淡填充用于压重，其余不填。' },
+          { n: '03', t: 'Motion', tz: '动效', d: 'Eight behaviours — wave, pop, slide, morph, ripple, rotate, pulse, spring — mapped to semantic roles.', dz: '八种行为——波动、弹起、位移、形变、涟漪、旋转、呼吸、弹簧——对应到语义角色。' },
+          { n: '04', t: 'Tokens', tz: 'Tokens', d: 'W3C DTCG JSON plus CSS variables, so the set survives a theme switch and a handoff.', dz: 'W3C DTCG JSON 加 CSS 变量，让这套图标在换主题和交付时都不散。' }
         ] },
-      { k: '04', t: 'STATUS', tz: '状态', type: 'text',
-        en: ['Three finished garment studies and a set of drafting notes. Nothing was produced at scale and no collaboration is claimed.'],
-        zh: ['三件完成的服装研究与一套打版笔记。没有量产，也不主张任何合作。'] }
+      { k: '03', t: 'OUTCOME', tz: '产出', type: 'stats',
+        en: ['Shipped as a public repository: standalone SVG, a typed React package, a searchable catalog and the design contract.'],
+        zh: ['以公开仓库交付：独立 SVG、带类型的 React 包、可检索目录，以及设计契约。'],
+        items: [
+          { v: '36', l: 'icons, four series', lz: '枚图标，四个系列' },
+          { v: '8', l: 'motion behaviours', lz: '种动效行为' },
+          { v: '24', l: 'px grid, 1.6 stroke', lz: 'px 网格，1.6 描边' },
+          { v: '1', l: 'designer, end to end', lz: '个人独立完成' }
+        ] },
+      { k: '04', t: 'WHAT I LEARNED', tz: '学到什么', type: 'text',
+        en: ['The hard part was not drawing 36 glyphs. It was deciding what the set refuses to do — no gradients, no duotone for its own sake, no motion that exists only to look expensive. Constraints are what make a system portable.',
+             'It also changed how I work with AI: the catalogue is machine-readable on purpose, so an agent can pick an icon by intent instead of by filename.'],
+        zh: ['难的不是画 36 个图形，而是决定这套东西不做什么——不用渐变、不为了好看做双色、不做只为显得高级的动效。可移植性来自约束。',
+             '它也改变了我用 AI 的方式：目录刻意做成机器可读的，让 AI 可以按意图选图标，而不是按文件名猜。'] }
     ],
     next: 'virtuwear'
   });

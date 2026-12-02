@@ -132,7 +132,7 @@
     setTimeout(function () {
       if (loader) {
         loader.classList.add('is-done');
-        setTimeout(function () { loader.setAttribute('hidden', ''); }, 1200);
+        setTimeout(function () { loader.setAttribute('hidden', ''); }, 700);
       }
       body.classList.remove('is-lock');
       revealNow();
@@ -142,7 +142,7 @@
   body.classList.add('is-lock');
   if (doc.readyState === 'complete') done();
   else window.addEventListener('load', done);
-  setTimeout(done, 3200);
+  setTimeout(done, 2600);
 
   /* ---------------- 3. Nav + progress ---------------- */
   var nav = $('[data-nav]');

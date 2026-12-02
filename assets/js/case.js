@@ -138,7 +138,13 @@
       '</a></section>';
   }
 
-  var R = { text: secText, steps: secSteps, stats: secStats, gallery: secGallery, wide: secWide, viz: secViz, demo: secDemo };
+  function secIcons(s) {
+    return '<section class="cs-sec wrap">' + head(s) +
+      '<div class="cs-body"><div></div><div class="cs-body__in">' + paras(L(s, 'en', 'zh')) + '</div></div>' +
+      '<div data-icon-lab></div></section>';
+  }
+
+  var R = { icons: secIcons, text: secText, steps: secSteps, stats: secStats, gallery: secGallery, wide: secWide, viz: secViz, demo: secDemo };
 
   function renderBody() {
     var html = (P.sections || []).map(function (s) { return (R[s.type] || secText)(s); }).join('');

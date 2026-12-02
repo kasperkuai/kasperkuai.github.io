@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/artifacts.css">
+<link rel="stylesheet" href="assets/css/atelier.css">
 
 </head>
 <body data-page="contact">
@@ -72,7 +73,7 @@
   </nav>
   <div class="menu__foot">
     <a class="mono" href="resume.html" data-t="nav.resume">Resume</a>
-    <a class="mono" href="mailto:kasper5201314@gmail.com">kasper5201314@gmail.com</a>
+    <a class="mono" href="mailto:19313970406@163.com">19313970406@163.com</a>
     <a class="mono" href="https://github.com/kasperkuai" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     <button class="langbtn" type="button" data-lang aria-label="Switch language" title="Switch language"><span class="langbtn__on">EN</span><span class="langbtn__off">&#20013;</span></button>
   </div>
@@ -89,15 +90,27 @@
     </h1>
     <p class="lead" style="margin-top:1.6rem;max-width:40ch" data-t="ct.lead">I answer every message. A brief, a question, or an argument about a design decision — all welcome.</p>
     <div style="margin-top:clamp(2rem,5vw,3.4rem)">
-      <a class="ct__mail" href="mailto:kasper5201314@gmail.com" data-mail="kasper5201314@gmail.com">kasper5201314@gmail.com</a>
+      <a class="ct__mail" href="mailto:19313970406@163.com" data-mail="19313970406@163.com">19313970406@163.com</a>
     </div>
     <div class="ct__list">
+      <a href="tel:+8619313970406">+86 193 1397 0406</a>
       <a href="https://github.com/kasperkuai" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       <a href="assets/cv/Yiquan-Kuai-CV.pdf" download data-t="ct.cv">Download CV</a>
       <a href="resume.html" data-t="nav.resume">Resume</a>
-      <button type="button" data-copy="kasper5201314@gmail.com" class="mono" style="border-bottom:1px solid var(--line);padding-bottom:.2rem" data-t="ct.copy">Copy email</button>
+      <button type="button" data-copy="19313970406@163.com" class="mono" style="border-bottom:1px solid var(--line);padding-bottom:.2rem" data-t="ct.copy">Copy email</button>
     </div>
-    <div class="mono" style="margin-top:clamp(3rem,8vh,5rem);display:flex;gap:1.6rem;flex-wrap:wrap">
+    <div class="where glass" data-where>
+      <div class="where__head">
+        <p class="mono" data-t="ct.mapK">LOCATOR / WUHAN</p>
+        <p class="mono" data-where-time>--:--:-- UTC+8</p>
+      </div>
+      <canvas aria-hidden="true"></canvas>
+      <div class="where__foot mono">
+        <span>30.59°N 114.31°E</span>
+        <span data-t="ct.mapNote">Wuhan, China / open to remote work</span>
+      </div>
+    </div>
+    <div class="mono" style="margin-top:1.4rem;display:flex;gap:1.6rem;flex-wrap:wrap">
       <span>WUHAN, CN</span><span>30.59°N 114.31°E</span><span>UTC+8</span>
     </div>
   </div>
@@ -128,7 +141,8 @@
     </div>
     <div class="foot__col">
       <h4 data-t="foot.connect">Connect</h4>
-      <a href="mailto:kasper5201314@gmail.com">kasper5201314@gmail.com</a>
+      <a href="mailto:19313970406@163.com">19313970406@163.com</a>
+      <a href="tel:+8619313970406">+86 193 1397 0406</a>
       <a href="https://github.com/kasperkuai" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       <a href="https://kasperkuai.github.io" target="_blank" rel="noopener noreferrer" data-t="foot.live">Live site ↗</a>
     </div>
@@ -151,6 +165,8 @@
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script defer src="assets/js/data.js"></script>
 <script defer src="assets/js/site.js"></script>
+<script defer src="assets/js/atelier.js"></script>
+<script defer src="assets/js/whereami.js"></script>
 
 </body>
 </html>

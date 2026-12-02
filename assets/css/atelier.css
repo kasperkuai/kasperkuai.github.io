@@ -784,3 +784,109 @@ html[lang="zh-CN"] h3 em {
 @media (max-width: 900px) {
   .ct__art { top: 1rem; right: -6%; height: clamp(170px, 24vh, 240px); opacity: .5; }
 }
+
+/* ---- phone screen wall ---- */
+.scrgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: clamp(.9rem, 1.8vw, 1.5rem);
+  margin-top: 2.2rem;
+}
+.scrgrid figure { margin: 0; }
+.scrgrid .scr {
+  display: block; border: 1px solid rgba(246,239,227,.13); border-radius: 10px;
+  overflow: hidden; background: #101113;
+  transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .3s;
+}
+.scrgrid img { display: block; width: 100%; height: auto; }
+.scrgrid figure:hover .scr { transform: translateY(-4px); border-color: rgba(198,242,75,.5); }
+.scrgrid figcaption {
+  margin-top: .55rem; font-size: .5rem; letter-spacing: .1em; line-height: 1.7;
+  color: rgba(246,239,227,.5);
+}
+@media (max-width: 720px) {
+  .scrgrid { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: .7rem; }
+}
+
+/* ---- work grid: close the holes ----
+   The staggered 12-column grid gave every card a fixed media aspect ratio, so
+   the shorter card in each row left a large empty rectangle under it. The card
+   now fills the row and the media absorbs the remaining height, turning each
+   row into a closed mosaic instead of two loosely aligned columns. */
+.works--full > .pcard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.works--full > .pcard .pcard__media {
+  flex: 1 1 auto;
+  aspect-ratio: auto;
+  min-height: clamp(190px, 22vw, 320px);
+}
+.works--full > .pcard .pcard__media img { height: 100%; }
+.works--full > .pcard .pcard__body { flex: none; }
+@media (max-width: 760px) {
+  .works--full > .pcard .pcard__media { min-height: 0; }
+}
+
+/* keep the second row on one baseline instead of pulling the right card up */
+.works--full > :nth-child(4) { margin-top: 0; }
+.works--full > :nth-child(2) { margin-top: clamp(1.5rem, 4vw, 3.5rem); }
+
+/* ==========================================================================
+   ABOUT — one size up
+   The background / tools / method blocks were set at mono-caption sizes that
+   read as footnotes at desktop width. Everything below is the same information
+   one step larger, so the section can be read instead of squinted at.
+   ========================================================================== */
+body[data-page="about"] .path span {
+  font-size: clamp(.8rem, .92vw, .94rem);
+  letter-spacing: .1em;
+  padding: .5rem .8rem;
+}
+body[data-page="about"] .path i { font-size: .95rem; }
+
+body[data-page="about"] .tools span {
+  font-size: clamp(.82rem, .95vw, .96rem);
+  letter-spacing: .08em;
+  padding: .58rem .85rem;
+}
+
+body[data-page="about"] .toolgrid__i { padding: 1rem .9rem; }
+body[data-page="about"] .toolgrid__i svg { width: 22px; height: 22px; }
+body[data-page="about"] .toolgrid__i span { font-size: clamp(.86rem, .98vw, 1rem); }
+body[data-page="about"] .toolgrid { grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); }
+
+body[data-page="about"] .cv__row { padding-block: .85rem; }
+body[data-page="about"] .cv__row dt { font-size: clamp(.72rem, .82vw, .84rem); }
+body[data-page="about"] .cv__row dd { font-size: clamp(1.02rem, 1.12vw, 1.14rem); }
+body[data-page="about"] .cv__row dd b { font-size: 1.06em; }
+body[data-page="about"] .cv__row dd span { font-size: clamp(.95rem, 1.02vw, 1.02rem); line-height: 1.75; }
+
+body[data-page="about"] .step b { font-size: 1.02rem; }
+body[data-page="about"] .step span { font-size: clamp(.95rem, 1.02vw, 1.04rem); line-height: 1.8; }
+body[data-page="about"] .step span.mono { font-size: .78rem; letter-spacing: .1em; }
+
+body[data-page="about"] .mono--acid { font-size: .76rem; letter-spacing: .15em; }
+body[data-page="about"] .cap__d { font-size: .95rem; line-height: 1.75; }
+body[data-page="about"] .cap__t { font-size: 1.05rem; }
+body[data-page="about"] .body-copy p { font-size: clamp(1rem, 1.05vw, 1.06rem); line-height: 1.85; }
+
+/* the small note that sits at the right edge of every section head */
+body[data-page="about"] .shead__note { font-size: .78rem; line-height: 1.7; }
+body[data-page="about"] .shead__no { font-size: .72rem; }
+body[data-page="about"] .split__cap { font-size: .66rem; letter-spacing: .12em; }
+
+/* tools: three columns on desktop shortens the block so it no longer towers
+   over the four-row method list beside it; the method rows then distribute */
+@media (min-width: 1100px) {
+  body[data-page="about"] .toolgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+body[data-page="about"] .steps {
+  display: flex; flex-direction: column; height: 100%;
+}
+body[data-page="about"] .step {
+  flex: 1 1 0; align-items: center;
+  border-bottom: 1px solid var(--line-soft);
+}
+body[data-page="about"] .step:last-child { border-bottom: 0; }

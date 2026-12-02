@@ -106,10 +106,77 @@
   hero.addEventListener('pointermove', function (e) {
     var r = hero.getBoundingClientRect();
     mx = e.clientX - r.left; my = e.clientY - r.top;
+    sampleWake(mx, my);
     gx = (mx / r.width - 0.5) * 2;
     gy = (my / r.height - 0.5) * 2;
   }, { passive: true });
-  hero.addEventListener('pointerleave', function () { mx = -9999; my = -9999; gx = 0; gy = 0; }, { passive: true });
+  hero.addEventListener('pointerleave', function () { mx = -9999; my = -9999; gx = 0; gy = 0; lastPt = null; }, { passive: true });
+
+  /* ------------------------------------------------------------------ *
+   * 2a. THE WAKE — a ribbon of light that follows the cursor across the
+   *     field. Points are recorded only when the pointer actually travels,
+   *     so a resting cursor leaves a clean halo instead of a pile-up.
+   * ------------------------------------------------------------------ */
+  var WAKE = [], lastPt = null;
+
+  function sampleWake(x, y) {
+    if (lastPt) {
+      var dx = x - lastPt.x, dy = y - lastPt.y;
+      var d = Math.sqrt(dx * dx + dy * dy);
+      if (d > 2.5) {
+        WAKE.push({ x: x, y: y, px: lastPt.x, py: lastPt.y, life: 1, heat: Math.min(1, d / 46) });
+        if (WAKE.length > 64) WAKE.shift();
+      }
+    }
+    lastPt = { x: x, y: y };
+  }
+
+  /* decay once per frame, then draw at two weights: a soft pass under the
+     frosted sheet for depth, and a sharp additive pass on top of it so the
+     light actually reads as light instead of dissolving into the blur */
+  function stepWake() {
+    for (var i = WAKE.length - 1; i >= 0; i--) {
+      WAKE[i].life -= 0.0115;
+      if (WAKE[i].life <= 0) WAKE.splice(i, 1);
+    }
+  }
+
+  function drawWake(ctx, boost) {
+    if (reduced || !WAKE.length) return;
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round';
+    for (var i = 0; i < WAKE.length; i++) {
+      var wp = WAKE[i];
+      var k = wp.life;
+      var lw = (1.6 + 26 * wp.life * wp.life) * (0.45 + wp.heat * 0.95);
+      ctx.globalAlpha = 0.13 * k * boost;
+      ctx.strokeStyle = '#9FE8E0';
+      ctx.lineWidth = lw * 3.2;
+      ctx.beginPath(); ctx.moveTo(wp.px, wp.py); ctx.lineTo(wp.x, wp.y); ctx.stroke();
+
+      ctx.globalAlpha = 0.24 * k * boost;
+      ctx.strokeStyle = '#BFF3EC';
+      ctx.lineWidth = lw;
+      ctx.beginPath(); ctx.moveTo(wp.px, wp.py); ctx.lineTo(wp.x, wp.y); ctx.stroke();
+
+      ctx.globalAlpha = 0.52 * k * boost;
+      ctx.strokeStyle = '#FFF6E2';
+      ctx.lineWidth = Math.max(0.9, lw * 0.22);
+      ctx.beginPath(); ctx.moveTo(wp.px, wp.py); ctx.lineTo(wp.x, wp.y); ctx.stroke();
+    }
+    if (lastPt && mx > -9000) {
+      var R = 170;
+      var hg = ctx.createRadialGradient(mx, my, 0, mx, my, R);
+      hg.addColorStop(0, 'rgba(159,232,224,' + (0.20 * boost).toFixed(3) + ')');
+      hg.addColorStop(0.45, 'rgba(255,233,201,' + (0.08 * boost).toFixed(3) + ')');
+      hg.addColorStop(1, 'rgba(159,232,224,0)');
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = hg;
+      ctx.beginPath(); ctx.arc(mx, my, R, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
 
   /* scroll progress across the first viewport */
   var p = 0, pTarget = 0, visible = true;
@@ -243,7 +310,10 @@
     g.fillStyle = ng;
     g.beginPath(); g.arc(ox, oy, nr, 0, Math.PI * 2); g.fill();
 
-    g.globalAlpha = 1;
+    /* --- the wake: a soft ribbon in the field, redrawn sharp above the glass --- */
+    stepWake();
+    drawWake(g, 0.5);
+
     g.globalCompositeOperation = 'source-over';
 
     if (fg) {
@@ -271,6 +341,7 @@
         fg.beginPath(); fg.moveTo(fx, fy + fr * 2.5); fg.lineTo(fx, fy + fr * 9); fg.stroke();
       }
       fg.globalAlpha = 1; fg.globalCompositeOperation = 'source-over';
+      drawWake(fg, 1);
     }
 
     if (reduced) { /* still draw one frame, then let the loop idle cheaply */ }

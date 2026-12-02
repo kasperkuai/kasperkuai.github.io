@@ -98,6 +98,17 @@
       '<div class="gal" style="margin-top:2rem" data-lb-src>' + items + '</div></section>';
   }
 
+  /* a wall of phone screens: portrait frames, capped height, captioned */
+  function secScreens(s) {
+    var items = (s.items || []).map(function (it) {
+      return '<figure><span class="scr"><img src="' + esc(it.src) + '" alt="' + esc(L(it, 'cap', 'capZh')) + '" loading="lazy" decoding="async"></span>' +
+        '<figcaption class="mono">' + esc(L(it, 'cap', 'capZh')) + '</figcaption></figure>';
+    }).join('');
+    return '<section class="cs-sec wrap">' + head(s) +
+      '<div class="cs-body"><div></div><div class="cs-body__in"><p>' + esc(L(s, 'en', 'zh').join(' ')) + '</p></div></div>' +
+      '<div class="scrgrid" data-lb-src>' + items + '</div></section>';
+  }
+
   function secWide(s) {
     return '<section class="cs-sec" style="padding-top:0;border-top:0"><div class="cs-wide" data-lb-src>' +
       '<img src="' + esc(s.src) + '" alt="' + esc(L(s, 'cap', 'capZh')) + '" loading="lazy" decoding="async" data-plx="0.4">' +
@@ -163,11 +174,11 @@
         '<div class="studio-embed__bar"><span class="mono">' + esc(note) + '</span>' +
         '<a href="studio/index.html" target="_blank" rel="noopener" data-cursor="view">' + esc(open) + '</a></div>' +
         '<iframe src="studio/index.html" title="KasperUI Studio — interactive icon & micro-interaction system" ' +
-        'loading="lazy" allow="clipboard-write" referrerpolicy="no-referrer"></iframe>' +
+        'allow="clipboard-write" referrerpolicy="no-referrer"></iframe>' +
       '</div></section>';
   }
 
-  var R = { studio: secStudio, icons: secIcons, moments: secMoments, text: secText, steps: secSteps, stats: secStats, gallery: secGallery, wide: secWide, viz: secViz, demo: secDemo };
+  var R = { studio: secStudio, screens: secScreens, icons: secIcons, moments: secMoments, text: secText, steps: secSteps, stats: secStats, gallery: secGallery, wide: secWide, viz: secViz, demo: secDemo };
 
   function renderBody() {
     var html = (P.sections || []).map(function (s) { return (R[s.type] || secText)(s); }).join('');

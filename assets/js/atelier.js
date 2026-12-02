@@ -187,6 +187,9 @@
     doc.addEventListener('pointerover', function (e) {
       var k = e.target && e.target.classList && e.target.classList.contains('k') ? e.target : null;
       if (!k || k.classList.contains('is-shatter')) return;
+      /* the hero wordmark is the one piece of type that must stay intact —
+         shattering it read as a rendering fault rather than as an effect */
+      if (k.closest('[data-hglass]')) return;
       /* sample the glyph as a small cloud of motes, then let CSS hide the
          letter itself; it drifts back in when the class is removed */
       var r = k.getBoundingClientRect();

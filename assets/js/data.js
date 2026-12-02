@@ -18,7 +18,7 @@
       sub: '把模型的能力，翻译成真正能上手的界面，和让人愿意玩下去的系统。',
       now: '目前在 · 上海，AI 产品实习',
       b1: '查看精选作品', b2: '关于我', scroll: '向下',
-      foot1: '向下滚动', foot2: '07 个项目 · 08 个实时样张 · 01 篇 EI 论文 · 01 篇 SCI 在投'
+      foot1: '向下滚动', foot2: '06 个项目 · 08 个实时样张 · 01 篇 EI 论文 · 01 篇 SCI 在投'
     },
     sec: {
       works: '精选作品', worksNote: '想法被转译为体验。',
@@ -65,10 +65,6 @@
     w4: {
       t: 'ECOREA · 生态奇境', c: '3D 冒险 / 生态修复 / 关卡与界面',
       d: '一款关于净化与重建的 3D 冒险：跟着精灵伙伴清理被污染的河流，让村庄与遗迹重新长回绿色。'
-    },
-    w8: {
-      t: '茶餐厅服务模拟', c: '游戏 / 系统设计 / 界面',
-      d: '一间茶餐厅，三个可扮演的位子。比的不是谁上菜更快，而是谁能把粤语缩写一个修饰都不丢地传下去。'
     },
     w7: {
       t: 'KASPER UI 图标系统', c: '设计系统 / 图标 / 动效',
@@ -506,70 +502,27 @@
         zh: ['开发中。主界面、村庄关卡、第三人称控制器、伙伴、小地图、任务追踪与 HUD 已完成；完整修复循环与结算未做完，因此暂无公开版本。',
              '下一个里程碑：从污染河流到变绿河流的一条完整任务，回程时世界状态要肉眼可见地变过。'] }
     ],
-    next: 'cha-sim'
+    next: 'culinary-connect'
   });
-
-  P.push({
-    slug: 'cha-sim', no: '07',
-    title: 'CHA CHAAN TENG SERVICE SIM', titleZh: '茶餐厅服务模拟',
-    cat: 'GAME / SYSTEM DESIGN / MOBILE UI',
-    catZh: '游戏 / 系统设计 / 移动端界面',
-    year: '2026', role: 'Gameplay, interaction and UI, solo', roleZh: '玩法、交互与界面，独立',
-    tools: 'Figma · Unity · Prototype',
-    type: 'Game prototype', typeZh: '游戏原型',
-    status: 'progress', cover: 'assets/img/scene-eco.webp',
-    coverAlt: 'Three phone screens of a restaurant role-switching game on a dark backdrop: character select, customer briefing, menu',
-    summary: 'A role-switching restaurant sim set in one Hong Kong cha chaan teng: you take the chair of the customer, the chef or the server, and Cantonese ordering shorthand is the language you play in.',
-    summaryZh: '一间茶餐厅，三个可扮演的角色：顾客、厨师、服务员。粤语点单缩写就是这套游戏的玩法语言。',
-    sections: [
-      { k: '01', t: 'THE HOOK', tz: '核心机制', type: 'text',
-        en: ['Most restaurant games ask you to serve faster. This one asks you to order correctly. The verb is not cooking — it is translating: "冻柠茶，少甜，走冰" is four decisions compressed into one line, and the whole system is built to make that line legible under time pressure.',
-             'You play all three chairs in the same room. The customer has to speak the shorthand; the chef has to decode it; the server has to carry it without losing a modifier.'],
-        zh: ['多数餐厅游戏比谁上菜更快，这一款比谁点得对。动词不是做菜，而是翻译：「冻柠茶，少甜，走冰」把四个决定压进一句话，整套系统就是为了让这句话在压力下依然读得懂。',
-             '同一间店里，三个位子都要你来坐：顾客得说得出缩写，厨师得解得开，服务员得在传菜时不丢任何一个修饰。'] },
-      { k: '02', t: 'THE LOOP', tz: '循环', type: 'steps',
-        en: ['Four beats, one playable minute. Every beat maps to a screen that already exists in the build.'],
-        zh: ['四个节拍，一分钟的可玩循环。每一拍都对应构建里已经存在的界面。'],
-        items: [
-          { n: '01', t: 'Pick a chair', tz: '选位子', d: 'Character select: chef, customer, server. Each role sees the same ticket from a different side.', dz: '角色选择：厨师、顾客、服务员。同一张单，三种视角。' },
-          { n: '02', t: 'Read the ticket', tz: '读单', d: 'The customer briefing states the goal in plain language, then hands over the shorthand.', dz: '顾客简报先用白话说明目标，再把缩写交到你手上。' },
-          { n: '03', t: 'Order in shorthand', tz: '用缩写点单', d: 'Drink, temperature, sweetness, ice, extras. Missing a modifier is a different dish, not a mistake.', dz: '饮品、温度、甜度、冰量、加料。漏掉一个修饰就是另一道菜，而不是「错了」。' },
-          { n: '04', t: 'Run the room', tz: '运转全场', d: 'Stats track accuracy and pace; the shift ends when the room holds without you.', dz: '数据面板记录准确率与节奏；当整间店不需要你也能转，这一班就结束了。' }
-        ] },
-      { k: '03', t: 'WHAT IS BUILT', tz: '已完成的部分', type: 'gallery',
-        en: ['Not a pitch deck: these are screens from the current build — the three-role character select, the customer briefing with the ordering rules, and the breakfast menu the server reads from.'],
-        zh: ['不是概念稿：这些是当前构建里的界面——三角色选择、带点单规则的顾客简报，以及服务员读取的早餐菜单。'],
-        items: [
-          { src: 'assets/img/eco-select.webp', cap: 'Character select — three roles, one room', capZh: '角色选择 — 三个角色，一间店' },
-          { src: 'assets/img/eco-brief.webp', cap: 'Customer briefing — the ordering rules', capZh: '顾客简报 — 点单规则' },
-          { src: 'assets/img/eco-menu.webp', cap: 'Menu — what the server reads from', capZh: '菜单 — 服务员读取的界面' }
-        ] },
-      { k: '04', t: 'STATUS', tz: '状态', type: 'text',
-        en: ['In development. Character select, briefing and menu screens exist; scoring, shift progression and audio are not done, so there is no public build and no release date.'],
-        zh: ['开发中。角色选择、简报与菜单界面已完成；计分、班次推进与音效尚未完成，因此没有公开可玩版本，也没有上线时间。'] }
-    ],
-    next: 'virtuwear'
-  });
-
 
   P.push({
     slug: 'culinary-connect', no: '05',
     title: 'HONG KONG CHA CHAAN TENG', titleZh: '香港茶餐厅',
-    cat: 'CULTURAL RESEARCH / VISUAL NARRATIVE / EXPERIENCE',
-    catZh: '文化研究 / 视觉叙事 / 体验',
-    year: '2025', role: 'Research, IA, UI, prototype', roleZh: '研究、信息架构、界面、原型',
-    tools: 'Figma · Field notes · 11 screens',
-    type: 'Cultural research', typeZh: '文化研究',
+    cat: 'PRODUCT / CULTURAL RESEARCH / 11 SCREENS / MINI-GAME',
+    catZh: '产品 / 文化研究 / 11 屏界面 / 等座小游戏',
+    year: '2025—2026', role: 'Research, IA, UI, mini-game design, solo', roleZh: '研究、信息架构、界面、等座小游戏设计，独立',
+    tools: 'Figma · Prototype · SwiftUI study',
+    type: 'Product + game', typeZh: '产品 + 小游戏',
     status: 'live', cover: 'assets/img/scene-culinary.webp',
     coverAlt: 'Morning light on a cha chaan teng booth, milk tea and a pineapple bun on the table',
-    summary: 'Turning Cantonese ordering shorthand into an ordering card a visitor can hold up to the waiter.',
-    summaryZh: '把粤语点单缩写，做成一张可以举给侍应看的点单卡。',
+    summary: 'One app for the awkward part of a cha chaan teng: find a seat, survive the wait with a role-switching mini-game, then order in the shorthand the room actually speaks.',
+    summaryZh: '一个 App 解决茶餐厅里最尴尬的一段：找座、用等座小游戏熬过等待、再用这个房间真正在说的缩写点单。',
     sections: [
       { k: '01', t: 'OVERVIEW', tz: '概述', type: 'text',
-        en: ['A digital ordering card for visitors who cannot speak Cantonese. Not a menu translation app — a single screen you can hold up, point at, and be understood.',
-             'The design came out of three mornings sitting in the same booth, watching people fail at one specific minute: the moment of ordering.'],
-        zh: ['一张给不会讲粤语的游客用的点单卡。不是菜单翻译 App——而是一屏你能举起来、指一下、对方就懂的东西。',
-             '设计来自三个早晨，坐在同一张卡座里，看人们在同一分钟失败：点单的那一刻。'] },
+        en: ['A digital companion for visitors who cannot speak Cantonese. Not a menu translation app — a system that covers the whole minute-by-minute of getting fed: the queue, the wait, the order.',
+             'The design came out of three mornings sitting in the same booth, watching people fail at one specific minute: the moment of ordering. The waiting game came later, when I noticed the eleven minutes before that minute were just as bad.'],
+        zh: ['一个给不会讲粤语的游客用的数字伴侣。不是菜单翻译 App——而是一套覆盖「吃到东西」全过程每一分钟的系统：排队、等座、点单。',
+             '设计来自三个早晨，坐在同一张卡座里，看人们在同一分钟失败：点单的那一刻。等座小游戏是后来加的——因为我发现那一分钟之前的十一分钟，同样难熬。'] },
       { k: '02', t: 'FIELD NOTES', tz: '田野笔记', type: 'text',
         en: ['Ordering in a cha chaan teng is a compressed protocol. A drink carries temperature, sweetness, ice level and lemon; a dish carries a starch, a topping and a sauce. Regulars speak it in four syllables.',
              'Visitors try to translate full sentences, which fails twice: the waiter is already moving, and the shorthand has no sentence form. The design had to match the grammar of the room, not the grammar of a menu.'],
@@ -581,29 +534,47 @@
         zh: ['研究中的投诉数据聚在服务态度（35%）与语言障碍（25%）——六成投诉落在同一分钟，而前两类常常是同一件事的两面。',
              '语言失效时，服务会被感知为态度差。这个重新定义把项目从「翻译」推到「可读性」：让订单能在嘈杂的柜台前一眼读懂。'] },
       { k: '04', t: 'SYSTEM', tz: '系统', type: 'text',
-        en: ['The interface is built from three rules, not a phrase list: pick a base, pick a topping, pick a drink modifier. Thirty-two Cantonese shorthand phrases map onto those slots.',
+        en: ['The ordering side is built from three rules, not a phrase list: pick a base, pick a topping, pick a drink modifier. Thirty-two Cantonese shorthand phrases map onto those slots.',
              'Every combination produces a card with large type, a Cantonese line and a pointing gesture. The card is designed to be shown, not read aloud.'],
-        zh: ['界面由三条规则构成，而不是一张短语表：选主食、选配料、选饮品修饰。32 条粤语缩写映射进这些槽位。',
+        zh: ['点单侧由三条规则构成，而不是一张短语表：选主食、选配料、选饮品修饰。32 条粤语缩写映射进这些槽位。',
              '任何组合都会生成一张卡：大字、一行粤语、一个指示手势。这张卡是设计给人看的，不是给人念的。'] },
-      { k: '05', t: 'INTERFACE', tz: '界面', type: 'gallery',
-        en: ['Eleven screens, from entry to the final card.'],
-        zh: ['十一屏，从入口到最终的点单卡。'],
+      { k: '05', t: 'THE WAITING GAME', tz: '等座小游戏', type: 'steps',
+        en: ['The queue is the real brief. Between taking a number and sitting down there are four to eleven minutes where a visitor has nothing to do but feel out of place. The mini-game fills exactly that gap — and teaches the shorthand while it does.',
+             'You pick one of three chairs in the same room: the customer who has to speak the shorthand, the chef who has to decode it, the server who carries it without losing a modifier.'],
+        zh: ['等座才是真正的题面。从取号到坐下有四到十一分钟，游客除了「觉得自己格格不入」之外无事可做。小游戏填的就是这段空白——顺手把缩写教会你。',
+             '同一间店里选一个位子：要说出缩写的顾客、要解开缩写的厨师、要把缩写完整送到的服务员。'],
         items: [
-          { src: 'assets/img/screens/hk-home.webp', cap: 'Entry — three decisions, nothing else', capZh: '入口 — 只有三个决定' },
-          { src: 'assets/img/screens/hk-food.webp', cap: 'Choosing a base', capZh: '选择主食' },
-          { src: 'assets/img/screens/hk-translate.webp', cap: 'Shorthand decoded in place', capZh: '缩写就地解码' },
-          { src: 'assets/img/screens/hk-word.webp', cap: 'The final card, meant to be held up', capZh: '最终点单卡，用来举起来' }
+          { n: '01', t: 'Pick a chair', tz: '选位子', d: 'Character select: chef, customer, server. One room, three ways of seeing the same ticket.', dz: '角色选择：厨师、顾客、服务员。同一张单，三种视角。' },
+          { n: '02', t: 'Read the ticket', tz: '读单', d: 'The briefing states the goal in plain language, then hands over the shorthand you have to use.', dz: '简报先用白话说明目标，再把你要用的缩写交到你手上。' },
+          { n: '03', t: 'Order in shorthand', tz: '用缩写点单', d: 'Drink, temperature, sweetness, ice, extras. Missing a modifier is a different dish, not a mistake.', dz: '饮品、温度、甜度、冰量、加料。漏掉一个修饰就是另一道菜，而不是「错了」。' },
+          { n: '04', t: 'Take the seat', tz: '落座', d: 'The shift ends when your number is called; the shorthand you just used is the same one on the ordering card.', dz: '号码被叫到时这一局结束；你刚用过的缩写，就是点单卡上那一套。' }
         ] },
-      { k: '06', t: 'OUTCOME', tz: '结果', type: 'text',
-        en: ['Eleven high-fidelity screens covering 32 phrases, tested as a prototype with three Cantonese speakers for comprehension of the card.',
+      { k: '06', t: 'INTERFACE', tz: '界面', type: 'screens',
+        en: ['Eleven screens, from first launch to the card you hold up at the counter: welcome, home, map, restaurant page, role select, the waiting game, community threads, dish and food detail, the daily word card, and the translated order.'],
+        zh: ['十一屏，从第一次打开到举给柜台看的那张卡：欢迎页、首页、地图、餐厅页、角色选择、等座小游戏、社区、菜品与食物详情、每日一词卡、翻译点单卡。'],
+        items: [
+          { src: 'assets/img/screens/hk-welcome.webp', cap: 'Welcome — the promise in one screen', capZh: '欢迎页 — 一屏讲清承诺' },
+          { src: 'assets/img/screens/hk-home.webp', cap: 'Home — good morning, and what is new', capZh: '首页 — 早晨好，以及今天有什么' },
+          { src: 'assets/img/screens/hk-map.webp', cap: 'Map — where the nearest one is', capZh: '地图 — 最近的那一家在哪' },
+          { src: 'assets/img/screens/hk-cafe.webp', cap: 'Restaurant page — distance, transport, book a seat', capZh: '餐厅页 — 距离、交通、订座' },
+          { src: 'assets/img/screens/hk-role.webp', cap: 'Role select — chef, customer, server', capZh: '角色选择 — 厨师、顾客、服务员' },
+          { src: 'assets/img/screens/hk-character.webp', cap: 'The waiting game — three chairs, one room', capZh: '等座小游戏 — 三个位子，一间店' },
+          { src: 'assets/img/screens/hk-community.webp', cap: 'Community — threads that answer the awkward questions', capZh: '社区 — 回答那些不好意思问的问题' },
+          { src: 'assets/img/screens/hk-food.webp', cap: 'Food detail — what is actually in it', capZh: '食物详情 — 里面到底有什么' },
+          { src: 'assets/img/screens/hk-dish.webp', cap: 'Dish detail — the long name, explained', capZh: '菜品详情 — 那个长名字的解释' },
+          { src: 'assets/img/screens/hk-word.webp', cap: 'Daily word card — one phrase a day', capZh: '每日一词卡 — 一天一句' },
+          { src: 'assets/img/screens/hk-translate.webp', cap: 'The order — shorthand decoded, ready to show', capZh: '点单卡 — 缩写已解码，可以直接出示' }
+        ] },
+      { k: '07', t: 'OUTCOME', tz: '结果', type: 'text',
+        en: ['Eleven high-fidelity screens covering 32 phrases and one playable waiting loop; tested as a prototype with three Cantonese speakers for comprehension of the card.',
              'No in-restaurant trial was run. The honest limit: the card is legible, but whether a waiter accepts a phone held up at a busy counter is a social question the prototype cannot answer.'],
-        zh: ['十一屏高保真，覆盖 32 条短语；以原型形式请三位粤语使用者测试了卡片的可理解度。',
+        zh: ['十一屏高保真，覆盖 32 条短语与一个可玩的等座循环；以原型形式请三位粤语使用者测试了卡片的可理解度。',
              '没有做店内实测。诚实的局限是：卡片可读，但在忙碌的柜台前举起手机，侍应是否接受，是一个原型回答不了的社会问题。'] },
-      { k: '07', t: 'REFLECTION', tz: '复盘', type: 'text',
-        en: ['This project changed how I define research. Before it, I thought research meant gathering requirements. Now I think it means finding the minute where something breaks.',
-             'It also taught me that the best interface for a social situation is often the smallest one. The final design is one card, because a phone held up between two people has no room for navigation.'],
-        zh: ['这个项目改变了我对研究的定义。在此之前，我以为研究是收集需求；现在我认为研究是找到「出问题的那一分钟」。',
-             '它也教会我：为社交场景做界面，往往越小越好。最终设计只有一张卡，因为两个人之间举着的那台手机，没有空间放导航。'] }
+      { k: '08', t: 'REFLECTION', tz: '复盘', type: 'text',
+        en: ['This project changed how I define research. Before it, I thought research meant gathering requirements. Now I think it means finding the minute where something breaks — and here it turned out to be eleven minutes, not one.',
+             'It also taught me that the best interface for a social situation is often the smallest one. The ordering end is one card; the game exists only because a queue is dead time, and dead time is a design surface.'],
+        zh: ['这个项目改变了我对研究的定义。在此之前，我以为研究是收集需求；现在我认为研究是找到「出问题的那一分钟」——而这一次，它是十一分钟，不是一分钟。',
+             '它也教会我：为社交场景做界面，往往越小越好。点单那一端只有一张卡；小游戏之所以存在，是因为排队是死时间，而死时间就是一块设计面。'] }
     ],
     next: 'virtuwear'
   });
@@ -663,7 +634,7 @@
         zh: ['难的不是画 36 个图形，而是决定这套东西不做什么——不用渐变、不为了好看做双色、不做只为显得高级的动效。可移植性来自约束。',
              '它也改变了我用 AI 的方式：目录刻意做成机器可读的，让 AI 可以按意图选图标，而不是按文件名猜。'] }
     ],
-    next: 'cha-sim'
+    next: 'culinary-connect'
   });
 
   window.K = {
@@ -678,7 +649,7 @@
       return typeof o === 'string' ? o : '';
     },
     bySlug: function (slug) {
-      var ALIAS = { culinary: 'culinary-connect', 'cha-chaan-teng': 'culinary-connect', 'eco-service-sim': 'cha-sim' };
+      var ALIAS = { culinary: 'culinary-connect', 'cha-chaan-teng': 'culinary-connect', 'eco-service-sim': 'culinary-connect', 'cha-sim': 'culinary-connect' };
       if (ALIAS[slug]) slug = ALIAS[slug];
       for (var i = 0; i < P.length; i++) if (P[i].slug === slug) return P[i];
       return P[0];

@@ -2,9 +2,13 @@
    ATMOSPHERE — site-wide depth + scroll feel. Additive, no dependencies.
    (1) Builds a fixed, layered ground (washes + grid + light beam) that drifts
        with scroll and changes colour per visible zone.
-   (2) Replaces the browser's linear wheel scroll with a damped spring so the
-       long waterfall pages feel light and settle with a small elastic rebound.
-       Touch devices and reduced-motion keep their native scroll.
+   (2) Smooth wheel scrolling via Lenis (loaded from CDN, native scroll as
+       fallback): a light, silky glide with no drag. The old hand-rolled
+       spring scroll is gone — its STIFF .12 / DAMP .74 damping lagged every
+       wheel tick, and every per-frame scrollTo() fought the CSS
+       `scroll-behavior: smooth` on <html>, which is why scrolling felt
+       like dragging through mud. Touch devices and reduced-motion keep
+       their native scroll.
    It never touches the bilingual layer, the page-transition overlays or the
    live canvases.
    ========================================================================== */
@@ -86,62 +90,55 @@
     if (beam) beam.style.transform = 'translate3d(0,' + (-y * .07).toFixed(1) + 'px,0) rotate(18deg)';
   }
 
-  /* ---------------- 2. spring scroll (desktop wheel only) ---------------- */
-  var STIFF = .12, DAMP = .74;
-  var target = win.scrollY || 0, current = target, velocity = 0, looping = false;
-  function maxY() { return Math.max(0, root.scrollHeight - win.innerHeight); }
-
-  function blocked(e) {
-    if (reduced || coarse) return true;
-    if (body.classList.contains('is-lock')) return true;
-    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return true;
-    var t = e.target;
-    while (t && t !== body && t.nodeType === 1) {
-      var oy;
-      try { oy = win.getComputedStyle(t).overflowY; } catch (err) { break; }
-      if ((oy === 'auto' || oy === 'scroll') && t.scrollHeight > t.clientHeight + 2) return true;
-      t = t.parentNode;
-    }
-    return false;
+  /* ---------------- 2. smooth scroll (Lenis, desktop wheel only) -------- */
+  /* Lenis owns the glide; the browser's native scroll is the fallback if
+     the CDN is unreachable. Native touch scrolling is untouched
+     (smoothTouch stays off), and reduced-motion gets no smoothing at all. */
+  var lenis = null;
+  function syncLenisLock() {
+    if (!lenis) return;
+    if (body.classList.contains('is-lock')) lenis.stop();
+    else lenis.start();
   }
-  function onWheel(e) {
-    if (blocked(e)) return;
-    var d = e.deltaY;
-    if (e.deltaMode === 1) d *= 16;
-    else if (e.deltaMode === 2) d *= win.innerHeight;
-    if (!d) return;
-    e.preventDefault();
-    var m = maxY(), before = target;
-    target = clamp(target + d, 0, m);
-    if (before === target) bandTarget = clamp(d * .045, -24, 24);  /* edge rubber band */
-    ensureLoop();
+  function initLenis() {
+    if (reduced || coarse || !win.Lenis) return;
+    try {
+      lenis = new win.Lenis({
+        duration: 1.15,          /* glide length: silky, not draggy */
+        easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+        smoothWheel: true,
+        touch: false,
+        syncTouch: false
+      });
+      /* keep GSAP ScrollTrigger in step with the smoothed scroll */
+      if (win.gsap && win.ScrollTrigger) lenis.on('scroll', win.ScrollTrigger.update);
+      lenis.on('scroll', function (e) { paint(e.scroll); updateZone(); });
+      (function raf(time) { lenis.raf(time); requestAnimationFrame(raf); })();
+      syncLenisLock();
+      /* loader / menu lock the page by adding .is-lock to <body> — pause
+         the glide while locked so the page cannot scroll under an overlay */
+      new MutationObserver(syncLenisLock).observe(body, { attributes: true, attributeFilter: ['class'] });
+      doc.addEventListener('kasper:ready', syncLenisLock);
+      doc.addEventListener('kasper:loader-done', syncLenisLock);
+    } catch (err) { lenis = null; }
   }
-  function ensureLoop() { if (!looping) { looping = true; win.requestAnimationFrame(tick); } }
-  function tick() {
-    var m = maxY();
-    var f = (target - current) * STIFF;
-    velocity = (velocity + f) * DAMP;
-    current += velocity;
-    if (current < 0) { current = 0; velocity *= -.3; }
-    if (current > m) { current = m; velocity *= -.3; }
-    win.scrollTo(0, current);
-    bandTarget *= .86;
-    band += (bandTarget - band) * .18;
-    paint(win.scrollY);
-    var moving = Math.abs(target - current) > .35 || Math.abs(velocity) > .35 || Math.abs(bandTarget) > .3;
-    if (moving) win.requestAnimationFrame(tick);
-    else { looping = false; current = target = win.scrollY; velocity = 0; band = bandTarget = 0; }
+  if (win.Lenis) initLenis();
+  else {
+    var s = doc.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js';
+    s.defer = true;
+    s.onload = initLenis;
+    s.onerror = function () { lenis = null; };   /* stay on native scroll */
+    doc.head.appendChild(s);
   }
 
-  win.addEventListener('wheel', onWheel, { passive: false });
   win.addEventListener('scroll', function () {
     var y = win.scrollY;
-    if (Math.abs(y - current) > 3) { current = target = y; velocity = 0; }  /* keyboard / scrollbar / touch */
     paint(y);
     updateZone();
   }, { passive: true });
 
-  /* ---- in-page anchors ride the same spring ---------------------------- */
+  /* ---- in-page anchors ride the same glide ----------------------------- */
   doc.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
     if (!a) return;
@@ -151,8 +148,8 @@
     try { dest = doc.querySelector(href); } catch (err) {}
     if (!dest) return;
     e.preventDefault();
-    target = clamp(dest.getBoundingClientRect().top + win.scrollY - 8, 0, maxY());
-    ensureLoop();
+    if (lenis) lenis.scrollTo(dest, { offset: -8, duration: 1.2 });
+    else dest.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   });
 
   paint(win.scrollY);

@@ -289,7 +289,7 @@
       plxItems.forEach(function (it) {
         window.gsap.fromTo(it.el, { y: -18 * it.speed }, {
           y: 18 * it.speed, ease: 'none',
-          scrollTrigger: { trigger: it.el, start: 'top bottom', end: 'bottom top', scrub: 1 }
+          scrollTrigger: { trigger: it.el, start: 'top bottom', end: 'bottom top', scrub: 0.5 }
         });
       });
       plxItems = [];

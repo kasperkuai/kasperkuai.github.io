@@ -24,15 +24,16 @@
 </head>
 <body data-page="about">
 <div class="loader" data-loader aria-hidden="true">
-  <div class="loader__in">
-    <div class="loader__mark">KASPER<sup>®</sup></div>
-    <div class="loader__bar"><i data-lbar></i></div>
-    <div class="mono">DIGITAL ARTIFACTS</div>
+  <div class="ld">
+    <div class="ld__mark" aria-hidden="true"><span class="ld__l">K</span><span class="ld__l">A</span><span class="ld__l">S</span><span class="ld__l">P</span><span class="ld__l">E</span><span class="ld__l">R</span><sup>&reg;</sup></div>
+    <div class="ld__meta"><span class="mono" data-loader-note>DIGITAL ARTIFACTS</span><span class="mono" data-loader-pct>000</span></div>
+    <div class="ld__bar"><i data-lbar></i></div>
   </div>
+  <div class="ld__wipe" aria-hidden="true"></div>
 </div>
 <div class="veil" data-veil aria-hidden="true"></div>
 <div class="progress" data-progress aria-hidden="true"></div>
-<div class="cur" data-cur aria-hidden="true"></div>
+<div class="cur" data-cur aria-hidden="true"><span class="cur__lab" data-curlab></span></div>
 <div class="cur-dot" data-curdot aria-hidden="true"></div>
 
 <header class="nav" data-nav>
@@ -50,8 +51,8 @@
     <div class="nav__right">
       <a class="nav__link" data-nav-item="resume" href="resume.html" data-t="nav.resume">Resume</a>
       <a class="nav__cta" href="contact.html" data-t="nav.contact">Contact</a>
-      <button class="langbtn" type="button" data-lang aria-label="Switch language">
-        <b>EN</b><i>/</i><span>中文</span>
+      <button class="langbtn" type="button" data-lang aria-label="Switch language" title="Switch language">
+        <span class="langbtn__on">EN</span><span class="langbtn__off">&#20013;</span>
       </button>
       <button class="burger" type="button" data-burger aria-label="Menu" aria-expanded="false">
         <span></span><span></span>
@@ -71,9 +72,9 @@
   </nav>
   <div class="menu__foot">
     <a class="mono" href="resume.html" data-t="nav.resume">Resume</a>
-    <a class="mono" href="mailto:1952735321@qq.com">1952735321@qq.com</a>
+    <a class="mono" href="mailto:kasper5201314@gmail.com">kasper5201314@gmail.com</a>
     <a class="mono" href="https://github.com/kasperkuai" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-    <button class="langbtn" type="button" data-lang><b>EN</b><i>/</i><span>中文</span></button>
+    <button class="langbtn" type="button" data-lang aria-label="Switch language" title="Switch language"><span class="langbtn__on">EN</span><span class="langbtn__off">&#20013;</span></button>
   </div>
 </div>
 
@@ -111,7 +112,7 @@
     <p class="shead__note mono" data-t="abt.bgNote">One line, four materials.</p>
   </div>
   <div class="path" data-rv>
-    <span>FASHION DESIGN</span><i>→</i><span>DIGITAL MEDIA</span><i>→</i><span>INTERACTION DESIGN</span><i>→</i><span>AI PRODUCT EXPERIENCE</span>
+    <span data-t="about.disc1">FASHION DESIGN</span><i>→</i><span data-t="about.disc2">DIGITAL MEDIA</span><i>→</i><span data-t="about.disc3">INTERACTION DESIGN</span><i>→</i><span data-t="about.disc4">AI PRODUCT EXPERIENCE</span>
   </div>
   <div class="grid12" style="margin-top:clamp(2rem,4vw,3rem)">
     <div style="grid-column:1/7" data-rv>
@@ -157,10 +158,19 @@
   <div class="grid12">
     <div style="grid-column:1/6" data-rv>
       <p class="mono mono--acid" data-t="abt.toolsH">TOOLS</p>
-      <div class="tools" style="margin-top:1rem">
-        <span>Figma</span><span>Python</span><span>MediaPipe</span><span>Unreal Engine 5</span>
-        <span>CLO3D</span><span>Three.js</span><span>HTML / CSS / JS</span><span>Blender</span>
-        <span>After Effects</span><span>Premiere</span><span>Git</span><span>AI-assisted workflow</span>
+      <div class="toolgrid" style="margin-top:1rem">
+        <div class="toolgrid__i"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="9" cy="9" r="2.5"/><path d="M9 2.4h3.1a2.6 2.6 0 0 1 0 5.2H9z"/><path d="M9 2.4H5.9a2.6 2.6 0 0 0 0 5.2H9z"/><path d="M9 7.6H5.9a2.6 2.6 0 0 0 0 5.2H9z"/></svg><span>Figma</span></div>
+        <div class="toolgrid__i"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M6 6.6a3 3 0 0 1 3-3h1.4a2.5 2.5 0 0 1 0 5H9"/><path d="M12 11.4a3 3 0 0 1-3 3H7.6a2.5 2.5 0 0 1 0-5H9"/><circle cx="7.3" cy="5.5" r=".55" fill="currentColor"/><circle cx="10.7" cy="12.5" r=".55" fill="currentColor"/></svg><span>Python</span></div>
+        <div class="toolgrid__i"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 13.6 6.4 6.4l2.2 4.4 2-5 2.4 6.2"/><circle cx="3.2" cy="13.6" r="1.15"/><circle cx="13" cy="11.9" r="1.15"/></svg><span>MediaPipe</span></div>
+        <div class="toolgrid__i"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="9" cy="9" r="6.5"/><path d="M6.4 6.3v3.5a2.6 2.6 0 0 0 5.2 0V6.3"/></svg><span>Unreal 5</span></div>
+        <div class="toolgrid__i"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.4 3.4 5.2l1 3.1 1.3-.5v6.8h6.6V7.8l1.3.5 1-3.1-3.2-1.8L9 5.1z"/></svg><span>CLO3D</span></div>
+        <div class="toolgrid__i"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5 15 6v6l-6 3.5L3 12V6z"/><path d="M3 6l6 3.5L15 6M9 9.5v6"/></svg><span>Three.js</span></div>
+        <div class="toolgrid__i"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 5.4 3.1 9l3.5 3.6M11.4 5.4 14.9 9l-3.5 3.6M10.2 3.7 7.8 14.3"/></svg><span>HTML / CSS / JS</span></div>
+        <div class="toolgrid__i"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M13.4 3.4 15.7 4.6 9.5 9.6"/><circle cx="8.1" cy="10.2" r="5.1"/><circle cx="8.1" cy="10.2" r="1.6"/></svg><span>Blender</span></div>
+        <div class="toolgrid__i"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="3.7" width="12.8" height="10.6" rx="1.4"/><path d="M5.6 11.2 7.4 6.7l1.8 4.5M6.2 9.9h2.4M10.9 10h3.1"/></svg><span>After Effects</span></div>
+        <div class="toolgrid__i"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><rect x="2.4" y="4.5" width="13.2" height="9" rx="1.2"/><path d="M5.1 4.5v9M12.9 4.5v9"/><path d="M8.4 7.3 10.7 9l-2.3 1.7z"/></svg><span>Premiere</span></div>
+        <div class="toolgrid__i"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="5.4" cy="12.6" r="1.7"/><circle cx="12.6" cy="5.2" r="1.7"/><circle cx="12.6" cy="12.6" r="1.7"/><path d="M5.4 10.9V7.4a2 2 0 0 1 2-2h3.4M12.6 6.9v4"/></svg><span>Git</span></div>
+        <div class="toolgrid__i"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M9 2.4v3.4M9 12.2v3.4M2.4 9h3.4M12.2 9h3.4M4.7 4.7 7 7M11 11l2.3 2.3M13.3 4.7 11 7M7 11l-2.3 2.3"/></svg><span>AI Workflow</span></div>
       </div>
     </div>
     <div style="grid-column:7/13" data-rv>
@@ -200,15 +210,15 @@
     </div>
     <div class="foot__col">
       <h4 data-t="foot.connect">Connect</h4>
-      <a href="mailto:1952735321@qq.com">1952735321@qq.com</a>
+      <a href="mailto:kasper5201314@gmail.com">kasper5201314@gmail.com</a>
       <a href="https://github.com/kasperkuai" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      <a href="https://kasperkuai.github.io" target="_blank" rel="noopener noreferrer">Live site ↗</a>
+      <a href="https://kasperkuai.github.io" target="_blank" rel="noopener noreferrer" data-t="foot.live">Live site ↗</a>
     </div>
     <div class="foot__col">
       <h4 data-t="foot.status">Status</h4>
       <a href="contact.html" data-t="foot.avail">Open to internships &amp; collaborations</a>
-      <span class="mono" style="display:block;padding-top:.35rem">Wuhan, CN · 30.59°N</span>
-      <span class="mono" style="display:block">2026 Edition</span>
+      <span class="mono" style="display:block;padding-top:.35rem" data-t="foot.loc">Wuhan, CN · 30.59°N</span>
+      <span class="mono" style="display:block" data-t="foot.edition">2026 Edition</span>
     </div>
   </div>
   <div class="foot__mark" aria-hidden="true">KASPER®</div>

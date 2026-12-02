@@ -25,15 +25,16 @@
 </head>
 <body data-page="experiments">
 <div class="loader" data-loader aria-hidden="true">
-  <div class="loader__in">
-    <div class="loader__mark">KASPER<sup>®</sup></div>
-    <div class="loader__bar"><i data-lbar></i></div>
-    <div class="mono">DIGITAL ARTIFACTS</div>
+  <div class="ld">
+    <div class="ld__mark" aria-hidden="true"><span class="ld__l">K</span><span class="ld__l">A</span><span class="ld__l">S</span><span class="ld__l">P</span><span class="ld__l">E</span><span class="ld__l">R</span><sup>&reg;</sup></div>
+    <div class="ld__meta"><span class="mono" data-loader-note>DIGITAL ARTIFACTS</span><span class="mono" data-loader-pct>000</span></div>
+    <div class="ld__bar"><i data-lbar></i></div>
   </div>
+  <div class="ld__wipe" aria-hidden="true"></div>
 </div>
 <div class="veil" data-veil aria-hidden="true"></div>
 <div class="progress" data-progress aria-hidden="true"></div>
-<div class="cur" data-cur aria-hidden="true"></div>
+<div class="cur" data-cur aria-hidden="true"><span class="cur__lab" data-curlab></span></div>
 <div class="cur-dot" data-curdot aria-hidden="true"></div>
 
 <header class="nav" data-nav>
@@ -51,8 +52,8 @@
     <div class="nav__right">
       <a class="nav__link" data-nav-item="resume" href="resume.html" data-t="nav.resume">Resume</a>
       <a class="nav__cta" href="contact.html" data-t="nav.contact">Contact</a>
-      <button class="langbtn" type="button" data-lang aria-label="Switch language">
-        <b>EN</b><i>/</i><span>中文</span>
+      <button class="langbtn" type="button" data-lang aria-label="Switch language" title="Switch language">
+        <span class="langbtn__on">EN</span><span class="langbtn__off">&#20013;</span>
       </button>
       <button class="burger" type="button" data-burger aria-label="Menu" aria-expanded="false">
         <span></span><span></span>
@@ -72,9 +73,9 @@
   </nav>
   <div class="menu__foot">
     <a class="mono" href="resume.html" data-t="nav.resume">Resume</a>
-    <a class="mono" href="mailto:1952735321@qq.com">1952735321@qq.com</a>
+    <a class="mono" href="mailto:kasper5201314@gmail.com">kasper5201314@gmail.com</a>
     <a class="mono" href="https://github.com/kasperkuai" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-    <button class="langbtn" type="button" data-lang><b>EN</b><i>/</i><span>中文</span></button>
+    <button class="langbtn" type="button" data-lang aria-label="Switch language" title="Switch language"><span class="langbtn__on">EN</span><span class="langbtn__off">&#20013;</span></button>
   </div>
 </div>
 
@@ -105,82 +106,98 @@
   </div>
   <div class="wrap">
     <div class="glplay__tabs" data-play-tabs role="tablist" aria-label="Shader experiments">
-      <button class="glplay__tab is-on" type="button" role="tab" data-shader="0" aria-selected="true"><span class="glplay__tabno">01</span>LIQUID METAL</button>
-      <button class="glplay__tab" type="button" role="tab" data-shader="1" aria-selected="false"><span class="glplay__tabno">02</span>NOISE DISPLACEMENT</button>
-      <button class="glplay__tab" type="button" role="tab" data-shader="2" aria-selected="false"><span class="glplay__tabno">03</span>RIPPLE INTERACTION</button>
-      <button class="glplay__tab" type="button" role="tab" data-shader="3" aria-selected="false"><span class="glplay__tabno">04</span>CHROMATIC REFRACTION</button>
-      <button class="glplay__tab" type="button" role="tab" data-shader="4" aria-selected="false"><span class="glplay__tabno">05</span>PARTICLE FLOW FIELD</button>
-      <button class="glplay__tab" type="button" role="tab" data-shader="5" aria-selected="false"><span class="glplay__tabno">06</span>SURFACE DEFORMATION</button>
-      <button class="glplay__tab" type="button" role="tab" data-shader="6" aria-selected="false"><span class="glplay__tabno">07</span>DYNAMIC LIGHT RESPONSE</button>
+      <button class="glplay__tab is-on" type="button" role="tab" data-shader="0" aria-selected="true"><span class="glplay__tabno">01</span><span data-shader-name>LIQUID METAL</span></button>
+      <button class="glplay__tab" type="button" role="tab" data-shader="1" aria-selected="false"><span class="glplay__tabno">02</span><span data-shader-name>NOISE DISPLACEMENT</span></button>
+      <button class="glplay__tab" type="button" role="tab" data-shader="2" aria-selected="false"><span class="glplay__tabno">03</span><span data-shader-name>RIPPLE INTERACTION</span></button>
+      <button class="glplay__tab" type="button" role="tab" data-shader="3" aria-selected="false"><span class="glplay__tabno">04</span><span data-shader-name>CHROMATIC REFRACTION</span></button>
+      <button class="glplay__tab" type="button" role="tab" data-shader="4" aria-selected="false"><span class="glplay__tabno">05</span><span data-shader-name>PARTICLE FLOW FIELD</span></button>
+      <button class="glplay__tab" type="button" role="tab" data-shader="5" aria-selected="false"><span class="glplay__tabno">06</span><span data-shader-name>SURFACE DEFORMATION</span></button>
+      <button class="glplay__tab" type="button" role="tab" data-shader="6" aria-selected="false"><span class="glplay__tabno">07</span><span data-shader-name>DYNAMIC LIGHT RESPONSE</span></button>
     </div>
     <p class="glplay__hint mono" data-t="play.hint">MOVE · CLICK · DRAG — every input is a uniform</p>
   </div>
 </section>
 
 <section class="wrap" style="padding-bottom:clamp(4rem,10vh,8rem)">
+  <p class="mono mono--acid" style="margin-bottom:1.4rem" data-t="exp.gridK">SEVEN RUNNING SPECIMENS — NOTHING BELOW IS A VIDEO</p>
   <div class="exps">
-  <article class="exp " data-rv>
+  <article class="exp exp--live" data-lab="type" data-rv>
   <span class="exp__idx">EX-01</span>
-  <div class="exp__fig"><img src="assets/img/art-hero-3d.webp" alt="LIQUID CHROME STUDY" width="1200" height="900" loading="lazy" decoding="async"></div>
+  <span class="exp__live"><i></i>LIVE</span>
+  <div class="exp__fig"><div class="exp__host" data-lab-host></div></div>
   <div class="exp__body">
-    <h3 class="exp__t" data-t="e1.t">LIQUID CHROME STUDY</h3>
-    <p class="exp__m" data-t="e1.m">THREE.JS / PBR MATERIAL / 2026</p>
+    <h3 class="exp__t" data-t="e1.t">TYPEWRITER — THE DELETED LINE</h3>
+    <p class="exp__m" data-t="e1.m">JS / DOM / TIMING</p>
+    <p class="exp__hint" data-t="e1.h">REPLAYS ON ITS OWN — NO INPUT NEEDED</p>
   </div>
 </article>
-  <article class="exp " data-rv>
+  <article class="exp exp--live" data-lab="glyph" data-rv>
   <span class="exp__idx">EX-02</span>
-  <div class="exp__fig"><img src="assets/img/note-01.webp" alt="KINETIC TYPE — MASK REVEAL" width="1200" height="900" loading="lazy" decoding="async"></div>
+  <span class="exp__live"><i></i>LIVE</span>
+  <div class="exp__fig"><canvas></canvas></div>
   <div class="exp__body">
-    <h3 class="exp__t" data-t="e2.t">KINETIC TYPE — MASK REVEAL</h3>
-    <p class="exp__m" data-t="e2.m">CSS / TYPE / 2026</p>
+    <h3 class="exp__t" data-t="e2.t">GLYPH DISPLACEMENT FIELD</h3>
+    <p class="exp__m" data-t="e2.m">CANVAS 2D / POINTER</p>
+    <p class="exp__hint" data-t="e2.h">MOVE THE CURSOR ACROSS IT</p>
   </div>
 </article>
-  <article class="exp " data-rv>
+  <article class="exp exp--live" data-lab="dither" data-rv>
   <span class="exp__idx">EX-03</span>
-  <div class="exp__fig"><img src="assets/img/live-virtuwear.webp" alt="POSE SKELETON OVERLAY" width="1200" height="900" loading="lazy" decoding="async"></div>
+  <span class="exp__live"><i></i>LIVE</span>
+  <div class="exp__fig"><canvas></canvas></div>
   <div class="exp__body">
-    <h3 class="exp__t" data-t="e3.t">POSE SKELETON OVERLAY</h3>
-    <p class="exp__m" data-t="e3.m">MEDIAPIPE / 13 LANDMARKS</p>
+    <h3 class="exp__t" data-t="e3.t">ORDERED DITHER, 4×4</h3>
+    <p class="exp__m" data-t="e3.m">CANVAS / BAYER MATRIX</p>
   </div>
 </article>
-  <article class="exp " data-rv>
+  <article class="exp exp--live" data-lab="life" data-rv>
   <span class="exp__idx">EX-04</span>
-  <div class="exp__fig"><img src="assets/img/note-03.webp" alt="PATTERN GRID GENERATOR" width="1200" height="900" loading="lazy" decoding="async"></div>
+  <span class="exp__live"><i></i>LIVE</span>
+  <div class="exp__fig"><canvas></canvas></div>
   <div class="exp__body">
-    <h3 class="exp__t" data-t="e4.t">PATTERN GRID GENERATOR</h3>
-    <p class="exp__m" data-t="e4.m">CANVAS / PROCEDURAL</p>
+    <h3 class="exp__t" data-t="e4.t">CONWAY, ONE BIT</h3>
+    <p class="exp__m" data-t="e4.m">CANVAS / CELLULAR AUTOMATA</p>
   </div>
 </article>
-  <article class="exp " data-rv>
+  <article class="exp exp--live" data-lab="harmono" data-rv>
   <span class="exp__idx">EX-05</span>
-  <div class="exp__fig"><img src="assets/img/vw-utility.webp" alt="GARMENT MATERIAL TESTS" width="1200" height="900" loading="lazy" decoding="async"></div>
+  <span class="exp__live"><i></i>LIVE</span>
+  <div class="exp__fig"><canvas></canvas></div>
   <div class="exp__body">
-    <h3 class="exp__t" data-t="e5.t">GARMENT MATERIAL TESTS</h3>
-    <p class="exp__m" data-t="e5.m">CLO3D / FABRIC PHYSICS</p>
+    <h3 class="exp__t" data-t="e5.t">HARMONOGRAPH 3:2</h3>
+    <p class="exp__m" data-t="e5.m">CANVAS / PARAMETRIC</p>
   </div>
 </article>
-  <article class="exp " data-rv>
+  <article class="exp exp--live" data-lab="bloom" data-rv>
   <span class="exp__idx">EX-06</span>
-  <div class="exp__fig"><img src="assets/img/screens/sl-analytics-dark.webp" alt="NIGHT INTERFACE — DARK UI" width="1200" height="900" loading="lazy" decoding="async"></div>
+  <span class="exp__live"><i></i>LIVE</span>
+  <div class="exp__fig"><canvas></canvas></div>
   <div class="exp__body">
-    <h3 class="exp__t" data-t="e6.t">NIGHT INTERFACE — DARK UI</h3>
-    <p class="exp__m" data-t="e6.m">UI / CONTRAST TEST</p>
+    <h3 class="exp__t" data-t="e6.t">ASCII BLOOM</h3>
+    <p class="exp__m" data-t="e6.m">CANVAS / GLYPH RAMP</p>
   </div>
 </article>
-  <article class="exp " data-rv>
+  <article class="exp exp--live" data-lab="wave" data-rv>
   <span class="exp__idx">EX-07</span>
-  <div class="exp__fig"><img src="assets/img/scene-culinary.webp" alt="CHA CHAAN TENG SIGNAGE" width="1200" height="900" loading="lazy" decoding="async"></div>
+  <span class="exp__live"><i></i>LIVE</span>
+  <div class="exp__fig"><div class="exp__host" data-lab-host></div></div>
   <div class="exp__body">
-    <h3 class="exp__t" data-t="e7.t">CHA CHAAN TENG SIGNAGE</h3>
-    <p class="exp__m" data-t="e7.m">VISUAL RESEARCH / 2025</p>
+    <h3 class="exp__t" data-t="e7.t">WAVE TYPE</h3>
+    <p class="exp__m" data-t="e7.m">CSS KEYFRAMES / PER-LETTER DELAY</p>
   </div>
 </article>
-  <article class="exp " data-rv>
+  <article class="exp exp--live" data-rv>
   <span class="exp__idx">EX-08</span>
-  <div class="exp__fig"><img src="assets/img/note-02.webp" alt="PENDULUM TRACE" width="1200" height="900" loading="lazy" decoding="async"></div>
+  <span class="exp__live"><i></i>LIVE</span>
+  <div class="exp__fig">
+    <div class="mq" aria-hidden="true">
+      <div class="mq__row"><span>NO VIDEO <em>·</em> NO SPRITES <em>·</em> NO GIF <em>·</em> NO VIDEO <em>·</em> NO SPRITES <em>·</em> NO GIF <em>·</em></span><span>NO VIDEO <em>·</em> NO SPRITES <em>·</em> NO GIF <em>·</em> NO VIDEO <em>·</em> NO SPRITES <em>·</em> NO GIF <em>·</em></span></div>
+      <div class="mq__row mq__row--rev"><span>HAND-BUILT HTML <em>·</em> CSS <em>·</em> JS <em>·</em> HAND-BUILT HTML <em>·</em> CSS <em>·</em> JS <em>·</em></span><span>HAND-BUILT HTML <em>·</em> CSS <em>·</em> JS <em>·</em> HAND-BUILT HTML <em>·</em> CSS <em>·</em> JS <em>·</em></span></div>
+    </div>
+  </div>
   <div class="exp__body">
-    <h3 class="exp__t" data-t="e8.t">PENDULUM TRACE</h3>
-    <p class="exp__m" data-t="e8.m">MOTION STUDY / 2026</p>
+    <h3 class="exp__t" data-t="e8.t">KINETIC MASK</h3>
+    <p class="exp__m" data-t="e8.m">CSS / TRANSFORM ONLY</p>
   </div>
 </article>
   </div>
@@ -211,15 +228,15 @@
     </div>
     <div class="foot__col">
       <h4 data-t="foot.connect">Connect</h4>
-      <a href="mailto:1952735321@qq.com">1952735321@qq.com</a>
+      <a href="mailto:kasper5201314@gmail.com">kasper5201314@gmail.com</a>
       <a href="https://github.com/kasperkuai" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      <a href="https://kasperkuai.github.io" target="_blank" rel="noopener noreferrer">Live site ↗</a>
+      <a href="https://kasperkuai.github.io" target="_blank" rel="noopener noreferrer" data-t="foot.live">Live site ↗</a>
     </div>
     <div class="foot__col">
       <h4 data-t="foot.status">Status</h4>
       <a href="contact.html" data-t="foot.avail">Open to internships &amp; collaborations</a>
-      <span class="mono" style="display:block;padding-top:.35rem">Wuhan, CN · 30.59°N</span>
-      <span class="mono" style="display:block">2026 Edition</span>
+      <span class="mono" style="display:block;padding-top:.35rem" data-t="foot.loc">Wuhan, CN · 30.59°N</span>
+      <span class="mono" style="display:block" data-t="foot.edition">2026 Edition</span>
     </div>
   </div>
   <div class="foot__mark" aria-hidden="true">KASPER®</div>
@@ -234,6 +251,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script defer src="assets/js/data.js"></script>
 <script defer src="assets/js/site.js"></script>
+<script defer src="assets/js/lab.js"></script>
 <script type="module" src="assets/js/gl/playground.js"></script>
 
 </body>

@@ -11,3 +11,7 @@ _src/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# 本地截图与交付包，不入库
+P-mode*.png
+kasper-digital-artifacts.zip

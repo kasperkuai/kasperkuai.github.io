@@ -17,6 +17,17 @@ var TAB_LABELS = [
   'SURFACE DEFORMATION',
   'DYNAMIC LIGHT RESPONSE'
 ];
+var TAB_ZH = [
+  '液态金属',
+  '噪声位移',
+  '涟漪交互',
+  '色散折射',
+  '粒子流场',
+  '表面形变',
+  '动态光照'
+];
+function isZh() { return document.documentElement.lang === 'zh-CN'; }
+function tabLabels() { return isZh() ? TAB_ZH : TAB_LABELS; }
 
 function main() {
   loadThree().then(function (THREE) {
@@ -332,6 +343,15 @@ void main(){
     var modeLabel = document.querySelector('[data-play-mode]');
     var fpsLabel = document.querySelector('[data-play-fps]');
 
+    function paintTabs() {
+      if (!tabWrap) return;
+      var names = Array.prototype.slice.call(tabWrap.querySelectorAll('[data-shader-name]'));
+      names.forEach(function (el, i) { el.textContent = tabLabels()[i]; });
+      if (modeLabel) modeLabel.textContent = String(mode + 1).padStart(2, '0') + ' / ' + tabLabels()[mode];
+    }
+    paintTabs();
+    document.addEventListener('kasper:lang', paintTabs);
+
     function setMode(i) {
       if (i === mode && i !== 0) return;
       mode = i;
@@ -344,7 +364,8 @@ void main(){
           b.classList.toggle('is-on', on);
         });
       }
-      if (modeLabel) modeLabel.textContent = String(i + 1).padStart(2, '0') + ' / ' + TAB_LABELS[i];
+      if (modeLabel) modeLabel.textContent = String(i + 1).padStart(2, '0') + ' / ' + tabLabels()[i];
+      paintTabs();
     }
 
     if (tabWrap) {

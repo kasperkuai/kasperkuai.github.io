@@ -23,6 +23,9 @@ var P = {
 };
 var ORDER = ['nose', 'lShoulder', 'rShoulder', 'lElbow', 'rElbow', 'lWrist', 'rWrist',
   'lHip', 'rHip', 'lKnee', 'rKnee', 'lAnkle', 'rAnkle'];
+var ORDER_ZH = ['鼻', '左肩', '右肩', '左肘', '右肘', '左腕', '右腕',
+  '左髋', '右髋', '左膝', '右膝', '左踝', '右踝'];
+function isZh() { return document.documentElement.lang === 'zh-CN'; }
 var BONES = [
   ['nose', 'lShoulder'], ['nose', 'rShoulder'],
   ['lShoulder', 'rShoulder'],
@@ -219,8 +222,10 @@ function main() {
         lastHover = hover;
         if (label) {
           label.textContent = hover > -1
-            ? ORDER[hover].replace(/([A-Z])/g, ' $1').toUpperCase() + '  ·  PT ' + String(hover + 1).padStart(2, '0')
-            : 'HOVER A JOINT';
+            ? (isZh()
+              ? ORDER_ZH[hover] + '  ·  点 ' + String(hover + 1).padStart(2, '0')
+              : ORDER[hover].replace(/([A-Z])/g, ' $1').toUpperCase() + '  ·  PT ' + String(hover + 1).padStart(2, '0'))
+            : (isZh() ? '悬停关节' : 'HOVER A JOINT');
         }
       }
     });

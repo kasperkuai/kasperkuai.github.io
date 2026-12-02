@@ -239,9 +239,14 @@ body::before {
   align-items: center;
   color: var(--grey);
 }
-.langbtn b { font-weight: 500; color: var(--ivory); }
-.langbtn i { font-style: normal; opacity: .4; }
-.langbtn:hover b { color: var(--acid); }
+.langbtn { border: 1px solid var(--line); padding: .35rem .6rem; line-height: 1; }
+.langbtn__on, .langbtn__off { font-weight: 500; color: var(--ivory); }
+.langbtn__off { color: var(--grey); }
+html[data-lang-cur="en"] .langbtn__off { display: none; }
+html[data-lang-cur="zh"] .langbtn__on { display: none; }
+html[data-lang-cur="zh"] .langbtn__off { color: var(--ivory); }
+.langbtn:hover { border-color: var(--acid); }
+.langbtn:hover .langbtn__on, .langbtn:hover .langbtn__off { color: var(--acid); }
 
 .burger { display: none; width: 44px; height: 44px; position: relative; margin-right: -.6rem; }
 .burger span {
@@ -800,6 +805,81 @@ body.has-gl .hero__poster, body.has-3d .hero__poster { opacity: 0; }
 .exps > :nth-child(7) { grid-column: 7 / 10; margin-top: clamp(1.6rem, 4vw, 3rem); }
 .exps > :nth-child(8) { grid-column: 10 / 13; }
 
+/* Live specimens: the figure is a running canvas or a scripted DOM stage, not
+   a screenshot. Everything below is what those stages need to look like plates. */
+.exp--live { display: flex; flex-direction: column; }
+.exp--live .exp__body { flex: 0 0 auto; }
+.exp--live .exp__fig {
+  position: relative; flex: 1 1 auto; min-height: clamp(210px, 24vw, 340px);
+  aspect-ratio: auto; background: #0B0C0D; overflow: hidden;
+}
+.exp--live .exp__fig canvas { filter: none; transform: none; display: block; }
+.exp--live:hover .exp__fig canvas { transform: none; filter: none; }
+.exp__host { position: absolute; inset: 0; display: grid; place-items: center; padding: clamp(1rem, 3vw, 2.2rem); }
+.exp__live {
+  position: absolute; left: .7rem; top: .6rem; z-index: 2;
+  display: inline-flex; align-items: center; gap: .35rem;
+  font-family: var(--f-mono); font-size: .5rem; letter-spacing: .14em;
+  color: var(--ivory-2); background: rgba(9, 10, 11, .66);
+  padding: .18rem .4rem; border: 1px solid var(--line);
+}
+.exp__live i {
+  width: 4px; height: 4px; border-radius: 50%; background: var(--acid);
+  animation: exLive 2.4s var(--ease-io) infinite;
+}
+@keyframes exLive { 0%, 70%, 100% { opacity: 1; } 82% { opacity: .15; } }
+.exp__hint {
+  font-family: var(--f-mono); font-size: .5rem; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--grey); opacity: 0;
+  transition: opacity var(--t-mid);
+}
+.exp:hover .exp__hint { opacity: 1; }
+.exp--live .exp__fig { cursor: crosshair; }
+
+/* EX-01 typewriter */
+.ty { width: 100%; font-family: var(--f-mono); font-size: clamp(.8rem, 1.5vw, 1.05rem); letter-spacing: .02em; line-height: 1.7; }
+.ty__l { color: var(--ivory); position: relative; white-space: pre-wrap; }
+.ty__l.is-struck { color: var(--grey); }
+.ty__l.is-struck::after {
+  content: ''; position: absolute; left: 0; top: .82em; height: 1px;
+  width: 100%; background: var(--acid);
+  animation: tyStrike .28s var(--ease) both;
+}
+@keyframes tyStrike { from { width: 0; } to { width: 100%; } }
+.ty__l--2 { color: var(--acid); min-height: 1.7em; }
+.ty__caret {
+  display: inline-block; width: .5em; height: 1.05em; vertical-align: -.18em;
+  background: var(--acid); margin-left: .1em;
+}
+.ty__caret.is-blink { animation: tyBlink 1.05s steps(1) infinite; }
+@keyframes tyBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+/* EX-07 wave type */
+.wv { display: flex; flex-wrap: wrap; justify-content: center; gap: .02em; max-width: 100%; }
+.wv span {
+  font-family: var(--f-disp); font-weight: 700;
+  font-size: clamp(1.05rem, 2.5vw, 1.85rem); letter-spacing: .02em; line-height: 1.25;
+  color: var(--ivory); text-transform: uppercase;
+  animation: wvWave 2.6s var(--ease-io) infinite alternate;
+}
+@keyframes wvWave {
+  from { transform: translateY(-3px); opacity: .62; }
+  to { transform: translateY(3px); opacity: 1; }
+}
+
+/* EX-08 marquee, pure CSS */
+.mq { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: .5rem; overflow: hidden; }
+.mq__row {
+  display: flex; gap: 1.6rem; width: max-content;
+  font-family: var(--f-disp); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(1.3rem, 3.1vw, 2.1rem); letter-spacing: -.02em;
+  color: var(--ivory); white-space: nowrap;
+  animation: mqRun 16s linear infinite;
+}
+.mq__row--rev { color: transparent; -webkit-text-stroke: 1px var(--grey); animation-direction: reverse; animation-duration: 22s; }
+.mq__row em { font-style: normal; color: var(--acid); }
+@keyframes mqRun { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
 /* ---------- 14. Research ---------- */
 .res { border-top: 1px solid var(--line); }
 .res__item {
@@ -850,11 +930,36 @@ body.has-gl .hero__poster, body.has-3d .hero__poster { opacity: 0; }
 .path i { color: var(--acid); font-style: normal; font-size: .7rem; }
 .tools { display: flex; flex-wrap: wrap; gap: .4rem; }
 .tools span {
-  font-family: var(--f-mono); font-size: .5625rem; letter-spacing: .1em; text-transform: uppercase;
-  padding: .45rem .65rem; border: 1px solid var(--line); color: var(--ivory-2);
+  font-family: var(--f-mono); font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase;
+  padding: .5rem .7rem; border: 1px solid var(--line); color: var(--ivory-2);
   transition: border-color var(--t-fast), color var(--t-fast);
 }
 .tools span:hover { border-color: var(--acid); color: var(--acid); }
+
+/* Tool grid — larger labels, one drawn glyph per tool. Kept as a hairline
+   table so it reads as a spec sheet rather than a tag cloud. */
+.toolgrid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 1px; background: var(--line-soft); border: 1px solid var(--line-soft);
+}
+.toolgrid__i {
+  display: flex; align-items: center; gap: .6rem;
+  background: var(--void); padding: .85rem .8rem;
+  color: var(--ivory-2);
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.toolgrid__i svg { width: 20px; height: 20px; flex: none; color: var(--silver); transition: color var(--t-fast); }
+.toolgrid__i span {
+  font-family: var(--f-mono); font-size: .8125rem; letter-spacing: .04em;
+  text-transform: uppercase; line-height: 1.1;
+}
+.toolgrid__i:hover { background: var(--surface); color: var(--acid); }
+.toolgrid__i:hover svg { color: var(--acid); }
+@media (max-width: 560px) {
+  .toolgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .toolgrid__i { padding: .7rem .6rem; }
+  .toolgrid__i span { font-size: .75rem; }
+}
 
 /* ---------- 16. Resume ---------- */
 .cv { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
@@ -1010,6 +1115,37 @@ body.has-gl .hero__poster, body.has-3d .hero__poster { opacity: 0; }
 }
 .cs-next__a:hover .cs-next__t { color: var(--acid); }
 
+/* Demo strip — a link card for a recorded run of the real build. No external
+   embed: the frame, the timeline and the play glyph are all site-native. */
+.cs-demo {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  gap: 1.2rem; padding: clamp(1.2rem, 2.6vw, 2rem);
+  border: 1px solid var(--line); background: var(--surface);
+  transition: border-color var(--t-mid), background var(--t-mid);
+}
+.cs-demo:hover { border-color: var(--acid); background: var(--surface-2); }
+.cs-demo__k { font-family: var(--f-mono); font-size: .625rem; letter-spacing: .18em; text-transform: uppercase; color: var(--acid); }
+.cs-demo__t {
+  font-family: var(--f-disp); font-weight: 700; letter-spacing: -.03em; line-height: 1.02;
+  font-size: clamp(1.3rem, 3.2vw, 2.4rem); text-transform: uppercase; margin-top: .45rem;
+}
+.cs-demo__s { color: var(--silver); font-size: .9375rem; margin-top: .5rem; max-width: 46ch; }
+.cs-demo__play {
+  display: grid; place-items: center; width: clamp(56px, 7vw, 84px); aspect-ratio: 1;
+  border: 1px solid var(--line); border-radius: 50%; color: var(--ivory);
+  transition: background var(--t-mid), color var(--t-mid), border-color var(--t-mid);
+}
+.cs-demo:hover .cs-demo__play { background: var(--acid); color: var(--void); border-color: var(--acid); }
+.cs-demo__play svg { width: 34%; height: 34%; margin-left: 8%; }
+.cs-demo__tl { display: flex; align-items: center; gap: .35rem; margin-top: 1rem; }
+.cs-demo__tl i { display: block; height: 2px; background: var(--line); flex: 1; }
+.cs-demo__tl i:nth-child(-n+3) { background: var(--acid); }
+.cs-demo__dur { font-family: var(--f-mono); font-size: .5625rem; letter-spacing: .12em; color: var(--grey); margin-left: .6rem; white-space: nowrap; }
+@media (max-width: 640px) {
+  .cs-demo { grid-template-columns: 1fr; }
+  .cs-demo__play { order: -1; width: 52px; }
+}
+
 /* progress bar */
 .progress {
   position: fixed; left: 0; top: 0; height: 2px; width: 100%;
@@ -1020,37 +1156,109 @@ body.has-gl .hero__poster, body.has-3d .hero__poster { opacity: 0; }
 /* ---------- 19. Cursor ---------- */
 .cur, .cur-dot {
   position: fixed; top: 0; left: 0; z-index: 130;
-  pointer-events: none; border-radius: 50%;
-  mix-blend-mode: difference;
+  pointer-events: none;
 }
+html.has-cur, html.has-cur * { cursor: none !important; }
+html.has-cur input[type="range"] { cursor: none !important; }
+.curfx { position: fixed; inset: 0; z-index: 129; pointer-events: none; }
+
 .cur {
-  width: 34px; height: 34px; border: 1px solid rgba(242, 241, 237, .55);
-  transform: translate(-50%, -50%);
-  transition: width .3s var(--ease), height .3s var(--ease), background .3s, border-color .3s;
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 1px solid rgba(242, 241, 237, .5);
+  display: grid; place-items: center;
+  transition: width .34s var(--ease), height .34s var(--ease),
+              background .3s var(--ease), border-color .3s, opacity .3s, scale .18s var(--ease);
+  will-change: transform, width, height;
+  backdrop-filter: blur(1px);
 }
-.cur-dot { width: 4px; height: 4px; background: var(--ivory); transform: translate(-50%, -50%); }
-.cur.is-view { width: 76px; height: 76px; background: var(--acid); border-color: var(--acid); }
-.cur.is-view::after {
-  content: "VIEW"; position: absolute; inset: 0; display: grid; place-items: center;
-  font-family: var(--f-mono); font-size: .5rem; letter-spacing: .12em; color: var(--void);
+.cur::before {
+  content: ""; position: absolute; inset: -1px; border-radius: 50%;
+  border: 1px solid rgba(199, 255, 77, .0);
+  transition: border-color .3s, transform .5s var(--ease);
 }
-@media (hover: none), (pointer: coarse) { .cur, .cur-dot { display: none; } }
+.cur__lab {
+  font-family: var(--f-mono); font-size: .5rem; letter-spacing: .1em;
+  color: var(--void); opacity: 0; transform: scale(.7);
+  transition: opacity .2s, transform .3s var(--ease);
+  white-space: nowrap;
+}
+.cur-dot {
+  width: 4px; height: 4px; border-radius: 50%; background: var(--ivory);
+  transition: opacity .2s, background .2s;
+}
+
+/* hovering a control: the ring swells and picks up the acid edge */
+.cur.is-link { width: 46px; height: 46px; border-color: rgba(199, 255, 77, .75); }
+.cur.is-link .cur__lab { opacity: 0; }
+/* hovering a card or a 3D stage: filled, with a verb inside */
+.cur.is-view, .cur.is-drag {
+  width: 74px; height: 74px; background: var(--acid); border-color: var(--acid);
+}
+.cur.is-view .cur__lab, .cur.is-drag .cur__lab { opacity: 1; transform: scale(1); }
+.cur.is-drag { background: var(--ivory); border-color: var(--ivory); }
+.cur.is-down { scale: .78; }
+.cur.is-ring::before { border-color: rgba(199, 255, 77, .55); transform: scale(1.9); }
+.cur.is-ring { transition: width .2s var(--ease), height .2s var(--ease); }
+.cur.is-view ~ .cur-dot, .cur.is-drag ~ .cur-dot { opacity: 0; }
+
+@media (hover: none), (pointer: coarse) { .cur, .cur-dot, .curfx { display: none; } }
 
 /* ---------- 20. Loader ---------- */
 .loader {
   position: fixed; inset: 0; z-index: 200;
   background: var(--void);
   display: grid; place-items: center;
-  transition: opacity .6s var(--ease), visibility .6s;
+  overflow: hidden;
 }
-.loader.is-done { opacity: 0; visibility: hidden; }
-.loader__in { text-align: center; }
-.loader__mark {
-  font-family: var(--f-disp); font-weight: 700; font-size: clamp(1.4rem, 3vw, 2.2rem);
-  letter-spacing: .02em;
+.loader[hidden] { display: none; }
+.ld { position: relative; text-align: center; width: min(420px, 78vw); }
+.ld__mark {
+  font-family: var(--f-disp); font-weight: 700;
+  font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+  letter-spacing: .06em; line-height: 1;
+  display: flex; justify-content: center; align-items: flex-start;
+  padding-left: .06em;
 }
-.loader__bar { width: min(240px, 44vw); height: 1px; background: var(--line); margin: 1.1rem auto .8rem; overflow: hidden; }
-.loader__bar i { display: block; height: 100%; width: 100%; background: var(--acid); transform: scaleX(0); transform-origin: left; transition: transform .3s linear; }
+.ld__mark sup { font-size: .34em; margin-left: .18em; margin-top: .25em; color: var(--acid); }
+.ld__l {
+  display: inline-block; opacity: 0; transform: translateY(.55em) rotate(4deg);
+  transition: opacity .5s var(--ease), transform .6s var(--ease);
+}
+.loader.is-in .ld__l { opacity: 1; transform: none; }
+.ld__meta {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-top: 1.5rem; padding-bottom: .55rem;
+  font-size: .5rem; letter-spacing: .18em; color: var(--grey);
+  border-bottom: 1px solid var(--line-soft);
+}
+.ld__meta [data-loader-note] { transition: opacity .16s linear; }
+.ld__meta [data-loader-pct] { color: var(--ivory-2); font-variant-numeric: tabular-nums; }
+.ld__bar { position: relative; height: 1px; margin-top: -.5px; background: transparent; }
+.ld__bar i {
+  position: absolute; inset: 0 auto 0 0; display: block; width: 100%;
+  background: var(--acid); transform: scaleX(0); transform-origin: left;
+  transition: transform .18s linear;
+  box-shadow: 0 0 14px rgba(199, 255, 77, .7);
+}
+.loader.is-done .ld { animation: ldOut .8s var(--ease) forwards; }
+@keyframes ldOut {
+  0% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-1.2rem) scale(.98); }
+}
+.ld__wipe {
+  position: absolute; inset: 0; background: var(--void);
+  transform: translateY(0); pointer-events: none;
+}
+.loader.is-done { animation: ldLift .9s .18s var(--ease-io) forwards; }
+@keyframes ldLift {
+  0% { clip-path: inset(0 0 0 0); }
+  100% { clip-path: inset(0 0 100% 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ld__l { transition: none; opacity: 1; transform: none; }
+  .loader.is-done { animation: none; opacity: 0; }
+  .loader.is-done .ld { animation: none; }
+}
 
 /* page transition veil */
 .veil {
@@ -1866,4 +2074,78 @@ body.has-gl .hero__stage::after {
   .csx-wf__chip,
   .csx-ex__lab { transition: none; }
   .csx-chain__packet.is-go { animation: none; }
+}
+
+/* ==========================================================================
+   EXPLODED STRUCTURE — light stage variant
+   The reference for this block is a product diagram on a pale ground, not a
+   dark hero: white shell, violet-grey leaders, a caption column on each side.
+   Everything here is scoped to .is-light so the dark case-page shell stays.
+   ========================================================================== */
+.csx-ex.is-light .csx-ex__stage {
+  background:
+    radial-gradient(110% 86% at 50% 8%, #f7f4ee 0%, #e9e4da 46%, #d8d2c6 80%, #c9c2b5 100%);
+  border-color: rgba(52, 42, 24, .14);
+  box-shadow: inset 0 0 130px rgba(74, 62, 40, .16);
+}
+.csx-ex.is-light .csx-ex__canvas { position: relative; z-index: 1; }
+
+.csx-ex__lead { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.csx-ex__ln { fill: none; stroke: #4e4668; stroke-width: .7; opacity: .55; transition: opacity .2s; }
+.csx-ex__dot { fill: #4e4668; opacity: .6; transition: opacity .2s; }
+.csx-ex__ln.is-on, .csx-ex__dot.is-on { stroke: #3d5a12; }
+
+.csx-ex.is-light .csx-ex__labs { z-index: 3; }
+.csx-ex__lab {
+  position: absolute; top: 0; left: 0;
+  display: inline-flex; align-items: baseline; gap: .38rem;
+  margin: 0; padding: .12rem .1rem;
+  background: none; border: 0; text-align: left;
+  font-size: .6875rem; line-height: 1.25; letter-spacing: .01em;
+  color: #302c45; cursor: pointer; white-space: nowrap;
+  pointer-events: auto;
+  transition: color .18s, opacity .18s;
+}
+.csx-ex__lab.is-right { justify-content: flex-end; }
+.csx-ex__lab b {
+  font-family: var(--f-mono); font-size: .5rem; letter-spacing: .1em;
+  font-weight: 400; color: #8b83a8;
+}
+.csx-ex__lab:hover, .csx-ex__lab.is-on { color: #12101f; }
+.csx-ex__lab.is-on b { color: #4f7318; }
+.csx-ex__lab.is-offscreen { visibility: hidden; }
+
+.csx-ex.is-light .csx-ex__hud {
+  z-index: 3;
+  background: linear-gradient(to top, rgba(236, 232, 246, .92), transparent);
+  color: #4a4363;
+}
+.csx-ex.is-light .csx-ex__hud [data-ex-hud] { color: #3f5c10; }
+.csx-ex.is-light .csx-ex__sim { color: #7b7396; }
+.csx-ex.is-light .csx-ex__nogl { color: #302c45; }
+.csx-ex.is-light .csx-ex__stage { min-height: 420px; }
+
+@media (max-width: 980px) {
+  .csx-ex.is-light .csx-ex__lab { font-size: .5625rem; }
+  .csx-ex.is-light .csx-ex__stage { min-height: 380px; }
+}
+@media (max-width: 700px) {
+  .csx-ex__lab, .csx-ex__lead { display: none; }
+}
+
+/* The exploded stage is driven by aspect-ratio + a tall min-height, which on a
+   phone turns into a min-WIDTH (447px in a 350px column) and pushes the whole
+   page sideways. Below 560px the stage is given an explicit height instead, so
+   the width can never exceed its column. */
+@media (max-width: 560px) {
+  .csx-ex,
+  .csx-ex__stage,
+  .csx-ex.is-light .csx-ex__stage,
+  .csx-ex__panel { min-width: 0; }
+  .csx-ex__stage,
+  .csx-ex.is-light .csx-ex__stage {
+    aspect-ratio: auto;
+    min-height: 0;
+    height: clamp(240px, 62vw, 320px);
+  }
 }

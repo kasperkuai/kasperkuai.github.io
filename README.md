@@ -75,6 +75,16 @@
 - 站点文案：`data-t="key"` 属性 → `window.K.get(key)` 取中文；首次运行把英文 `innerHTML` 缓存进 `dataset.en`，切回时还原（用 `innerHTML` 而非 `textContent`，以保留 `<br>` 与 `&` 实体）。
 - 案例与项目：JSON 内同时存在 `title`/`titleZh` 等成对字段。
 - 切换**不刷新页面**，只 `history.replaceState` 更新 URL，因此 `?lang=zh` 可直接分享；每个页面 `<head>` 里有对应 `hreflang` alternate。
+- 不是 `data-t` 能覆盖的地方各有一套约定：
+  - 加载动画的三句提示语按 `lang` 取 `NOTES` / `NOTES_ZH`（`site.js`）。
+  - 着色器实验场的 7 个 tab 名与 HUD 走 `TAB_LABELS` / `TAB_ZH`，监听 `kasper:lang` 重绘（`gl/playground.js`）。
+  - AI Lab 的 13 个关节名有 `ORDER` / `ORDER_ZH`（`gl/lab.js`）。
+  - 爆炸图与数据流图用 `tx(en, zh)` 就地切换（`gl/explode.js`、`case-viz.js`）。
+  - 页脚（线上站点 / 武汉，中国 / 2026 版）与「我在探索什么」的学科标签都已挂 `data-t`。
+
+**刻意保留英文的部分**：品牌 `KASPER® / Digital Artifacts`、技术与工具名（Python、MediaPipe、Three.js、Figma…）、部件代号（HOOD / RING / POD_L / PCB，旁边永远跟着中文名）、以及 `GitHub ↗`。这些按原名呈现比音译更准确，也不算「残留」。
+
+校验方式：`_build/qa-keys.mjs` 遍历全站 `data-t`，报告 `K.get()` 返回空的键（当前 0 个）；`_build/qa-residue.mjs` 按语言扫描可见文本节点，只应剩下上面那几类。
 
 ---
 
@@ -131,9 +141,14 @@ git add -A && git commit -m "..." && git push origin main
 │   │   ├── site.js               loader / 导航 / 语言 / 揭示 / 视差 / 光标 / 转场
 │   │   ├── scene.js              Hero Three.js
 │   │   ├── work.js               筛选 + 视图切换
-│   │   └── case.js               案例页渲染 + 灯箱
-│   ├── img/                      17 张 webp（约 4.2MB）
+│   │   ├── case.js               案例页渲染 + 灯箱
+│   │   ├── case-viz.js           案例页 SVG 图示（数据流 / 自动化边界）
+│   │   ├── lab.js                实验板块 8 个实时样张
+│   │   └── gl/                   engine / home / playground / lab / explode
+│   ├── models/                   pillow-assembly.glb + pillow-parts.json
+│   ├── img/                      webp（含 pillow/ 下三张 Blender 渲染帧）
 │   └── cv/                       简历 PDF
+├── _src/blender/                 build_pillow.py + pillow-explode.blend
 └── .nojekyll
 ```
 
@@ -151,8 +166,11 @@ assets/js/gl/
 ├── home.js          首页液态金属雕塑 + 粒子 + 滚动镜头
 ├── playground.js    7 个全屏 fragment shader，可切换
 ├── lab.js           AI Lab 的 13 点人体关键点场景
-└── explode.js       案例页：枕头五层结构的实时爆炸视图（可拖拽 / 隔离 / 拆解）
+└── explode.js       案例页：枕头十一个部件的实时爆炸视图（GLB 来自 Blender）
 
+assets/js/lab.js       实验板块 8 个实时样张（画布 / DOM / 纯 CSS）
+assets/models/         pillow-assembly.glb + pillow-parts.json（网页与 Blender 的契约）
+_src/blender/          build_pillow.py（程序化建模脚本）+ pillow-explode.blend（工程文件）
 assets/js/case-viz.js  案例页：数据流与工作流两张运行时生成的 SVG 图示
 ```
 
@@ -193,7 +211,7 @@ texture / renderTarget，再 `forceContextLoss`）。离开页面时 `pagehide` 
 | 区块 | 实现 | 交互 |
 |---|---|---|
 | VirtuWear · 数据流 | 运行时生成的 SVG + DOM | 悬停 13 个关节读归一化坐标；点任一阶段，数据包沿轨道移动，右侧面板换成该段的输入 / 输出 / 累计预算 |
-| Pillow · 结构爆炸 | **WebGL**：5 层 `ExtrudeGeometry`（泡棉层带椭圆挖空），影棚环境贴图 | 拖拽轨道旋转、点击图层隔离（其余层降到 9% 不透明度并关闭 depthWrite）、滑块 0–100% 爆炸 |
+| Pillow · 结构爆炸 | **WebGL + GLB**：11 个部件在 Blender 里程序化建模，导出 `pillow-assembly.glb`（103k 三角面 / 26 draw calls） | 拖拽轨道旋转、光标靠近 132px 内自动展开、点击部件隔离并锁定、滑块 0–100%、点空白处合拢 |
 | Research · 自动化边界 | 运行时生成的 SVG + DOM | 点五步任一节点，轨道上的标记滑到该步，卡片显示输入 / 输出 / 谁做判断，进度条表示自动化比例 |
 
 几何与标签都是每次进入页面现算的：枕头标签由 3D 坐标逐帧投影到屏幕，
@@ -203,6 +221,69 @@ Research 的标记位置在 resize 后重新测量。`prefers-reduced-motion` �
 ECOREA 的三时态景观本轮**未启用**，代码、样式与数据段归档在
 `attic/ecorea-states.js` / `.css` / `.data.txt`（不参与构建，也不会被任何页面加载），
 需要时按文件头的说明装回。
+
+### 枕头爆炸图：Blender → GLB → 浏览器
+
+几何的**唯一作者是 Blender**，网页不建模、不硬编坐标，只做插值。这样改一次模型，
+网页和离线渲染同时更新。
+
+```
+_src/blender/build_pillow.py           程序化建模 + 材质 + 驱动 + 导出 + 渲染
+        │
+        ├─ pillow-explode.blend         可直接打开的工程（含灯光、相机、EXPLODE_CTRL）
+        ├─ assets/models/pillow-assembly.glb   只含产品（相机/灯光不导出）
+        └─ assets/models/pillow-parts.json     锚点 / 爆炸偏移 / 延迟（glTF 坐标 x, z, -y）
+```
+
+**PLAN 表**是整件事的核心，一行一个部件：
+
+```python
+# name, builder, 装配锚点, 爆炸方向, 距离, 延迟
+("HOOD",  part_hood,  (0, 0.02, 1.020), (0, 0.00, 2.30), 1.0, 0.50),
+("RING",  part_ring,  (0, 0.03, 0.690), (0, 0.02, 2.00), 1.0, 0.44),
+("POD_L", …,          (-0.355, -0.315, 0.455), (-0.38, -0.14, 1.70), 1.0, 0.36),
+```
+
+11 行 = 11 个部件：`HOOD / RING / POD_L / POD_R / ROLL / SHELL / LIGHT / TUBES / PCB / BATTERY / FRAME`。
+延迟从 0 到 0.5 递增，爆炸时从底层往上依次松开，而不是整体平移。
+
+**驱动而不是动画**：每个部件挂三个 location driver，变量指向空物体
+`EXPLODE_CTRL["explode"]`（0–1，带 UI 软范围），表达式为
+
+```
+base + delta * min(max((e - delay) / (1 - delay), 0.0), 1.0)
+```
+
+拖一下这个自定义属性就能看完整爆炸过程；导出时把这些 driver 在 1–60 帧烘成
+glTF 动画，所以 GLB 在任意引擎里也能直接播。
+
+**网页侧**（`assets/js/gl/explode.js`）读 JSON 后只做一件事：
+
+```js
+group.position.copy(anchor).add(off.clone().multiplyScalar(ease((e - delay) / (1 - delay))));
+```
+
+相机也是确定的，不做包围盒拟合（空的 bbox 会让画面塌成 2 个三角面）：
+`camZ = 4.15 + e * 4.75`，`cy = 0.76 + e * 1.16`。
+
+**复现**：
+
+```bash
+# 建模 + 导出 + 渲染三帧（EEVEE，1600×1200，85mm）
+"C:/Program Files/Blender Foundation/Blender 3.6/blender.exe" -b --factory-startup \
+  -P _src/blender/build_pillow.py -- --render
+
+# 只换渲染器（Cycles，96 samples + denoise，CPU）
+… -P _src/blender/build_pillow.py -- --render CYCLES
+```
+
+产物：`_build/renders/pillow-{assembled,mid,exploded}.png`（原始帧）、
+`assets/img/pillow/pillow-render-*.webp`（站内 1400px 版本，13–22 KB/张，
+因为背景是均匀的影棚灰）。
+
+材质是纯程序化的 6 组 PBR：`ivory / ivory_deep / fabric / copper / dark / glass / led`，
+织物与壳体各叠一层 noise → bump，铜圈用金属度 + 轻微各向异性高光。
+没有贴图文件，整套 asset 只有一个 GLB。
 
 ### 性能与降级
 
@@ -219,6 +300,7 @@ ECOREA 的三时态景观本轮**未启用**，代码、样式与数据段归档
 | 场景 | 三角面 | draw calls | 备注 |
 |---|---|---|---|
 | 首页 | 21,120 | 3 | 9000 粒子 1 个 draw call |
+| 枕头爆炸图 | 103,194 | 26 | 11 个部件 / 25 个 mesh，GLB 2.6 MB |
 | 实验场 | 2 | 1 | 全屏 quad，开销全在片元 |
 | AI Lab | — | 3 | 13 点 + 14 骨骼 + 地面网格 |
 
@@ -233,7 +315,7 @@ SwiftShader 下实验场仍有 77 FPS（390×486），真实 GPU 会更高；但
 | 实验场 7 个 shader | 全部实时 | 视觉研究，非产品功能 |
 | AI Lab 关键点 | 实时几何与交互 | **姿态为程序化模拟**，非摄像头推理 |
 | VirtuWear 数据流 | 交互为真实实现（节点 / 数据包 / 面板联动） | 每段时延是实现前写下的**设计预算**，非实时测量；坐标为示意 |
-| Pillow 结构爆炸 | WebGL 实时渲染，可旋转 / 隔离 / 拆解 | 几何依文字描述重建，是概念示意而非生产 CAD |
+| Pillow 结构爆炸 | WebGL 实时渲染 GLB，可旋转 / 隔离 / 拆解；11 个部件在 Blender 程序化建模，尺寸与爆炸向量可追溯到 `PLAN` 表 | 造型依参考图重建，是展示模型而非生产 CAD；内部结构（PCB / 电池 / 管阵列）为合理推测 |
 | Research 自动化边界 | 交互为真实实现 | 百分比是提出的分工假设，不是实测模型表现 |
 | ECOREA 三时态 | — | 本轮未启用（代码归档，页面不出现） |
 

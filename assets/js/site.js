@@ -48,11 +48,12 @@
       el.innerHTML = el.dataset.en;
     });
 
+    /* The button shows the language you are in, never the other one — a
+       "中文" chip sitting in an English page is exactly the kind of residue
+       this pass is meant to remove. CSS does the swap off data-lang-cur. */
     $$('.langbtn[data-lang]').forEach(function (b) {
-      var en = $('b', b), zhEl = $('span:last-child', b);
-      if (en) en.style.color = next === 'zh' ? 'var(--grey)' : 'var(--ivory)';
-      if (zhEl) zhEl.style.color = next === 'zh' ? 'var(--ivory)' : 'var(--grey)';
       b.setAttribute('aria-label', next === 'zh' ? 'Switch to English' : '切换到中文');
+      b.setAttribute('title', next === 'zh' ? 'Switch to English' : '切换到中文');
     });
 
     if (push !== false) {
@@ -71,31 +72,77 @@
     applyLang(lang === 'zh' ? 'en' : 'zh');
   });
 
-  /* ---------------- 2. Loader ---------------- */
-  var loader = $('[data-loader]'), lbar = $('[data-lbar]');
+  /* ---------------- 2. Loader ----------------
+     Four things happen at once: the wordmark letters rise one by one, a
+     counter runs to 100, a hairline fills, and the whole sheet wipes upward
+     to reveal the page. Everything is CSS-driven; JS only feeds the numbers
+     so a slow font or a slow first frame cannot desync the two. */
+  var loader = $('[data-loader]');
+  var lbar = $('[data-lbar]');
+  var lpct = $('[data-loader-pct]');
+  var lnote = $('[data-loader-note]');
   var started = Date.now();
-  var p = 0;
+  var progress = 0;
+  var real = 0;
+
+  if (loader) {
+    var letters = $$('.ld__l', loader);
+    letters.forEach(function (el, i) { el.style.transitionDelay = (i * 46 + 120) + 'ms'; });
+    requestAnimationFrame(function () { loader.classList.add('is-in'); });
+  }
+
+  var NOTES = ['DIGITAL ARTIFACTS', 'WEBGL / THREE.JS', 'BUILDING THE SCENE'];
+  var NOTES_ZH = ['数字造物', 'WEBGL / THREE.JS', '正在构建场景'];
+  function notes() { return lang === 'zh' ? NOTES_ZH : NOTES; }
+  var noteI = 0;
+  var noteTimer = setInterval(function () {
+    if (!lnote) return;
+    var list = notes();
+    noteI = (noteI + 1) % list.length;
+    lnote.style.opacity = '0';
+    setTimeout(function () { lnote.textContent = notes()[noteI]; lnote.style.opacity = '1'; }, 160);
+  }, 620);
+
+  /* `real` tracks how much of the document has actually arrived; the shown
+     number never outruns it by more than a few points, so the bar cannot sit
+     at 99% while the page is still blank. */
+  function loadFraction() {
+    var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    if (doc.readyState === 'complete') return 1;
+    if (nav && nav.responseEnd && nav.duration) return Math.min(0.86, 0.2 + nav.responseEnd / 900);
+    return doc.readyState === 'interactive' ? 0.7 : 0.35;
+  }
+
   var tick = setInterval(function () {
-    p = Math.min(0.92, p + 0.12 + Math.random() * 0.08);
-    if (lbar) lbar.style.transform = 'scaleX(' + p + ')';
-  }, 110);
+    real = Math.max(real, loadFraction());
+    progress = Math.min(1, progress + (real - progress) * 0.22 + 0.012);
+    if (lbar) lbar.style.transform = 'scaleX(' + progress.toFixed(3) + ')';
+    if (lpct) lpct.textContent = String(Math.round(progress * 100)).padStart(3, '0');
+  }, 48);
 
   var finished = false;
   function done() {
     if (finished) return;
     finished = true;
     clearInterval(tick);
+    clearInterval(noteTimer);
     if (lbar) lbar.style.transform = 'scaleX(1)';
+    if (lpct) lpct.textContent = '100';
+    var wait = Math.max(0, 900 - (Date.now() - started));
     setTimeout(function () {
-      if (loader) loader.classList.add('is-done');
+      if (loader) {
+        loader.classList.add('is-done');
+        setTimeout(function () { loader.setAttribute('hidden', ''); }, 1200);
+      }
       body.classList.remove('is-lock');
       revealNow();
-    }, Math.max(0, 420 - (Date.now() - started)));
+      doc.dispatchEvent(new CustomEvent('kasper:ready'));
+    }, wait);
   }
   body.classList.add('is-lock');
   if (doc.readyState === 'complete') done();
   else window.addEventListener('load', done);
-  setTimeout(done, 2600);
+  setTimeout(done, 3200);
 
   /* ---------------- 3. Nav + progress ---------------- */
   var nav = $('[data-nav]');
@@ -199,27 +246,105 @@
   window.addEventListener('resize', measurePlx);
   window.addEventListener('load', function () { initParallax(); measurePlx(); });
 
-  /* ---------------- 6. Cursor ---------------- */
-  if (!coarse && !reduced) {
+  /* ---------------- 6. Cursor ----------------
+     A ring that lags behind the true pointer plus a hard dot that does not.
+     The gap between the two is the whole effect: it reads as weight. Hovering
+     a link or a 3D stage swaps the ring's state; clicking emits a short-lived
+     particle burst on a dedicated canvas, so no DOM nodes are created. */
+  var fine = !coarse && !reduced;
+  if (fine) {
+    body.classList.add('has-cur');
     var cur = $('[data-cur]'), dot = $('[data-curdot]');
     if (cur && dot) {
-      var mx = window.innerWidth / 2, my = window.innerHeight / 2, cx = mx, cy = my;
+      var mx = window.innerWidth / 2, my = window.innerHeight / 2;
+      var cx = mx, cy = my, vx = 0, vy = 0;
+
       doc.addEventListener('mousemove', function (e) {
         mx = e.clientX; my = e.clientY;
         dot.style.transform = 'translate(' + mx + 'px,' + my + 'px) translate(-50%,-50%)';
       }, { passive: true });
+
+      /* spring rather than a plain lerp: the ring overshoots a little on fast
+         flicks, which is what makes it feel attached to the pointer. */
       (function loop() {
-        cx += (mx - cx) * 0.16;
-        cy += (my - cy) * 0.16;
-        cur.style.transform = 'translate(' + cx + 'px,' + cy + 'px) translate(-50%,-50%)';
+        vx = vx * 0.72 + (mx - cx) * 0.22;
+        vy = vy * 0.72 + (my - cy) * 0.22;
+        cx += vx; cy += vy;
+        cur.style.transform = 'translate(' + cx.toFixed(2) + 'px,' + cy.toFixed(2) + 'px) translate(-50%,-50%)';
         requestAnimationFrame(loop);
       })();
+
+      var STATE = { view: 'view', drag: 'drag', link: 'link' };
       doc.addEventListener('mouseover', function (e) {
-        var t = e.target.closest ? e.target.closest('[data-cursor="view"], a.pcard, .exp') : null;
-        cur.classList.toggle('is-view', !!t);
+        var t = e.target.closest ? e.target.closest('[data-cursor], a, button, input, label') : null;
+        var mode = '';
+        if (t) {
+          var attr = t.getAttribute('data-cursor');
+          if (attr === 'view') mode = 'view';
+          else if (attr === 'drag') mode = 'drag';
+          else if (t.matches('a, button, input[type="range"], label')) mode = 'link';
+        }
+        cur.className = 'cur' + (mode ? ' is-' + mode : '');
+        var lab = $('[data-curlab]');
+        if (lab) lab.textContent = mode === 'view' ? (lang === 'zh' ? '查看' : 'VIEW')
+          : mode === 'drag' ? (lang === 'zh' ? '拖动' : 'DRAG') : '';
       });
-      doc.addEventListener('mousedown', function () { cur.style.scale = '0.86'; });
-      doc.addEventListener('mouseup', function () { cur.style.scale = '1'; });
+      doc.addEventListener('mousedown', function () { cur.classList.add('is-down'); });
+      doc.addEventListener('mouseup', function () { cur.classList.remove('is-down'); });
+
+      /* ---- click burst ---- */
+      var fx = doc.createElement('canvas');
+      fx.className = 'curfx';
+      fx.setAttribute('aria-hidden', 'true');
+      doc.body.appendChild(fx);
+      var fxc = fx.getContext('2d');
+      var fw = 0, fh = 0, fdp = 1;
+      function sizeFx() {
+        fdp = Math.min(window.devicePixelRatio || 1, 2);
+        fw = window.innerWidth; fh = window.innerHeight;
+        fx.width = Math.round(fw * fdp); fx.height = Math.round(fh * fdp);
+        fxc.setTransform(fdp, 0, 0, fdp, 0, 0);
+      }
+      sizeFx();
+      window.addEventListener('resize', sizeFx);
+
+      var parts = [], running = false;
+      function burst(x, y) {
+        for (var i = 0; i < 14; i++) {
+          var a = (i / 14) * Math.PI * 2 + Math.random() * 0.5;
+          var sp = 1.4 + Math.random() * 3.4;
+          parts.push({
+            x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.6,
+            r: 0.7 + Math.random() * 1.9, life: 1,
+            acid: Math.random() > 0.55
+          });
+        }
+        if (!running) { running = true; requestAnimationFrame(stepFx); }
+      }
+      function stepFx() {
+        fxc.clearRect(0, 0, fw, fh);
+        for (var i = parts.length - 1; i >= 0; i--) {
+          var p = parts[i];
+          p.vx *= 0.955; p.vy = p.vy * 0.955 + 0.045;
+          p.x += p.vx; p.y += p.vy; p.life -= 0.022;
+          if (p.life <= 0) { parts.splice(i, 1); continue; }
+          fxc.globalAlpha = Math.max(0, p.life) * 0.9;
+          fxc.fillStyle = p.acid ? '#C7FF4D' : '#F2F1ED';
+          fxc.beginPath();
+          fxc.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+          fxc.fill();
+        }
+        fxc.globalAlpha = 1;
+        if (parts.length) requestAnimationFrame(stepFx);
+        else { running = false; fxc.clearRect(0, 0, fw, fh); }
+      }
+      doc.addEventListener('pointerdown', function (e) {
+        burst(e.clientX, e.clientY);
+        if (cur) {
+          cur.classList.add('is-ring');
+          setTimeout(function () { cur.classList.remove('is-ring'); }, 420);
+        }
+      });
     }
   }
 

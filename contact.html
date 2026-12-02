@@ -24,15 +24,16 @@
 </head>
 <body data-page="contact">
 <div class="loader" data-loader aria-hidden="true">
-  <div class="loader__in">
-    <div class="loader__mark">KASPER<sup>®</sup></div>
-    <div class="loader__bar"><i data-lbar></i></div>
-    <div class="mono">DIGITAL ARTIFACTS</div>
+  <div class="ld">
+    <div class="ld__mark" aria-hidden="true"><span class="ld__l">K</span><span class="ld__l">A</span><span class="ld__l">S</span><span class="ld__l">P</span><span class="ld__l">E</span><span class="ld__l">R</span><sup>&reg;</sup></div>
+    <div class="ld__meta"><span class="mono" data-loader-note>DIGITAL ARTIFACTS</span><span class="mono" data-loader-pct>000</span></div>
+    <div class="ld__bar"><i data-lbar></i></div>
   </div>
+  <div class="ld__wipe" aria-hidden="true"></div>
 </div>
 <div class="veil" data-veil aria-hidden="true"></div>
 <div class="progress" data-progress aria-hidden="true"></div>
-<div class="cur" data-cur aria-hidden="true"></div>
+<div class="cur" data-cur aria-hidden="true"><span class="cur__lab" data-curlab></span></div>
 <div class="cur-dot" data-curdot aria-hidden="true"></div>
 
 <header class="nav" data-nav>
@@ -50,8 +51,8 @@
     <div class="nav__right">
       <a class="nav__link" data-nav-item="resume" href="resume.html" data-t="nav.resume">Resume</a>
       <a class="nav__cta" href="contact.html" data-t="nav.contact">Contact</a>
-      <button class="langbtn" type="button" data-lang aria-label="Switch language">
-        <b>EN</b><i>/</i><span>中文</span>
+      <button class="langbtn" type="button" data-lang aria-label="Switch language" title="Switch language">
+        <span class="langbtn__on">EN</span><span class="langbtn__off">&#20013;</span>
       </button>
       <button class="burger" type="button" data-burger aria-label="Menu" aria-expanded="false">
         <span></span><span></span>
@@ -71,9 +72,9 @@
   </nav>
   <div class="menu__foot">
     <a class="mono" href="resume.html" data-t="nav.resume">Resume</a>
-    <a class="mono" href="mailto:1952735321@qq.com">1952735321@qq.com</a>
+    <a class="mono" href="mailto:kasper5201314@gmail.com">kasper5201314@gmail.com</a>
     <a class="mono" href="https://github.com/kasperkuai" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-    <button class="langbtn" type="button" data-lang><b>EN</b><i>/</i><span>中文</span></button>
+    <button class="langbtn" type="button" data-lang aria-label="Switch language" title="Switch language"><span class="langbtn__on">EN</span><span class="langbtn__off">&#20013;</span></button>
   </div>
 </div>
 
@@ -88,13 +89,13 @@
     </h1>
     <p class="lead" style="margin-top:1.6rem;max-width:40ch" data-t="ct.lead">I answer every message. A brief, a question, or an argument about a design decision — all welcome.</p>
     <div style="margin-top:clamp(2rem,5vw,3.4rem)">
-      <a class="ct__mail" href="mailto:1952735321@qq.com" data-mail="1952735321@qq.com">1952735321@qq.com</a>
+      <a class="ct__mail" href="mailto:kasper5201314@gmail.com" data-mail="kasper5201314@gmail.com">kasper5201314@gmail.com</a>
     </div>
     <div class="ct__list">
       <a href="https://github.com/kasperkuai" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       <a href="assets/cv/Yiquan-Kuai-CV.pdf" download data-t="ct.cv">Download CV</a>
       <a href="resume.html" data-t="nav.resume">Resume</a>
-      <button type="button" data-copy="1952735321@qq.com" class="mono" style="border-bottom:1px solid var(--line);padding-bottom:.2rem" data-t="ct.copy">Copy email</button>
+      <button type="button" data-copy="kasper5201314@gmail.com" class="mono" style="border-bottom:1px solid var(--line);padding-bottom:.2rem" data-t="ct.copy">Copy email</button>
     </div>
     <div class="mono" style="margin-top:clamp(3rem,8vh,5rem);display:flex;gap:1.6rem;flex-wrap:wrap">
       <span>WUHAN, CN</span><span>30.59°N 114.31°E</span><span>UTC+8</span>
@@ -127,15 +128,15 @@
     </div>
     <div class="foot__col">
       <h4 data-t="foot.connect">Connect</h4>
-      <a href="mailto:1952735321@qq.com">1952735321@qq.com</a>
+      <a href="mailto:kasper5201314@gmail.com">kasper5201314@gmail.com</a>
       <a href="https://github.com/kasperkuai" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      <a href="https://kasperkuai.github.io" target="_blank" rel="noopener noreferrer">Live site ↗</a>
+      <a href="https://kasperkuai.github.io" target="_blank" rel="noopener noreferrer" data-t="foot.live">Live site ↗</a>
     </div>
     <div class="foot__col">
       <h4 data-t="foot.status">Status</h4>
       <a href="contact.html" data-t="foot.avail">Open to internships &amp; collaborations</a>
-      <span class="mono" style="display:block;padding-top:.35rem">Wuhan, CN · 30.59°N</span>
-      <span class="mono" style="display:block">2026 Edition</span>
+      <span class="mono" style="display:block;padding-top:.35rem" data-t="foot.loc">Wuhan, CN · 30.59°N</span>
+      <span class="mono" style="display:block" data-t="foot.edition">2026 Edition</span>
     </div>
   </div>
   <div class="foot__mark" aria-hidden="true">KASPER®</div>

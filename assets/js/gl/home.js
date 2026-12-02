@@ -17,13 +17,13 @@ function main() {
     var tierName = pickTier();
     var tier = TIER[tierName];
     var stage = canvas.parentNode;
-    var eng = boot(THREE, canvas, { tier: tierName, fov: 42, exposure: 1.24 });
+    var eng = boot(THREE, canvas, { tier: tierName, fov: 42, exposure: 1.06 });
     if (!eng) { document.body.classList.add('no-gl'); return; }
 
     var scene = eng.scene, camera = eng.camera, pointer = eng.pointer;
 
     /* ---------------- environment ---------------- */
-    var envRT = studioEnvironment(THREE, eng.renderer, 0xc7ff4d);
+    var envRT = softStudio(THREE, eng.renderer, 0xc7ff4d);
     scene.environment = envRT.texture;
     eng.track(envRT);
 
@@ -87,14 +87,17 @@ function main() {
     ].join('\n');
 
     var chrome = new THREE.MeshPhysicalMaterial({
-      color: 0xf2f1ed,
+      color: 0xf4f3ef,
       metalness: 1,
-      roughness: 0.028,
-      clearcoat: 1,
-      clearcoatRoughness: 0.06,
-      envMapIntensity: 2.05
+      roughness: 0.1,
+      clearcoat: 0.7,
+      clearcoatRoughness: 0.12,
+      envMapIntensity: 1.45,
+      iridescence: 0.22,
+      iridescenceIOR: 1.28,
+      iridescenceThicknessRange: [160, 520]
     });
-    var chromeBase = { color: new THREE.Color(0xf2f1ed), env: 2.05 };
+    var chromeBase = { color: new THREE.Color(0xf4f3ef), env: 1.45 };
 
     chrome.onBeforeCompile = function (shader) {
       shader.uniforms.uTime = U.uTime;
@@ -128,9 +131,12 @@ function main() {
     /* same shader source for every instance, but uniforms differ per material */
     chrome.customProgramCacheKey = function () { return 'kasper-liquid'; };
 
-    var geo = new THREE.TorusKnotGeometry(1.0, 0.3, tier.knot[0], tier.knot[1], 2, 3);
+    /* A swept tube on a trefoil path rather than a torus knot: round section,
+       continuous curvature, no flat facets for the env map to stripe. */
+    var segs = tierName === 'low' ? 200 : tierName === 'mid' ? 300 : 420;
+    var geo = loopGeometry(THREE, segs, tierName === 'low' ? 12 : 22);
     var knot = new THREE.Mesh(geo, chrome);
-    knot.rotation.set(0.42, 0.3, -0.14);
+    knot.rotation.set(0.42, 0.18, -0.12);
 
     var rig = new THREE.Group();
     rig.add(knot);
@@ -138,10 +144,10 @@ function main() {
 
     /* thin acid orbit ring */
     var ring = new THREE.Mesh(
-      new THREE.TorusGeometry(1.74, 0.006, 8, tier.knot[0]),
+      new THREE.TorusGeometry(2.06, 0.004, 6, tier.knot[0]),
       new THREE.MeshStandardMaterial({
-        color: 0xc7ff4d, emissive: 0x456510, roughness: 0.4, metalness: 0.2,
-        transparent: true, opacity: 0.55
+        color: 0xc7ff4d, emissive: 0x334d08, roughness: 0.5, metalness: 0.2,
+        transparent: true, opacity: 0.12
       })
     );
     ring.rotation.set(1.34, 0.1, 0.36);
@@ -247,21 +253,21 @@ function main() {
     scene.add(dust);
 
     /* ---------------- lights ---------------- */
-    var key = new THREE.DirectionalLight(0xffffff, 1.1);
+    var key = new THREE.DirectionalLight(0xffffff, 0.85);
     key.position.set(4, 5, 6); scene.add(key);
-    var fill = new THREE.DirectionalLight(0xdfe6ff, 0.28);
+    var fill = new THREE.DirectionalLight(0xdfe6ff, 0.22);
     fill.position.set(-5, 1, 4); scene.add(fill);
-    var rim = new THREE.PointLight(0xffffff, 4, 14);
+    var rim = new THREE.PointLight(0xffffff, 2.2, 14);
     rim.position.set(-3.2, -2.2, 2.6); scene.add(rim);
-    var acid = new THREE.PointLight(0xc7ff4d, 2.6, 10);
+    var acid = new THREE.PointLight(0xc7ff4d, 1.4, 10);
     acid.position.set(-2.6, -1.2, 1.8); scene.add(acid);
 
     /* ---------------- layout / composition ---------------- */
     function layout(w, h) {
       var wide = w >= 1025;
       var narrow = w < 700;
-      rig.position.set(wide ? 1.72 : 0, wide ? 0.06 : (narrow ? 1.22 : 0.66), 0);
-      rig.scale.setScalar(narrow ? 0.62 : wide ? 0.9 : 0.84);
+      rig.position.set(wide ? 1.86 : 0, wide ? 0.04 : (narrow ? 1.22 : 0.66), 0);
+      rig.scale.setScalar(narrow ? 0.6 : wide ? 1.2 : 0.96);
       camera.position.z = narrow ? 8.6 : wide ? 7.6 : 8.4;
       pointsU.uPixelRatio.value = eng.renderer.getPixelRatio();
     }
@@ -359,7 +365,7 @@ function main() {
       /* chrome dims as the sculpture deconstructs, so particles take over */
       chrome.color.copy(chromeBase.color).lerp(new THREE.Color(0x101214), morphN * 0.72);
       chrome.envMapIntensity = chromeBase.env * (1 - morphN * 0.55);
-      chrome.roughness = 0.028 + morphN * 0.25 + hoverTarget * 0.02;
+      chrome.roughness = 0.1 + morphN * 0.2 - hoverTarget * 0.03;
 
       if (!eng.reduced) autoRot += dt * (0.085 + hoverTarget * 0.12);
 
@@ -419,4 +425,109 @@ function main() {
 
     window.addEventListener('pagehide', function () { eng.dispose(); });
   });
+}
+
+/* ---------------------------------------------------------------------------
+   Loop geometry
+   A round tube swept along a trefoil path with a slowly breathing radius.
+   Written by hand instead of using TubeGeometry because the radius has to
+   vary along the curve — a constant-radius tube reads as a pipe, not a pour.
+   ------------------------------------------------------------------------- */
+function loopGeometry(THREE, U, V) {
+  var pos = new Float32Array((U + 1) * V * 3);
+  var idx = [];
+  var C = new THREE.Vector3(), Ca = new THREE.Vector3(), Cb = new THREE.Vector3();
+  var T = new THREE.Vector3(), N = new THREE.Vector3(), B = new THREE.Vector3();
+  var UP = new THREE.Vector3(0, 1, 0);
+  var p = 0;
+
+  function curve(u, out) {
+    var t = u * Math.PI * 2;
+    out.set(
+      (Math.sin(t) + 2 * Math.sin(2 * t)) / 2.55,
+      (Math.cos(t) - 2 * Math.cos(2 * t)) / 2.55,
+      (-Math.sin(3 * t)) / 2.55
+    );
+    return out;
+  }
+
+  for (var i = 0; i <= U; i++) {
+    var u = i / U;
+    curve(u, C); curve(u + 0.002, Ca); curve(u - 0.002, Cb);
+    T.subVectors(Ca, Cb).normalize();
+    N.crossVectors(T, UP);
+    if (N.lengthSq() < 1e-5) N.set(1, 0, 0);
+    N.normalize();
+    B.crossVectors(T, N).normalize();
+
+    var rad = 0.168 + 0.032 * Math.sin(u * Math.PI * 2 * 3 + 0.7);
+
+    for (var j = 0; j < V; j++) {
+      var a = j / V * Math.PI * 2;
+      var ca = Math.cos(a) * rad, sa = Math.sin(a) * rad;
+      pos[p++] = C.x + N.x * ca + B.x * sa;
+      pos[p++] = C.y + N.y * ca + B.y * sa;
+      pos[p++] = C.z + N.z * ca + B.z * sa;
+    }
+  }
+
+  for (var ii = 0; ii < U; ii++) {
+    for (var jj = 0; jj < V; jj++) {
+      var j2 = (jj + 1) % V;
+      var a0 = ii * V + jj, a1 = ii * V + j2, b0 = (ii + 1) * V + jj, b1 = (ii + 1) * V + j2;
+      idx.push(a0, b0, a1, a1, b0, b1);
+    }
+  }
+
+  var g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
+/* ---------------------------------------------------------------------------
+   Soft studio
+   A gradient dome plus three broad sources. PMREM blurs them into the long,
+   quiet highlights that read as polished metal; small hard panels are what
+   produce the striped look this replaces.
+   ------------------------------------------------------------------------- */
+function softStudio(THREE, renderer, tint) {
+  var es = new THREE.Scene();
+  var dome = new THREE.Mesh(
+    new THREE.SphereGeometry(24, 24, 16),
+    new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      uniforms: {
+        uTop: { value: new THREE.Color(0x3b434c) },
+        uBot: { value: new THREE.Color(0x0b0d11) }
+      },
+      vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: 'uniform vec3 uTop; uniform vec3 uBot; varying vec3 vP; void main(){ float h = clamp(vP.y/24.0*0.5+0.5, 0.0, 1.0); gl_FragColor = vec4(mix(uBot, uTop, pow(h,1.35)), 1.0); }'
+    })
+  );
+  es.add(dome);
+
+  var plane = new THREE.PlaneGeometry(1, 1);
+  var panels = [
+    { p: [0, 6.4, 1.2], s: [11, 5.4], c: 0xffffff, i: 2.1 },
+    { p: [-6.2, 1.0, 1.6], s: [2.2, 9.5], c: 0xf2f6ff, i: 1.9 },
+    { p: [5.4, 0.6, -2.2], s: [1.4, 7.5], c: tint || 0xc7ff4d, i: 0.9 },
+    { p: [0, -5.4, 2.4], s: [10, 3.4], c: 0x9aa2ad, i: 0.34 }
+  ];
+  panels.forEach(function (o) {
+    var m = new THREE.Mesh(plane, new THREE.MeshBasicMaterial({
+      color: new THREE.Color(o.c).multiplyScalar(o.i), side: THREE.DoubleSide
+    }));
+    m.position.set(o.p[0], o.p[1], o.p[2]);
+    m.scale.set(o.s[0], o.s[1], 1);
+    m.lookAt(0, 0, 0);
+    es.add(m);
+  });
+
+  var pmrem = new THREE.PMREMGenerator(renderer);
+  var rt = pmrem.fromScene(es, 0.02);
+  pmrem.dispose();
+  es.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+  return rt;
 }

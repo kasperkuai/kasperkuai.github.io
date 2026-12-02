@@ -150,7 +150,7 @@
             '<g class="csx-fig__joints">' + joints + '</g>' +
           '</svg>' +
           '<div class="csx-read" data-read>' +
-            '<span class="csx-read__sim">SIM</span>' +
+            '<span class="csx-read__sim">' + tx('SIM', '模拟') + '</span>' +
             '<b data-r-id>#05</b> <span data-r-name>L wrist</span>' +
             '<em data-r-xyz>x 0.275 · y 0.543 · z −0.041</em>' +
           '</div>' +
@@ -322,7 +322,9 @@
     function pick(i) {
       var n = WF[i];
       nodes.forEach(function (b, k) { b.classList.toggle('is-on', k === i); });
-      wid.textContent = 'STEP ' + pad(i + 1) + ' / 05 · ' + n.id;
+      wid.textContent = lang() === 'zh'
+        ? '第 ' + pad(i + 1) + ' / 05 步 · ' + n.zh
+        : 'STEP ' + pad(i + 1) + ' / 05 · ' + n.id;
       wauto.textContent = n.auto + '% ' + tx('AUTOMATED', '自动化');
       dl.innerHTML =
         '<div><dt>' + tx('IN', '输入') + '</dt><dd>' + esc(tx(n.i[0], n.i[1])) + '</dd></div>' +

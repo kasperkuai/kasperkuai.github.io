@@ -120,7 +120,25 @@
       '</section>';
   }
 
-  var R = { text: secText, steps: secSteps, stats: secStats, gallery: secGallery, wide: secWide, viz: secViz };
+  /* Demo strip: a recorded run of the real build, opened on YouTube. Kept as a
+     link rather than an iframe so the page ships no third-party script. */
+  function secDemo(s) {
+    var label = lang === 'zh' ? '实机演示' : 'LIVE DEMO';
+    return '<section class="cs-sec wrap">' + head(s) +
+      '<div class="cs-body"><div></div><div class="cs-body__in">' + paras(L(s, 'en', 'zh')) + '</div></div>' +
+      '<a class="cs-demo" style="margin-top:2rem" href="' + esc(s.href) + '" target="_blank" rel="noopener" data-cursor="view">' +
+        '<div>' +
+          '<p class="cs-demo__k">' + esc(label) + ' · ' + esc(s.meta || '') + '</p>' +
+          '<p class="cs-demo__t">' + esc(L(s, 'title', 'titleZh')) + '</p>' +
+          '<p class="cs-demo__s">' + esc(L(s, 'sub', 'subZh')) + '</p>' +
+          '<div class="cs-demo__tl"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>' +
+            '<span class="cs-demo__dur">' + esc(s.dur || '') + '</span></div>' +
+        '</div>' +
+        '<span class="cs-demo__play" aria-hidden="true"><svg viewBox="0 0 12 14" fill="currentColor"><path d="M0 0l12 7-12 7z"/></svg></span>' +
+      '</a></section>';
+  }
+
+  var R = { text: secText, steps: secSteps, stats: secStats, gallery: secGallery, wide: secWide, viz: secViz, demo: secDemo };
 
   function renderBody() {
     var html = (P.sections || []).map(function (s) { return (R[s.type] || secText)(s); }).join('');

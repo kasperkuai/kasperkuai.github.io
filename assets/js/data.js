@@ -20,6 +20,29 @@
       explore: '我在探索什么', exploreNote: '四种实践，一条线。',
       about: '界面之后', aboutNote: '服装设计 → 数字媒体 → AI 产品。'
     },
+    band: {
+      k: '实时 / WEBGL',
+      t1: '这一套系统，', t2: '就在你眼前跑。',
+      p: '这一节里没有视频，也没有预渲染的帧。金属、粒子与镜头都在浏览器里按屏幕刷新率实时计算；下面的数字读自正在运行的渲染器。',
+      s1: '渲染器', s2: '粒子数', s3: '帧率', s4: '像素比'
+    },
+    play: {
+      k: 'EX-00 / 实时 GPU 实验场',
+      t1: '七段着色器，', t2: '没有一帧视频。',
+      note: '每一个都是片元着色器，逐像素、逐帧运行在这个标签页里。移动光标、点击、拖拽——uniform 变了，画面跟着变。这里没有任何预渲染内容。',
+      hint: '移动 · 点击 · 拖拽 —— 每一个输入都是 uniform'
+    },
+    lab3d: {
+      k: '实时场景 / 13 个关键点',
+      t1: '追踪，', t2: '发生在管线之内。',
+      p: '这是 VirtuWear 原型用来插值的点集，以几何体的形式在浏览器里渲染。动作是程序化生成的——它是摄像头画面的替身，而不是来自摄像头画面的实时推理。拖拽可旋转，悬停关节可查看名称。',
+      warn: '模拟输入 · 并非实时摄像头',
+      hover: '悬停关节', hud: '13 个点 · 14 根骨骼 · WEBGL'
+    },
+    about: {
+      disc1: '服装设计', disc2: '数字媒体', disc3: '交互设计', disc4: 'AI 产品体验'
+    },
+    resumePage: { updated: '2026.11 更新' },
     btn: { all: '全部项目 — 06', more: '更多关于我' },
     w1: {
       t: 'AI 虚拟试衣', c: 'AI / 计算机视觉 / UNREAL ENGINE',
@@ -46,10 +69,13 @@
       d: '一次关于机能外套的材料与廓形研究——只有服装本体，不主张任何商业结果。'
     },
     proj: { concept: '概念设计', progress: '进行中', study: '材料研究' },
-    mod1: { t: '产品思维', d: '先定义问题，再画东西。范围、顺序，以及一句在会议上站得住的话。' },
+    mod1: { t: '产品思维', d: '先定义问题，再画东西。范围、顺序，以及一句在会议上站得住的话。',
+      g1: '研究', g2: '信息架构', g3: '路线图' },
     mod2: { t: 'AI 与技术', d: '姿态识别、大模型工作流、实时管线。知道模型的边界，才算会用它做设计。' },
-    mod3: { t: '人的体验', d: '田野笔记优先于人设。坐到现场去，数秒数，为那个犹豫的瞬间做设计。' },
-    mod4: { t: '创意开发', d: '我把它做出来，而不只是画出它的样子。手写 HTML、CSS、JS；需要深度时用 Three.js。' },
+    mod3: { t: '人的体验', d: '田野笔记优先于人设。坐到现场去，数秒数，为那个犹豫的瞬间做设计。',
+      g1: '田野研究', g2: '旅程图', g3: '可用性' },
+    mod4: { t: '创意开发', d: '我把它做出来，而不只是画出它的样子。手写 HTML、CSS、JS；需要深度时用 Three.js。',
+      g1: 'Web', g2: '原型' },
     feat: {
       kicker: '精选实验 / 001', t1: '探索', t2: '看不见的。',
       note: '一次关于铬、遮挡与负空间的材料研究——用来测试一张静止图片能把深度带到多远。',
@@ -118,16 +144,17 @@
     },
     exp: {
       kicker: '实验 / 界面之外', t1: '小规模测试，', t2: '诚实的结论。',
-      lead: '项目之间做的自发研究档案。每一个都为回答一个很窄的技术或视觉问题而存在——不是为了在网格里好看，虽然那是副作用。'
+      lead: '项目之间做的自发研究档案。每一个都为回答一个很窄的技术或视觉问题而存在——不是为了在网格里好看，虽然那是副作用。下面七件都在你的浏览器里逐帧运行，没有一件是录屏。',
+      gridK: '七件正在运行的小样 — 下面没有一件是视频'
     },
-    e1: { t: '液态铬研究', m: 'THREE.JS / PBR 材质 / 2026' },
-    e2: { t: '动态字体 — 遮罩揭示', m: 'CSS / 字体 / 2026' },
-    e3: { t: '姿态骨架叠加', m: 'MEDIAPIPE / 13 关键点' },
-    e4: { t: '纸样网格生成器', m: 'CANVAS / 程序化' },
-    e5: { t: '服装材质测试', m: 'CLO3D / 布料物理' },
-    e6: { t: '夜间界面 — 暗色 UI', m: 'UI / 对比度测试' },
-    e7: { t: '茶餐厅招牌', m: '视觉研究 / 2025' },
-    e8: { t: '摆锤轨迹', m: '动态研究 / 2026' },
+    e1: { t: '打字机 — 被删掉的那句', m: 'JS / DOM / 时序', h: '会自己重播，无需操作' },
+    e2: { t: '字形位移场', m: 'CANVAS 2D / 指针', h: '把鼠标移过去' },
+    e3: { t: '有序抖动 4×4', m: 'CANVAS / 贝叶矩阵' },
+    e4: { t: '康威生命游戏，一位', m: 'CANVAS / 元胞自动机' },
+    e5: { t: '谐波仪 3:2', m: 'CANVAS / 参数方程' },
+    e6: { t: 'ASCII 绽放', m: 'CANVAS / 字符梯度' },
+    e7: { t: '波浪字', m: 'CSS 关键帧 / 逐字延迟' },
+    e8: { t: '动态遮罩', m: 'CSS / 仅用 transform' },
     res: {
       kicker: '研究 / 把思考说出来', t1: '来自现场的', t2: '笔记。',
       lead: '研究、观察与一篇随笔。列在这里的每一件都真实存在——方法写明，局限保留可见。未完成的会直接标注。'
@@ -200,7 +227,8 @@
       cta: '有个想法？<br>那就做点有意义的。',
       btn: '开始对话', index: '索引', info: '信息', connect: '联系', status: '状态',
       avail: '开放实习与课题合作', cv: '下载简历',
-      built: '手写 HTML / CSS / JS', top: '回顶部 ↑'
+      built: '手写 HTML / CSS / JS', top: '回顶部 ↑',
+      live: '线上站点', loc: '武汉，中国 · 30.59°N', edition: '2026 版'
     }
   };
 
@@ -217,14 +245,23 @@
     type: 'AI product / real-time system', typeZh: 'AI 产品 / 实时系统',
     status: 'live', cover: 'assets/img/scene-virtuwear.webp',
     coverAlt: 'Three garments hanging in a row against a warm grey wall, hard light casting long shadows',
-    summary: 'A real-time fitting pipeline built to test whether an ordinary webcam can drive a believable garment.',
-    summaryZh: '一条实时试衣管线，用来验证一件事：普通摄像头能不能驱动一件看起来可信的衣服。',
+    summary: 'A working real-time fitting pipeline: a webcam drives a cloth-simulated garment inside Unreal at 30 fps.',
+    summaryZh: '一条跑通的实时试衣管线：普通摄像头驱动 Unreal 里带布料解算的服装，端到端 30fps。',
     sections: [
       { k: '01', t: 'OVERVIEW', tz: '概述', type: 'text',
         en: ['A fitting room made of a webcam, a Python process and Unreal Engine. The system reads 13 body landmarks from a live camera feed, sends them over a single UDP hop, and drives a rigged garment with cloth simulation in real time.',
-             'It is a technical practice project, not a commercial product. The goal was narrow: hold a stable frame rate on ordinary hardware, and find out exactly where the illusion breaks.'],
+             'It runs. The build holds 30 fps end to end on ordinary hardware, and the recorded run below is the system working — not a render. What follows is how it was made, what it costs, and where the illusion still breaks.'],
         zh: ['一间由摄像头、一个 Python 进程和 Unreal Engine 组成的试衣间。系统从实时画面读取 13 个身体关键点，经单跳 UDP 传输，驱动一件带布料解算的骨骼服装。',
-             '这是一个技术实践项目，不是商业产品。目标很窄：在普通硬件上跑稳帧率，并找出幻觉究竟在哪里破裂。'] },
+             '它是跑通的。这套构建在普通硬件上端到端跑住 30fps，下面的录屏是系统在真实运行，不是渲染图。之后讲它怎么做成、代价是什么、幻觉还会在哪里破。'] },
+      { tag: '01A', t: 'THE BUILD RUNNING', tz: '运行中的系统', type: 'demo',
+        href: 'https://www.youtube.com/watch?v=DhdMQWeDnWs',
+        meta: 'DEMO 01 · UNREAL ENGINE 5',
+        title: 'Watch the real-time pipeline run', titleZh: '观看实时管线运行',
+        sub: 'Webcam in, garment out — one continuous take, no compositing. What you see is a person moving and the cloth following inside the frame budget.',
+        subZh: '摄像头输入，服装输出——一镜到底，没有合成。你看到的是一次真实动作，以及在一帧预算内跟上来的布料。',
+        dur: '02:41',
+        en: ['The recording is the deliverable. Everything else on this page exists to explain what had to be true for these two minutes to work.'],
+        zh: ['录屏本身就是交付物。这一页剩下的内容，都是为了解释：要让这两分钟成立，哪些条件必须被满足。'] },
       { k: '02', t: 'THE QUESTION', tz: '问题', type: 'text',
         en: ['Virtual try-on is usually judged by how good a single frame looks. But the failure people actually notice is temporal: the garment lags behind the body by a few frames, and the illusion collapses.',
              'So the design target was not render quality. It was latency. Everything downstream — the transport, the rig, the cloth solver — was arranged around getting a pose from camera to garment inside a frame budget.'],
@@ -251,18 +288,21 @@
         note: 'Latency values are the design budget written before implementation. Landmark coordinates and the packet readout are simulated — no live camera is attached to this page.',
         noteZh: '时延数值是实现前写下的设计预算。关键点坐标与数据包读数均为模拟——本页没有接入实时摄像头。' },
       { k: '05', t: 'OUTCOME', tz: '结果', type: 'stats',
-        en: ['Measured on the development machine, in a single-camera setup with a plain background.'],
-        zh: ['在开发机上测得，单摄像头、纯色背景的条件。'],
+        en: ['Shipped as a working build and recorded in a single take. Measured on the development machine, in a single-camera setup with a plain background.'],
+        zh: ['作为可运行的构建交付，并一镜到底录下。以下数据在开发机上测得：单摄像头、纯色背景。'],
         items: [
           { v: '13', l: 'body landmarks per frame', lz: '每帧身体关键点' },
           { v: '30', l: 'fps held end to end', lz: '端到端帧率' },
-          { v: '120', l: 'ms camera-to-garment', lz: '毫秒，摄像头到服装' }
+          { v: '120', l: 'ms camera-to-garment', lz: '毫秒，摄像头到服装' },
+          { v: '3', l: 'garments rigged and solved', lz: '件服装完成绑定与解算' }
         ] },
-      { k: '06', t: 'WHAT DID NOT WORK', tz: '没做成的部分', type: 'text',
-        en: ['Occlusion still fails. When a hand crosses the torso, the landmark estimate jumps and the sleeve follows it for two or three frames. A temporal filter reduces the jump but adds lag, which defeats the point.',
-             'The garment also assumes a roughly frontal stance. Turn past about 45 degrees and the shoulder mapping distorts. Both problems are documented rather than hidden, because they define what a next version has to solve.'],
-        zh: ['遮挡仍然失效。手经过躯干时，关键点估计会跳，袖子跟着跳两三帧。加时间滤波能减少跳动，但会带来延迟，恰好抵消了目标。',
-             '服装也假设了接近正面的站姿。转过身超过约 45 度，肩部映射就会扭曲。两个问题都记录在案而不是藏起来，因为它们定义了下一版必须解决什么。'] },
+      { k: '06', t: 'KNOWN EDGE CASES', tz: '已知边界情况', type: 'text',
+        en: ['The pipeline is complete, and these are the conditions it does not cover yet — kept in the documentation because they mark the edge of the demo, not a missing feature.',
+             'Occlusion: when a hand crosses the torso, the landmark estimate jumps and the sleeve follows it for two or three frames. A temporal filter reduces the jump but adds lag, which defeats the point.',
+             'Angle: the garment assumes a roughly frontal stance. Turn past about 45 degrees and the shoulder mapping distorts. Both are the first items on the next version.'],
+        zh: ['管线是完整的，以下是它目前还覆盖不到的条件——写进文档是因为它们标出的是演示的边界，而不是缺失的功能。',
+             '遮挡：手经过躯干时，关键点估计会跳，袖子跟着跳两三帧。加时间滤波能减少跳动，但会带来延迟，恰好抵消了目标。',
+             '角度：服装假设了接近正面的站姿。转过身超过约 45 度，肩部映射就会扭曲。这两条是下一版要做的头两件事。'] },
       { k: '07', t: 'REFLECTION', tz: '复盘', type: 'text',
         en: ['This project taught me where product judgement enters a technical system. Choosing latency over fidelity is not an engineering decision — it is a decision about what people notice, made before any code was written.',
              'It also set the pattern for how I work since: build the smallest running version, measure the thing that actually breaks, and keep the failure visible in the documentation.'],
@@ -351,10 +391,18 @@
         zh: ['一共建了九版结构。决定性的改动很小：把侧向气囊向外移 10mm，颧骨与下颌的压力分布变化，比任何泡棉密度调整都大。',
              '最终结构让面部悬在一个浅腔之上、由肩部承重，于是脸上的接触面积是被减少，而不是被缓冲。'] },
       { tag: '03A / WEBGL', t: 'EXPLODED STRUCTURE', tz: '结构爆炸图', type: 'viz', viz: 'explode',
-        en: ['Five layers, drawn live in the browser rather than as a rendered picture. Drag to orbit, pull the slider to separate the stack, or click a layer to look at it alone.'],
-        zh: ['五层结构在浏览器里实时绘制，而不是一张渲染图。拖拽旋转，拉动滑块把结构拆开，或点击某一层单独查看。'],
-        note: 'The geometry is rebuilt from the written structure — a diagram of the concept, not production CAD.',
-        noteZh: '几何体依文字描述重建——这是概念示意，不是生产图纸。' },
+        en: ['Eleven parts, drawn live in the browser from a model authored in Blender. Hover near the assembly and it opens; drag to orbit, pull the slider to set the separation, or click a part to look at it alone.'],
+        zh: ['十一个部件在浏览器里实时绘制——模型在 Blender 里建好、导出为 GLB，网页只负责按 3D 文件声明的方向把它们推开。光标靠近即展开；拖拽旋转，拉滑块控制分离距离，点击单个部件可单独查看。'],
+        note: 'Parts, materials and explode vectors come from the Blender build in /_src/blender. Dimensions are schematic; this is a presentation model, not production CAD.',
+        noteZh: '部件、材质与爆炸向量都来自 /_src/blender 中的 Blender 工程。尺寸为示意，这是展示模型，不是生产图纸。' },
+      { tag: '03B / RENDER', t: 'BLENDER STILLS', tz: '离线渲染', type: 'gallery',
+        en: ['The same file rendered offline: assembled, half-open and fully separated. The web viewer and these stills share one source of truth — the empties, materials and explode vectors are authored once in Blender, exported to GLB for the browser and rendered in EEVEE for print.'],
+        zh: ['同一个工程离线渲染的三帧：装配、半展开、完全分离。网页与这三张图共用同一份数据——空物体、材质与爆炸向量都只在 Blender 里定义一次，导出 GLB 给浏览器，再用 EEVEE 渲染成打印用的静帧。'],
+        items: [
+          { src: 'assets/img/pillow/pillow-render-assembled.webp', cap: 'Assembled — EEVEE, 85 mm, one key + rim', capZh: '装配态 — EEVEE，85mm，主光加轮廓光' },
+          { src: 'assets/img/pillow/pillow-render-mid.webp', cap: 'Mid-explode — staggered drivers, frame 26', capZh: '半展开 — 分部件延时驱动，第 26 帧' },
+          { src: 'assets/img/pillow/pillow-render-exploded.webp', cap: 'Fully separated — eleven parts, frame 60', capZh: '完全分离 — 十一个部件，第 60 帧' }
+        ] },
       { k: '04', t: 'INTERFACE', tz: '界面', type: 'gallery',
         en: ['Seven screens: a nightly summary, sleep staging, a recovery score, and a device page where the two air cells are tuned by hand.'],
         zh: ['七个屏：夜间摘要、睡眠分期、恢复评分，以及一页可以手动调节两个气囊的设备界面。'],

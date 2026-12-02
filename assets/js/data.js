@@ -11,11 +11,14 @@
     },
     hero: {
       pos: '产品设计师 · AI / UI / 交互<br>武汉 30.59°N · 2026',
+      eyebrow: '你好，我是',
+      role: '产品与 UI 设计师 —— 做 <b>AI 产品</b>、界面系统，也做让人愿意玩下去的交互。',
+      morph: '向下滚动，画面会变',
       l1: '产品', l3: '交互', l4: '与游戏',
       sub: '把模型的能力，翻译成真正能上手的界面，和让人愿意玩下去的系统。',
       now: '目前在 · 上海，AI 产品实习',
       b1: '查看精选作品', b2: '关于我', scroll: '向下',
-      foot1: '向下滚动', foot2: '06 个项目 · 08 个实时样张 · 01 篇 EI 论文'
+      foot1: '向下滚动', foot2: '07 个项目 · 08 个实时样张 · 01 篇 EI 论文 · 01 篇 SCI 在投'
     },
     sec: {
       works: '精选作品', worksNote: '想法被转译为体验。',
@@ -60,8 +63,12 @@
       d: '一款带侧向气囊的曲面枕，从 42 份关于侧睡与面部压痕的问卷中定义出来。'
     },
     w4: {
-      t: 'ECO · 茶餐厅模拟', c: '游戏 / 系统设计 / UNREAL ENGINE',
-      d: '一间茶餐厅，三个可扮演的位子。比谁点单更准，而不是谁上菜更快。'
+      t: 'ECOREA · 生态奇境', c: '3D 冒险 / 生态修复 / 关卡与界面',
+      d: '一款关于净化与重建的 3D 冒险：跟着精灵伙伴清理被污染的河流，让村庄与遗迹重新长回绿色。'
+    },
+    w8: {
+      t: '茶餐厅服务模拟', c: '游戏 / 系统设计 / 界面',
+      d: '一间茶餐厅，三个可扮演的位子。比的不是谁上菜更快，而是谁能把粤语缩写一个修饰都不丢地传下去。'
     },
     w7: {
       t: 'KASPER UI 图标系统', c: '设计系统 / 图标 / 动效',
@@ -126,7 +133,7 @@
     work: {
       kicker: '索引 / 2023 — 2026',
       t1: '一堆想法、', t2: '研究和', t3: '实验。',
-      lead: '六个项目，横跨 AI 产品、设计系统、游戏与田野研究。四个是完整案例；两个如实标注为进行中。'
+      lead: '七个项目，横跨 AI 产品、设计系统、游戏与田野研究。四个是完整案例，三个如实标注为进行中。'
     },
     filter: {
       all: '全部', ai: 'AI 与智能产品', ux: '产品与体验',
@@ -177,6 +184,9 @@
     rp: { t: '多功能人体工学美容枕 — EI 论文',
       a: '一篇要同时守住三件事的论文：面部压力、颈椎曲度、以及睡眠中的护肤。贡献在参数化曲面与 PE 纳米软管填充系统，并在压力分布与含水率上与传统枕做了对比。第二作者，与于康平合作。',
       m: '已发表 · EI / FAIA 2026', link1: '产品案例 →' },
+    rp2: { t: '面向私人订制服饰的沉浸式系统 — SCI 三区在投',
+      a: '把私人订制从「量体」推进到「共创」：一套沉浸式系统让用户在虚拟空间里直接调整版型、面料与结构，实时看到成衣与身体的关系。论文聚焦沉浸式交互对定制决策的影响，以及系统架构与用户评估方法。目前在 SCI 三区期刊审稿中。',
+      m: '在投 · SCI 三区', link1: '虚拟试衣案例 →' },
     r1: {
       t: '实时虚拟试衣管线',
       a: '普通摄像头能否达到可接受的试衣延迟。管线从三进程串行改为 Python → UDP → UE5 单跳，并量化了关键点丢失对布料形变误差的影响。',
@@ -227,6 +237,8 @@
       pubH: '论文发表',
       pub1: '多功能人体工学美容枕的研究与产品开发',
       pub1s: '于康平、蒯义泉。Frontiers in Artificial Intelligence and Applications（FAIA），2026。第二作者——负责人体工学结构、监测模块与评估设计。',
+      pub2: '面向私人订制服饰的沉浸式系统',
+      pub2s: 'SCI 三区期刊在投。沉浸式私人订制系统的交互架构、实时成衣预览与用户决策评估。',
       aw6: 'HKAIDA 铜奖 · 2026 PREMIO ROCA 铜奖',
       aw7: 'ICCC 国际学生设计大赛 — 入围奖',
       skillH: '技能',
@@ -246,7 +258,7 @@
       lead: '每一条消息我都会回。一个 brief、一个问题，或者对我某个设计决定的反对意见——都欢迎。',
       mail: 'kasper5201314@gmail.com',
       cv: '下载简历', copy: '复制邮箱',
-      mapK: '定位 / 武汉', mapNote: '武汉 · 中国 / 可远程协作',
+      mapK: '定位 / 武汉', mapNote: '武汉 · 中国',
       t: '一起做点<br>有意义的事。'
     },
     foot: {
@@ -454,49 +466,91 @@
 
   P.push({
     slug: 'ecorea', no: '04',
-    title: 'ECO — SERVICE SIM', titleZh: 'ECO · 茶餐厅服务模拟',
-    cat: 'GAME / SYSTEM DESIGN / UNREAL ENGINE / UI',
-    catZh: '游戏 / 系统设计 / UNREAL ENGINE / 界面',
+    title: 'ECOREA — A LIVING WORLD', titleZh: 'ECOREA · 生态奇境',
+    cat: '3D ADVENTURE / ECO-RESTORATION / LEVEL & UI',
+    catZh: '3D 冒险 / 生态修复 / 关卡与界面',
     year: '2026', role: 'Gameplay, interaction and UI, solo', roleZh: '玩法、交互与界面，独立',
-    tools: 'Unreal Engine 5 · Blueprint · Blender · Figma',
+    tools: 'Unreal Engine 5 · Blueprint · Figma · Blender',
+    type: 'Game prototype', typeZh: '游戏原型',
+    status: 'progress', cover: 'assets/img/ecorea-main.webp',
+    coverAlt: 'ECOREA title screen: a sunlit forest ruins with waterfalls, a floating crystal tower and a small fox-like spirit, New Game highlighted',
+    summary: 'A third-person eco-adventure about cleaning a polluted river and bringing a ruined world back to life. Main quest, companion creature, village and HUD are already playable.',
+    summaryZh: '一款第三人称生态冒险：净化被污染的河流，让荒废的世界重新活过来。主线任务、精灵伙伴、村庄与 HUD 已经可玩。',
+    sections: [
+      { k: '01', t: 'THE HOOK', tz: '核心玩法', type: 'text',
+        en: ['The world is overgrown, not dead. Rivers are polluted, the old aqueducts are dry, and the ruins still hold light. You play with a small leaf-tailed companion who reads the health of a place before you do.',
+             'The verb is restore, not fight. Follow the water upstream, find the source of the pollution, clear it, and watch the colour come back to that part of the map. The quest log stays short on purpose — the world tells you what changed.'],
+        zh: ['这个世界是长满了，不是死了。河流被污染，旧水渠干涸，遗迹里还留着光。你带着一只叶尾小精灵同行——它比你更早读出一个地方的健康状况。',
+             '动词是「修复」，不是「战斗」。顺着水往上游走，找到污染源，清掉它，看着颜色一点点回到那片地图。任务日志刻意很短——变化由世界自己告诉你。'] },
+      { k: '02', t: 'THE LOOP', tz: '循环', type: 'steps',
+        en: ['One quest, one readable loop. Every beat maps to something already running in the build.'],
+        zh: ['一条主线，一个读得懂的循环。每一拍都对应构建里已经跑起来的东西。'],
+        items: [
+          { n: '01', t: 'Read the place', tz: '读环境', d: 'The minimap, the companion and faded colour tell you a region is unhealthy before any marker appears.', dz: '小地图、伙伴和褪掉的颜色，会先于任何标记告诉你这片区域不对劲。' },
+          { n: '02', t: 'Take the quest', tz: '接任务', d: 'Main Quest panel states one goal in plain language — "Clean the River" — and one direction.', dz: '主任务面板用一句话说明目标——「清理河流」——再给一个方向。' },
+          { n: '03', t: 'Go upstream', tz: '逆流而上', d: 'Third-person traversal through the village, across bridges and up to the pollution source.', dz: '第三人称穿过村庄、过桥，一路走到污染源。' },
+          { n: '04', t: 'Restore & return', tz: '修复与回程', d: 'Clear the source, then walk back through a changed world. Stamina and interact prompts sit on the HUD.', dz: '清掉源头，再从已经变样的世界走回来。体力与交互提示常驻 HUD。' }
+        ] },
+      { k: '03', t: 'WHAT IS BUILT', tz: '已完成的内容', type: 'gallery',
+        en: ['Both frames below are from the current build, not concept art: the title screen with New Game / Load Game / Options, and in-game third-person play with the main quest tracker, compass minimap, stamina bar and interaction prompts.',
+             'What is still in production: the full quest chain, restoration state persisting across regions, and audio.'],
+        zh: ['下面两帧都来自当前构建，不是概念图：带 New Game / Load Game / Options 的主界面，以及第三人称实机——主任务追踪、指北小地图、体力条、交互提示都在。',
+             '仍在制作：完整任务链、跨区域保存的修复状态，以及音效。'],
+        items: [
+          { src: 'assets/img/ecorea-main.webp', cap: 'Title screen — the living ruins', capZh: '主界面 — 仍在呼吸的遗迹' },
+          { src: 'assets/img/ecorea-hud.webp', cap: 'In-game — Main Quest: Clean the River', capZh: '实机 — 主任务：清理河流' }
+        ] },
+      { k: '04', t: 'STATUS', tz: '状态', type: 'text',
+        en: ['In development. Title screen, village level, third-person controller, companion, minimap, quest tracker and HUD exist; the full restoration loop and scoring are not done, so there is no public build yet.',
+             'Next milestone: one complete quest from polluted river to green river, with the world state visibly changed on the way back.'],
+        zh: ['开发中。主界面、村庄关卡、第三人称控制器、伙伴、小地图、任务追踪与 HUD 已完成；完整修复循环与结算未做完，因此暂无公开版本。',
+             '下一个里程碑：从污染河流到变绿河流的一条完整任务，回程时世界状态要肉眼可见地变过。'] }
+    ],
+    next: 'cha-sim'
+  });
+
+  P.push({
+    slug: 'cha-sim', no: '07',
+    title: 'CHA CHAAN TENG SERVICE SIM', titleZh: '茶餐厅服务模拟',
+    cat: 'GAME / SYSTEM DESIGN / MOBILE UI',
+    catZh: '游戏 / 系统设计 / 移动端界面',
+    year: '2026', role: 'Gameplay, interaction and UI, solo', roleZh: '玩法、交互与界面，独立',
+    tools: 'Figma · Unity · Prototype',
     type: 'Game prototype', typeZh: '游戏原型',
     status: 'progress', cover: 'assets/img/scene-eco.webp',
-    coverAlt: 'Three in-game screens on a dark backdrop: character select, customer briefing, menu',
+    coverAlt: 'Three phone screens of a restaurant role-switching game on a dark backdrop: character select, customer briefing, menu',
     summary: 'A role-switching restaurant sim set in one Hong Kong cha chaan teng: you take the chair of the customer, the chef or the server, and Cantonese ordering shorthand is the language you play in.',
     summaryZh: '一间茶餐厅，三个可扮演的角色：顾客、厨师、服务员。粤语点单缩写就是这套游戏的玩法语言。',
     sections: [
       { k: '01', t: 'THE HOOK', tz: '核心机制', type: 'text',
         en: ['Most restaurant games ask you to serve faster. This one asks you to order correctly. The verb is not cooking — it is translating: "冻柠茶，少甜，走冰" is four decisions compressed into one line, and the whole system is built to make that line legible under time pressure.',
-             'You play all three chairs in the same room. The customer has to speak the shorthand; the chef has to decode it; the server has to carry it without losing a modifier. The loop repeats until the room runs without you.'],
+             'You play all three chairs in the same room. The customer has to speak the shorthand; the chef has to decode it; the server has to carry it without losing a modifier.'],
         zh: ['多数餐厅游戏比谁上菜更快，这一款比谁点得对。动词不是做菜，而是翻译：「冻柠茶，少甜，走冰」把四个决定压进一句话，整套系统就是为了让这句话在压力下依然读得懂。',
-             '同一间店里，三个位子都要你来坐：顾客得说得出缩写，厨师得解得开，服务员得在传菜时不丢任何一个修饰。循环重复，直到这间店不需要你也能转。'] },
+             '同一间店里，三个位子都要你来坐：顾客得说得出缩写，厨师得解得开，服务员得在传菜时不丢任何一个修饰。'] },
       { k: '02', t: 'THE LOOP', tz: '循环', type: 'steps',
         en: ['Four beats, one playable minute. Every beat maps to a screen that already exists in the build.'],
         zh: ['四个节拍，一分钟的可玩循环。每一拍都对应构建里已经存在的界面。'],
         items: [
-          { n: '01', t: 'Pick a chair', tz: '选位子', d: 'Character select: customer, chef, server. Each role sees the same ticket from a different side.', dz: '角色选择：顾客、厨师、服务员。同一张单，三种视角。' },
+          { n: '01', t: 'Pick a chair', tz: '选位子', d: 'Character select: chef, customer, server. Each role sees the same ticket from a different side.', dz: '角色选择：厨师、顾客、服务员。同一张单，三种视角。' },
           { n: '02', t: 'Read the ticket', tz: '读单', d: 'The customer briefing states the goal in plain language, then hands over the shorthand.', dz: '顾客简报先用白话说明目标，再把缩写交到你手上。' },
           { n: '03', t: 'Order in shorthand', tz: '用缩写点单', d: 'Drink, temperature, sweetness, ice, extras. Missing a modifier is a different dish, not a mistake.', dz: '饮品、温度、甜度、冰量、加料。漏掉一个修饰就是另一道菜，而不是「错了」。' },
           { n: '04', t: 'Run the room', tz: '运转全场', d: 'Stats track accuracy and pace; the shift ends when the room holds without you.', dz: '数据面板记录准确率与节奏；当整间店不需要你也能转，这一班就结束了。' }
         ] },
       { k: '03', t: 'WHAT IS BUILT', tz: '已完成的部分', type: 'gallery',
-        en: ['Not a pitch deck: these are screens from the current build. Character select with the three roles, the customer briefing with the ordering rules, and the menu screen the server reads from.',
-             'The Unreal project runs the room and the character logic; the interface layer is being rebuilt screen by screen.'],
-        zh: ['不是概念稿：这些是当前构建里的界面。三角色选择、带点单规则的顾客简报，以及服务员读取的菜单页。',
-             'Unreal 工程负责场景与角色逻辑；界面层正在逐屏重做。'],
+        en: ['Not a pitch deck: these are screens from the current build — the three-role character select, the customer briefing with the ordering rules, and the breakfast menu the server reads from.'],
+        zh: ['不是概念稿：这些是当前构建里的界面——三角色选择、带点单规则的顾客简报，以及服务员读取的早餐菜单。'],
         items: [
           { src: 'assets/img/eco-select.webp', cap: 'Character select — three roles, one room', capZh: '角色选择 — 三个角色，一间店' },
           { src: 'assets/img/eco-brief.webp', cap: 'Customer briefing — the ordering rules', capZh: '顾客简报 — 点单规则' },
           { src: 'assets/img/eco-menu.webp', cap: 'Menu — what the server reads from', capZh: '菜单 — 服务员读取的界面' }
         ] },
       { k: '04', t: 'STATUS', tz: '状态', type: 'text',
-        en: ['In development. Room, characters, character select and the ordering flow exist; scoring, shift progression and audio are not done, so there is no public build and no release date.',
-             'The next milestone is one complete shift: three orders, one wrong modifier, and a score screen that explains what went wrong.'],
-        zh: ['开发中。场景、角色、角色选择与点单流程已经存在；计分、班次推进与音效尚未完成，因此没有公开可玩版本，也没有上线时间。',
-             '下一个里程碑是一整个班次：三张单、一个故意写错的修饰、一屏能解释错在哪里的结算。'] }
+        en: ['In development. Character select, briefing and menu screens exist; scoring, shift progression and audio are not done, so there is no public build and no release date.'],
+        zh: ['开发中。角色选择、简报与菜单界面已完成；计分、班次推进与音效尚未完成，因此没有公开可玩版本，也没有上线时间。'] }
     ],
-    next: 'culinary-connect'
+    next: 'virtuwear'
   });
+
 
   P.push({
     slug: 'culinary-connect', no: '05',
@@ -556,25 +610,35 @@
 
   P.push({
     slug: 'ui-studio', no: '06',
-    title: 'KASPER UI STUDIO', titleZh: 'KASPER UI 图标系统',
-    cat: 'DESIGN SYSTEM / ICONOGRAPHY / MOTION / OPEN SOURCE',
-    catZh: '设计系统 / 图标 / 动效 / 开源',
+    title: 'UIMOMENTS STUDIO', titleZh: 'UiMoments 微交互工作室',
+    cat: 'DESIGN SYSTEM / ICONOGRAPHY / MICRO-INTERACTION / OPEN SOURCE',
+    catZh: '设计系统 / 图标 / 微交互 / 开源',
     year: '2026', role: 'System design, icon design, front-end, solo', roleZh: '系统、图标、前端，独立',
     tools: 'Figma · React + TSX · SVG · W3C DTCG tokens',
     type: 'Open-source design system', typeZh: '开源设计系统',
     status: 'live', cover: 'assets/img/scene-ui.webp',
     coverAlt: 'A matrix of thin-line interface icons glowing on a dark grid',
-    summary: 'Thirty-six 24×24 interface icons, each with a motion spec and a token, shipped as a typed React package and a repo anyone can read.',
-    summaryZh: '36 枚 24×24 界面图标，每一枚都配动效规格与设计 token，以带类型的 React 包和公开仓库交付。',
+    summary: 'Thirty-six icons and thirty-six micro-interactions, each with a motion spec and a token, shipped as a typed React package and a repo anyone can read.',
+    summaryZh: '36 枚图标加 36 个可交互微动效，每一个都配动效规格与设计 token，以带类型的 React 包和公开仓库交付。',
     sections: [
       { k: '01', t: 'WHY ICONS', tz: '为什么做图标', type: 'text',
         en: ['Icon sets usually fail in the same place: the drawing is fine and the behaviour is missing. A heart that "likes" has to move like a heart, not like a button that changed colour. So this set specifies the drawing and the motion together — 24×24, 1.6 stroke, eight motion types, one spring language.',
              'It is also a test of a product idea: can a designer ship a usable developer artefact without a team? The answer here is a repo you can install, a CSV catalog an agent can read, and a DESIGN.md that states the rules the set refuses to break.'],
         zh: ['图标库通常在同一个地方失效：画得不错，行为缺失。一个「点赞」的心要像心一样动，而不是像一颗换了颜色的按钮。所以这套图标把图形和动效一起定义——24×24、1.6 描边、八种动效、一套弹簧语言。',
              '它同时也是一个产品实验：设计师能不能在没有团队的情况下，交付一个开发者真的能用的东西？这里的答案是一个可安装的仓库、一份能被 AI 读取的 CSV 目录，和一份写明「不许破的规则」的 DESIGN.md。'] },
+      { tag: '01A', t: 'THE STUDIO, LIVE', tz: '原版工作室 · 实时', type: 'studio',
+        en: ['This is the actual KasperUI application, running unmodified inside this page — not a screenshot and not a remake. Filter the series, press the icons, play with the micro-interactions, toggle the particle field, and export the token set.',
+             'It ships as its own build so the source stays faithful to the repository. Open it in a new tab if you want the full canvas.'],
+        zh: ['这就是 KasperUI 本体，原封不动地跑在这个页面里——不是截图，也不是重制。按系列筛选、点图标、玩微交互、开关粒子场、导出设计 token 都可以。',
+             '它以独立构建交付，保证源码与仓库一致。想要完整画布，可以在新标签页打开。'] },
       { tag: '01B', t: 'THE SET, LIVE', tz: '图标集 · 实时', type: 'icons',
         en: ['Thirty-six icons, grouped in four series. Filter by series, hover to see the intended motion, click to read the spec and copy the SVG. Everything below is rendered from the repo, not screenshotted.'],
         zh: ['36 枚图标，四组系列。按系列筛选，悬停看它该有的动效，点击读规格并复制 SVG。下面这整块是从仓库实时渲染的，不是截图。'] },
+      { tag: '01C', t: 'THE WALL, LIVE', tz: '微交互墙 · 实时', type: 'moments',
+        en: ['Thirty-six small behaviours, grouped in four series. Every card below is a working control — press the heart, drag the slider, swipe the row, hold the star. The switches are real too: turn the glow, the dust or the motion off and the whole wall drops to its cheapest client.',
+             'This is the part of the set that a screenshot cannot carry. Motion is specified as duration, easing and distance, then shipped as CSS so the behaviour travels with the component.'],
+        zh: ['36 个小行为，分四组。下面每一张卡都是真控件——点心、拖滑杆、滑那行、点星星。上面的开关也是真的：关掉光效、粒子或动效，整面墙会掉到最低客户端。',
+             '这是截图带不走的那一部分。动效被写成时长、缓动、位移，再以 CSS 交付，行为跟着组件一起走。'] },
       { k: '02', t: 'SYSTEM', tz: '系统', type: 'steps',
         en: ['Four decisions hold the set together. Each one is written down, because a rule that is not written is a preference.'],
         zh: ['四个决定撑起整套图标。每一条都写下来了——没写下来的规则，只是个人偏好。'],
@@ -599,7 +663,7 @@
         zh: ['难的不是画 36 个图形，而是决定这套东西不做什么——不用渐变、不为了好看做双色、不做只为显得高级的动效。可移植性来自约束。',
              '它也改变了我用 AI 的方式：目录刻意做成机器可读的，让 AI 可以按意图选图标，而不是按文件名猜。'] }
     ],
-    next: 'virtuwear'
+    next: 'cha-sim'
   });
 
   window.K = {
@@ -614,7 +678,7 @@
       return typeof o === 'string' ? o : '';
     },
     bySlug: function (slug) {
-      var ALIAS = { culinary: 'culinary-connect', 'cha-chaan-teng': 'culinary-connect' };
+      var ALIAS = { culinary: 'culinary-connect', 'cha-chaan-teng': 'culinary-connect', 'eco-service-sim': 'cha-sim' };
       if (ALIAS[slug]) slug = ALIAS[slug];
       for (var i = 0; i < P.length; i++) if (P[i].slug === slug) return P[i];
       return P[0];

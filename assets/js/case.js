@@ -44,7 +44,7 @@
       ? '<img class="cs__cover" src="' + esc(P.cover) + '" alt="' + esc(P.coverAlt || '') + '" width="1536" height="957" fetchpriority="high" decoding="async">'
       : '';
     heroHost.innerHTML =
-      '<section class="cs__hero' + (P.cover ? '' : ' cs__hero--plate') + '">' + cover +
+      '<section class="cs__hero' + (P.cover ? '' : ' cs__hero--plate') + '" data-slug="' + esc(P.slug) + '">' + cover +
         '<div class="wrap">' +
           '<p class="cs__kicker">' + esc(P.no) + ' — ' + esc(L(P, 'cat', 'catZh')) + ' · ' + esc(st[lang]) + '</p>' +
           '<h1 class="cs__t">' + esc(L(P, 'title', 'titleZh')) + '</h1>' +
@@ -144,7 +144,30 @@
       '<div data-icon-lab></div></section>';
   }
 
-  var R = { icons: secIcons, text: secText, steps: secSteps, stats: secStats, gallery: secGallery, wide: secWide, viz: secViz, demo: secDemo };
+  /* a live wall of micro-interactions; the markup is built by moments.js */
+  function secMoments(s) {
+    return '<section class="cs-sec wrap">' + head(s) +
+      '<div class="cs-body"><div></div><div class="cs-body__in">' + paras(L(s, 'en', 'zh')) + '</div></div>' +
+      '<div class="moments" data-moments></div></section>';
+  }
+
+  /* the real KasperUI build, embedded unmodified. Own scroll, own fonts,
+     own React runtime — nothing in this page re-implements it. */
+  function secStudio(s) {
+    var open = lang === 'zh' ? '在新标签页打开完整应用 ↗' : 'OPEN FULL APP ↗';
+    var note = lang === 'zh' ? '原版构建 · 36 个可交互组件 · 可筛选 / 可导出'
+                            : 'ORIGINAL BUILD · 36 LIVE COMPONENTS · FILTER / EXPORT';
+    return '<section class="cs-sec wrap">' + head(s) +
+      '<div class="cs-body"><div></div><div class="cs-body__in">' + paras(L(s, 'en', 'zh')) + '</div></div>' +
+      '<div class="studio-embed">' +
+        '<div class="studio-embed__bar"><span class="mono">' + esc(note) + '</span>' +
+        '<a href="studio/index.html" target="_blank" rel="noopener" data-cursor="view">' + esc(open) + '</a></div>' +
+        '<iframe src="studio/index.html" title="KasperUI Studio — interactive icon & micro-interaction system" ' +
+        'loading="lazy" allow="clipboard-write" referrerpolicy="no-referrer"></iframe>' +
+      '</div></section>';
+  }
+
+  var R = { studio: secStudio, icons: secIcons, moments: secMoments, text: secText, steps: secSteps, stats: secStats, gallery: secGallery, wide: secWide, viz: secViz, demo: secDemo };
 
   function renderBody() {
     var html = (P.sections || []).map(function (s) { return (R[s.type] || secText)(s); }).join('');

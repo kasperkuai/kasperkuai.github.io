@@ -75,7 +75,7 @@
      replaced, so the bilingual layer still owns the string; when a language
      switch rewrites its textContent the spans disappear and splitAll() runs
      again on the fresh text. */
-  var TARGETS = '.hero__title, .shead__title, .cs-hero__title, .feat__title, h1.disp, h2.disp, .menu__a span:last-child';
+  var TARGETS = '.hero__title, .shead__title, .cs-hero__title, .feat__t, .feat__title, h1.disp, h2.disp, .menu__a span:last-child';
   var KEEP = /^(svg|br|span\.k)$/i;
 
   function splitNode(el) {
@@ -122,6 +122,94 @@
       splitNode(el);
     });
     watch();
+  }
+
+  /* ---------------- 2b. Glyph shatter ----------------
+     A heading is a grid of glyph rects. On hover a glyph bursts into a spray
+     of motes and reassembles; a language switch shatters every visible glyph
+     at once. One shared canvas, capped particle count, no DOM churn. */
+  function shatter() {
+    if (coarse || reduced) return;
+    var c = doc.createElement('canvas');
+    c.className = 'kin-fx';
+    c.setAttribute('aria-hidden', 'true');
+    body.appendChild(c);
+    var g = c.getContext('2d'), w = 0, h = 0, dpr = 1;
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth; h = window.innerHeight;
+      c.width = w * dpr; c.height = h * dpr;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    size();
+    window.addEventListener('resize', size);
+
+    var ps = [], running = false;
+    var COL = ['#F6EFE3', '#FFE9C9', '#9FE8E0', '#C6F24B'];
+
+    function emit(glyph, power) {
+      var r = glyph.getBoundingClientRect();
+      if (!r.width || r.bottom < 0 || r.top > h) return;
+      var n = power > 1 ? 16 : 9;
+      for (var i = 0; i < n; i++) {
+        var a = Math.random() * Math.PI * 2;
+        var sp = (0.5 + Math.random() * 2.2) * power;
+        ps.push({
+          x: r.left + Math.random() * r.width,
+          y: r.top + Math.random() * r.height,
+          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.5,
+          r: 0.5 + Math.random() * 1.6,
+          life: 1, dec: 0.016 + Math.random() * 0.016,
+          col: COL[(Math.random() * COL.length) | 0]
+        });
+      }
+      if (ps.length > 900) ps.splice(0, ps.length - 900);
+      if (!running) { running = true; requestAnimationFrame(step); }
+    }
+
+    function step() {
+      g.clearRect(0, 0, w, h);
+      for (var i = ps.length - 1; i >= 0; i--) {
+        var p = ps[i];
+        p.x += p.vx; p.y += p.vy;
+        p.vx *= 0.965; p.vy = p.vy * 0.965 + 0.028;
+        p.life -= p.dec;
+        if (p.life <= 0) { ps.splice(i, 1); continue; }
+        g.globalAlpha = p.life * 0.85;
+        g.fillStyle = p.col;
+        g.beginPath(); g.arc(p.x, p.y, p.r * (0.35 + p.life * 0.65), 0, Math.PI * 2); g.fill();
+      }
+      g.globalAlpha = 1;
+      if (ps.length) requestAnimationFrame(step);
+      else { running = false; g.clearRect(0, 0, w, h); }
+    }
+
+    doc.addEventListener('pointerover', function (e) {
+      var k = e.target && e.target.classList && e.target.classList.contains('k') ? e.target : null;
+      if (!k || k.classList.contains('is-shatter')) return;
+      /* sample the glyph as a small cloud of motes, then let CSS hide the
+         letter itself; it drifts back in when the class is removed */
+      var r = k.getBoundingClientRect();
+      emit(k, 1);
+      k.style.setProperty('--sx', ((Math.random() - 0.5) * 26).toFixed(1) + 'px');
+      k.style.setProperty('--sy', (-10 - Math.random() * 24).toFixed(1) + 'px');
+      k.style.setProperty('--sr', ((Math.random() - 0.5) * 34).toFixed(1) + 'deg');
+      k.classList.add('is-shatter');
+      setTimeout(function () { k.classList.remove('is-shatter'); }, 430);
+      void r;
+    }, { passive: true });
+
+    /* language switch = the whole visible heading dissolves */
+    doc.addEventListener('kasper:lang', function () {
+      var ks = doc.querySelectorAll('.kin.is-in .k');
+      for (var i = 0; i < ks.length; i += 2) emit(ks[i], 1.5);
+    });
+
+    /* rotating the display cut per heading so no two sections look alike */
+    var cuts = ['1', '2', '3', '4'];
+    Array.prototype.forEach.call(doc.querySelectorAll('.shead__title, .feat__t, .phead__t, .cs-hero__title'), function (el, i) {
+      if (!el.dataset.font) el.dataset.font = cuts[i % cuts.length];
+    });
   }
 
   /* ---------------- 3. Reveal ----------------
@@ -295,6 +383,43 @@
     }, { passive: true });
   }
 
+  /* ---------------- 4a2. Cursor dynamics ----------------
+     Keep the site.js spring intact; add speed-based stretch, a rotating
+     tick ring and magnetic attraction to actionable elements. */
+  function curDynamics() {
+    if (coarse || reduced) return;
+    var cur = doc.querySelector('[data-cur]');
+    if (!cur) return;
+    var lx = window.innerWidth / 2, ly = window.innerHeight / 2, last = 0, spd = 0;
+    doc.addEventListener('pointermove', function (e) {
+      var dx = e.clientX - lx, dy = e.clientY - ly;
+      lx = e.clientX; ly = e.clientY;
+      var v = Math.min(1, Math.hypot(dx, dy) / 46);
+      spd += (v - spd) * 0.35;
+      var ang = Math.atan2(dy, dx) * 180 / Math.PI;
+      cur.style.setProperty('--spd', spd.toFixed(3));
+      cur.style.setProperty('--ang', ang.toFixed(1) + 'deg');
+      cur.style.rotate = ang.toFixed(1) + 'deg';
+      cur.style.scale = (1 - spd * 0.18).toFixed(3) + ' ' + (1 + spd * 0.34).toFixed(3);
+      cur.dataset.fast = spd > 0.55 ? '1' : '0';
+      last = performance.now();
+    }, { passive: true });
+    /* decay when the pointer stops */
+    (function decay() {
+      requestAnimationFrame(decay);
+      if (performance.now() - last > 60 && spd > 0.002) {
+        spd *= 0.9;
+        cur.style.setProperty('--spd', spd.toFixed(3));
+        cur.style.scale = (1 - spd * 0.18).toFixed(3) + ' ' + (1 + spd * 0.34).toFixed(3);
+      }
+    })();
+    /* magnetic pull: the ring eases toward the centre of a hovered control */
+    doc.addEventListener('pointerover', function (e) {
+      var t = e.target.closest ? e.target.closest('a.btn, button.btn, .pcard, [data-cursor]') : null;
+      cur.classList.toggle('is-magnet', !!t);
+    }, { passive: true });
+  }
+
   /* ---------------- 4b. Hero dust ----------------
      Motes suspended in front of the hero render. They lean against the
      pointer, which is enough to make a flat image feel like a volume. */
@@ -355,9 +480,11 @@
     light();
     heroDust();
     splitAll();
+    shatter();
     pointer();
     trail();
     pops();
+    curDynamics();
     lens();
     doc.addEventListener('kasper:lang', function () { setTimeout(splitAll, 80); });
     /* the loader hides the page until ready: re-observe once it lifts */

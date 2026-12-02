@@ -18,7 +18,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090A0B'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23C7FF4D' stroke-width='1.2'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23F2F1ED'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Italiana&family=Space+Grotesk:wght@400;500;700&family=Zhi+Mang+Xing&family=ZCOOL+XiaoWei&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;600;700&family=Inter:wght@300;400;500&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="assets/css/artifacts.css">
 <link rel="stylesheet" href="assets/css/atelier.css">
 
@@ -104,7 +104,6 @@
   <div class="labgl__stage">
     <canvas class="labgl__canvas" data-gl-lab></canvas>
     <div class="labgl__hud mono">
-      <span data-lab-label data-t="lab3d.hover">HOVER A JOINT</span>
       <span data-t="lab3d.hud">13 PT · 14 BONES · WEBGL</span>
     </div>
   </div>
@@ -126,7 +125,7 @@
           <div class="step"><b>05</b><span class="mono" data-t="lab.p5n">Present</span><span data-t="lab.p5">Garment rendered with the live pose; frame budget held at 30 fps end to end.</span></div>
         </div>
       </div>
-      <figure class="lab__fig"><img src="assets/img/live-virtuwear.webp" alt="Live capture session in front of a plain wall with a wireframe body on screen" width="1536" height="957" loading="lazy" decoding="async"></figure>
+      <figure class="lab__fig"><img src="assets/img/live-virtuwear.webp" alt="AI Virtual Try-On key visual: a live model in a silver top beside a wireframed body, with a garment picker and a body-tracking / Unreal Engine / real-time rendering pipeline" width="1600" height="900" loading="lazy" decoding="async"></figure>
     </article>
 
     <article class="lab__row lab__row--demo" data-rv>
@@ -170,7 +169,6 @@
             <button type="button" data-b-fps="24" data-t="lab.b24">24 FPS</button>
           </div>
           <div class="aiw__bar" data-b-bar></div>
-          <p class="aiw__tip mono" data-b-tip>HOVER A STAGE</p>
         </div>
       </div>
       <figure class="lab__fig lab__fig--demo"><div class="aiw__note" data-t="lab.bNote">Capture and inference are the two costs you cannot design away; transport is the one you can. That is why the pipeline is a single UDP hop instead of three services.</div></figure>
@@ -222,8 +220,8 @@
   </div>
 </footer>
 
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script defer src="assets/js/data.js"></script>
 <script defer src="assets/js/site.js"></script>
 <script defer src="assets/js/atelier.js"></script>

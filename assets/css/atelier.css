@@ -1,18 +1,37 @@
-/* ==========================================================================
+/* Fonts are loaded asynchronously from each page head (media=print/onload).
+   An @import here would hold the whole defer chain until the CDN answers.
+   ==========================================================================
    ATELIER LAYER — typography, light, cursor
    Loaded after artifacts.css. Everything here is additive: it restyles the
    existing components rather than replacing them, so the page structure and
    the JS contracts stay intact.
    ========================================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap");
-@import url("https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css");
 
 :root {
   /* a serif that behaves like a signature: high contrast, tight italic */
-  --f-disp: "Instrument Serif", "LXGW WenKai", "Songti SC", Georgia, serif;
-  --f-hand: "LXGW WenKai", "Songti SC", serif;
-  --f-body: "Inter", "LXGW WenKai", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  /* Latin display: a high-contrast Didone. Chinese display: ZCOOL XiaoWei, a
+     light song face with real character — it was chosen after measuring that
+     the previous webfont (lxgw-wenkai) was silently falling back to a hei face
+     on Windows, which is why the Chinese headlines looked like default UI text. */
+  /* Latin: Cormorant Garamond is a high-contrast old-style with a long,
+     flowing italic. Chinese: Zhi Mang Xing is a running-script face with real
+     brush entry strokes — chosen after a five-way rendered comparison because
+     it reads as designed rather than as a default system font. */
+  --f-disp: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+  /* Chinese accents use the same song face at a heavier weight — a proper,
+     professional family rather than a handwriting imitation */
+  --f-hand: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --f-body: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  --f-zh-display: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --f-zh-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  /* a type specimen, not one face: each display headline picks a different
+     cut so the page never settles into a single uniform voice */
+  --f-didone: "Bodoni Moda", "Didot", Georgia, serif;
+  --f-trans: "Playfair Display", Georgia, serif;
+  --f-grot: "Space Grotesk", "Inter", sans-serif;
+  --f-thin: "Italiana", "Cormorant Garamond", serif;
+  --f-swash: "Cormorant Garamond", Georgia, serif;
 
   --warm: #F6EFE3;
   --glow: #FFE9C9;
@@ -36,6 +55,72 @@ h1, h2, h3, .disp, .hero__title, .shead__title, .cs-hero__title, .big,
   letter-spacing: -.012em;
 }
 h1 em, h2 em, .disp em, .hero__title em { font-style: italic; letter-spacing: -.005em; }
+
+/* artifacts.css carries a `body.lang-zh .disp { font-family: "Space Grotesk",
+   "Noto Sans SC" }` guard that outranks the display stack on every Chinese
+   heading. That single rule is why the Chinese titles were rendering in a hei
+   face no matter what the stack said — it is overridden here at equal weight. */
+body.lang-zh .disp,
+body.lang-zh .hero__title,
+body.lang-zh .phead__t,
+body.lang-zh .cs__t,
+body.lang-zh .cs-hero__title,
+body.lang-zh .foot__t,
+body.lang-zh .mod__t,
+body.lang-zh .lab__t,
+body.lang-zh .cap__t,
+body.lang-zh .pcard__title,
+body.lang-zh .cs-sec__t,
+body.lang-zh .res__t,
+body.lang-zh .ct__mail,
+body.lang-zh .shead__title,
+body.lang-zh .feat__t { font-family: var(--f-disp); letter-spacing: -.006em; }
+
+/* Display headlines in Chinese carry the running script: that is the one
+   place a decorative face earns its keep. Small headings stay on the song. */
+html[lang="zh-CN"] .hero__title,
+html[lang="zh-CN"] .shead__title,
+html[lang="zh-CN"] .feat__t,
+html[lang="zh-CN"] .phead__t,
+html[lang="zh-CN"] .cs-hero__title,
+html[lang="zh-CN"] .foot__t { font-family: var(--f-zh-display); letter-spacing: .01em; }
+html[lang="zh-CN"] .hero__title { font-weight: 600; letter-spacing: .035em; }
+/* body copy stays a standard, highly legible sans — display type is where
+   the character lives, not in the paragraphs people have to read */
+html[lang="zh-CN"] p,
+html[lang="zh-CN"] .pcard__desc,
+html[lang="zh-CN"] .cs-body__in,
+html[lang="zh-CN"] .res__a,
+html[lang="zh-CN"] li,
+html[lang="zh-CN"] dd,
+html[lang="zh-CN"] .shead__note {
+  font-family: var(--f-zh-sans);
+  font-weight: 400; letter-spacing: .015em; line-height: 1.85;
+}
+/* Chinese display: one proper song face throughout. Rhythm comes from weight,
+   size and tracking — not from four unrelated families on four lines. */
+html[lang="zh-CN"] .hero__title .mask:nth-child(1) { font-family: var(--f-zh-display); font-weight: 400; letter-spacing: .045em; }
+html[lang="zh-CN"] .hero__title .mask:nth-child(2) { font-family: var(--f-zh-display); font-weight: 300; letter-spacing: .06em; }
+html[lang="zh-CN"] .hero__title .mask:nth-child(3) { font-family: var(--f-zh-display); font-weight: 600; letter-spacing: .04em; }
+html[lang="zh-CN"] .hero__title .mask:nth-child(4) { font-family: var(--f-zh-display); font-weight: 400; letter-spacing: .05em; }
+/* the emphasised line: heavier song, never a synthesised italic */
+html[lang="zh-CN"] .hero__title em { font-family: var(--f-zh-display) !important; font-style: normal !important; font-weight: 600 !important; }
+
+/* In Chinese, the emphasised line is the punchline — give it the brush script
+   and drop the synthesised oblique that browsers fake for CJK italics. */
+html[lang="zh-CN"] .hero__title em,
+html[lang="zh-CN"] .feat__t em,
+html[lang="zh-CN"] .shead__title em,
+html[lang="zh-CN"] .cs-hero__title em,
+html[lang="zh-CN"] .foot__t em,
+html[lang="zh-CN"] .phead__t em,
+html[lang="zh-CN"] h1 em,
+html[lang="zh-CN"] h2 em {
+  font-family: var(--f-zh-display);
+  font-style: normal;
+  letter-spacing: .03em;
+  font-weight: 600;
+}
 
 /* the display face needs a touch more air than the grotesque did */
 .hero__title { line-height: .92; letter-spacing: -.02em; }
@@ -127,21 +212,57 @@ body::after { content: none; }
 /* ---------- 4. Cursor ----------
    Difference blending is what makes it read on photography: the ring turns
    cyan over a warm image and inverts over black. */
+/* ---------- 4. Cursor ----------
+   The cursor is a piece of optical equipment, not a coloured blob. White on
+   black, inverted over photography — difference blending everywhere, including
+   the "view" state, so a warm image turns it cyan and a dark one turns it white. */
 .cur, .cur-dot { mix-blend-mode: difference; }
-.cur { border-color: rgba(255,255,255,.75); }
+.cur { border-color: rgba(255,255,255,.82); }
 .cur-dot { background: #fff; }
-.cur.is-view, .cur.is-drag { mix-blend-mode: normal; }
 .cur-trail { position: fixed; inset: 0; z-index: 128; pointer-events: none; }
 .cur-pop { position: fixed; inset: 0; z-index: 127; pointer-events: none; }
 
+/* never fall back to an opaque acid disc: keep the inversion in every state */
+.cur.is-view, .cur.is-drag, .cur.is-link, .cur.is-lens { mix-blend-mode: difference; }
+.cur.is-view, .cur.is-drag { background: transparent; border-color: rgba(255,255,255,.9); }
+.cur.is-link { border-color: rgba(255,255,255,.9); }
+.cur.is-view .cur__lab, .cur.is-drag .cur__lab { color: #fff; }
+.cur.is-view ~ .cur-dot, .cur.is-drag ~ .cur-dot { opacity: 1; }
+
+/* viewfinder: four corner brackets plus a rotating tick ring */
+.cur.is-view::after, .cur.is-lens::after {
+  content: ""; position: absolute; inset: -9px; border-radius: 50%;
+  border: 1px dashed rgba(255,255,255,.32);
+  animation: curSpin 12s linear infinite;
+}
+.cur.is-view::before, .cur.is-lens::before {
+  content: ""; position: absolute; inset: -16px;
+  background:
+    linear-gradient(#fff,#fff) left top / 9px 1px no-repeat,
+    linear-gradient(#fff,#fff) left top / 1px 9px no-repeat,
+    linear-gradient(#fff,#fff) right top / 9px 1px no-repeat,
+    linear-gradient(#fff,#fff) right top / 1px 9px no-repeat,
+    linear-gradient(#fff,#fff) left bottom / 9px 1px no-repeat,
+    linear-gradient(#fff,#fff) left bottom / 1px 9px no-repeat,
+    linear-gradient(#fff,#fff) right bottom / 9px 1px no-repeat,
+    linear-gradient(#fff,#fff) right bottom / 1px 9px no-repeat;
+  opacity: .85;
+  animation: curBracket 4.5s ease-in-out infinite;
+}
+@keyframes curSpin { to { transform: rotate(360deg); } }
+@keyframes curBracket { 0%,100% { transform: scale(1); opacity:.55 } 50% { transform: scale(1.08); opacity:1 } }
+
 /* the ring turns into a lens over media */
 .cur.is-lens {
-  width: 92px; height: 92px;
-  mix-blend-mode: difference;
+  width: 88px; height: 88px;
   background: transparent;
   border-color: rgba(255,255,255,.9);
 }
-.cur.is-lens .cur__lab { opacity: 1; transform: scale(1); color: rgba(255,255,255,.9); }
+.cur.is-lens .cur__lab { opacity: 1; transform: scale(1); color: #fff; }
+
+/* speed deformation: the ring stretches along the direction of travel */
+.cur { --spd: 0; --ang: 0deg; }
+.cur[data-fast="1"] { border-radius: 46%; }
 
 /* ---------- 5. Component interaction ---------- */
 /* pointer-tracked specular on cards */
@@ -506,3 +627,160 @@ body.has-gl .hero__poster { opacity: 1; }
 .glband__scrim { z-index: 2; }
 .glband__in { z-index: 3; }
 .glband { isolation: isolate; }
+
+/* featured experiment: the note was reading as dust on black */
+.feat__foot p.mono { color: rgba(246,239,227,.62); font-size: .58rem; letter-spacing: .1em; line-height: 1.9; }
+.feat__foot .btn { border-color: rgba(246,239,227,.24); }
+.feat__foot .btn:hover { border-color: var(--acid); color: var(--acid); }
+
+
+/* ==========================================================================
+   TYPE SPECIMEN — deliberately different cuts across the page
+   The reference was a typefoundry sheet: Moss Atlas / Serpentine / Amazonia /
+   Stoneware / Cultivated. One face everywhere reads as a template; four cuts
+   that keep changing reads as art direction.
+   ========================================================================== */
+html:not([lang="zh-CN"]) .hero__title .mask:nth-child(1) { font-family: var(--f-didone); font-weight: 400; letter-spacing: -.035em; }
+html:not([lang="zh-CN"]) .hero__title .mask:nth-child(2) { font-family: var(--f-grot); font-weight: 500; letter-spacing: -.04em; }
+html:not([lang="zh-CN"]) .hero__title .mask:nth-child(3) { font-family: var(--f-swash); font-style: italic; letter-spacing: -.045em; }
+html:not([lang="zh-CN"]) .hero__title .mask:nth-child(4) { font-family: var(--f-trans); font-weight: 700; letter-spacing: -.04em; }
+
+/* secondary headings rotate through the same four cuts */
+[data-font="1"] { font-family: var(--f-disp) !important; }
+[data-font="2"] { font-family: var(--f-didone) !important; letter-spacing: -.028em !important; }
+[data-font="3"] { font-family: var(--f-thin) !important; letter-spacing: .01em !important; }
+[data-font="4"] { font-family: var(--f-trans) !important; font-weight: 400 !important; }
+/* let the Chinese running-script rule win over the rotation */
+html[lang="zh-CN"] [data-font] { font-family: var(--f-zh-display) !important; }
+
+/* italic accent lines get a swash treatment and a slow optical shift */
+html:not([lang="zh-CN"]) .hero__title em,
+html:not([lang="zh-CN"]) .feat__t em,
+html:not([lang="zh-CN"]) .foot__t em {
+  font-family: var(--f-swash);
+  font-style: italic;
+  font-weight: 400;
+  animation: swashFloat 9s ease-in-out infinite;
+}
+@keyframes swashFloat {
+  0%, 100% { letter-spacing: -.045em; }
+  50%      { letter-spacing: -.012em; }
+}
+
+/* ---------- glyph shatter ----------
+   Hovering a glyph breaks it into a spray of particles; it reassembles from
+   the dust afterwards. Language switches shatter every visible glyph at once. */
+.kin .k.is-shatter {
+  transform: translate3d(var(--sx, 0), var(--sy, -.4em), 0) rotate(var(--sr, 8deg)) scale(.55) !important;
+  opacity: 0 !important;
+  filter: blur(9px);
+  transition: transform .34s cubic-bezier(.2,.8,.2,1), opacity .26s linear, filter .3s linear;
+  animation: none !important;
+}
+.kin-fx { position: fixed; inset: 0; z-index: 126; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .kin .k.is-shatter { opacity: 1 !important; transform: none !important; filter: none; }
+  .kin-fx { display: none; }
+}
+
+
+/* ---- embedded UI Studio: the original build, framed but untouched ---- */
+.studio-embed { margin-top: 2.4rem; border: 1px solid rgba(246,239,227,.14); border-radius: 3px; overflow: hidden; background: #0A0B0C; }
+.studio-embed__bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .8rem 1rem; border-bottom: 1px solid rgba(246,239,227,.10); background: rgba(246,239,227,.025); }
+.studio-embed__bar .mono { font-size: .56rem; letter-spacing: .13em; color: rgba(246,239,227,.5); }
+.studio-embed__bar a { font-family: ui-monospace, monospace; font-size: .58rem; letter-spacing: .1em;
+  color: var(--acid); text-decoration: none; white-space: nowrap; }
+.studio-embed__bar a:hover { color: var(--warm); }
+.studio-embed iframe { display: block; width: 100%; height: min(78vh, 880px); border: 0; background: #0A0B0C; }
+@media (max-width: 720px) { .studio-embed iframe { height: 620px; } .studio-embed__bar { flex-direction: column; align-items: flex-start; gap: .5rem; } }
+
+/* ---- case covers that already carry their own typography ----
+   The VirtuWear key visual has "AI Virtual Try-On" baked into its left third.
+   Running it full-bleed behind our own headline produced two titles fighting in
+   the same corner, so the frame is pushed right and the left column is taken
+   back to near-solid black. Same treatment for the ECOREA title screen. */
+.cs__hero[data-slug="virtuwear"] img.cs__cover {
+  object-position: 88% center;
+  transform: scale(1.26);
+  filter: grayscale(.06) brightness(.66) contrast(1.06);
+}
+.cs__hero[data-slug="virtuwear"]::after {
+  background:
+    linear-gradient(to right, rgba(6,7,8,.99) 0%, rgba(6,7,8,.97) 34%, rgba(6,7,8,.70) 56%, rgba(6,7,8,.16) 100%),
+    linear-gradient(to top, var(--void) 4%, rgba(9,10,11,.45) 40%, rgba(9,10,11,0) 100%);
+}
+.cs__hero[data-slug="ecorea"] img.cs__cover {
+  object-position: 62% center;
+  transform: scale(1.06);
+  filter: grayscale(.05) brightness(.7) contrast(1.04);
+}
+.cs__hero[data-slug="ecorea"]::after {
+  background:
+    linear-gradient(to right, rgba(6,7,8,.95) 0%, rgba(6,7,8,.86) 32%, rgba(6,7,8,.44) 62%, rgba(6,7,8,.12) 100%),
+    linear-gradient(to top, var(--void) 4%, rgba(9,10,11,.4) 42%, rgba(9,10,11,0) 100%);
+}
+
+/* the cha chaan teng cover is a three-phone composite: it belongs on the right
+   as a panel, not stretched across the type */
+.cs__hero[data-slug="cha-sim"] img.cs__cover {
+  left: auto; right: 0; width: 58%;
+  object-position: center;
+  transform: scale(1.02);
+  filter: grayscale(.08) brightness(.6) contrast(1.06);
+}
+.cs__hero[data-slug="cha-sim"]::after {
+  background:
+    linear-gradient(to right, rgba(6,7,8,.98) 0%, rgba(6,7,8,.93) 36%, rgba(6,7,8,.42) 62%, rgba(6,7,8,0) 100%),
+    linear-gradient(to top, var(--void) 5%, rgba(9,10,11,.55) 42%, rgba(9,10,11,0) 100%);
+}
+@media (max-width: 720px) {
+  .cs__hero[data-slug="cha-sim"] img.cs__cover { width: 100%; opacity: .42; }
+}
+
+/* ---- contact artifact ----
+   artifacts.css centred the sculpture on the whole column. Once the locator
+   panel was added the column grew tall, so the sculpture slid down behind the
+   map and was cut in half. Pin it to the upper right instead. */
+.ct__art {
+  top: clamp(2.5rem, 9vh, 7rem);
+  transform: none;
+  width: min(44vw, 580px);
+  opacity: .78;
+}
+@media (max-width: 900px) {
+  .ct__art { top: 1.2rem; width: 74vw; right: -22%; opacity: .42; }
+}
+
+/* The outlined-em rule in artifacts.css works for a Didone italic, but with a
+   CJK song face at 600 weight a 1px stroke reads as a faded ghost. In Chinese
+   the emphasised line is filled instead, in the warm accent. */
+html[lang="zh-CN"] .hero__title em,
+html[lang="zh-CN"] .phead__t em,
+html[lang="zh-CN"] .shead__title em,
+html[lang="zh-CN"] .feat__t em,
+html[lang="zh-CN"] .cs-hero__title em,
+html[lang="zh-CN"] .foot__t em,
+html[lang="zh-CN"] h1 em,
+html[lang="zh-CN"] h2 em,
+html[lang="zh-CN"] h3 em {
+  color: var(--glow, #FFE9C9) !important;
+  -webkit-text-fill-color: var(--glow, #FFE9C9);
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none;
+}
+
+/* The sculpture is taller than the space above the locator panel, so it is
+   height-capped and anchored to the top right: the whole object stays visible
+   in the band between the headline and the map instead of being sliced by it. */
+.ct__art {
+  top: 2.2rem;
+  right: 4%;
+  width: auto;
+  height: clamp(230px, 31vh, 330px);
+  object-fit: contain;
+  opacity: .84;
+}
+@media (max-width: 900px) {
+  .ct__art { top: 1rem; right: -6%; height: clamp(170px, 24vh, 240px); opacity: .5; }
+}

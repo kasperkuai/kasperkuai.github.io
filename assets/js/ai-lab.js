@@ -84,7 +84,7 @@
         d.style.setProperty('--i', i);
         if (w > 9) d.innerHTML = '<span>' + (zh() ? s.zh.split(' · ')[0] : s.en.split(' · ')[0]) + '</span>';
         d.addEventListener('pointerenter', function () {
-          tip.textContent = (zh() ? s.zh : s.en) + ' · ' + ms.toFixed(1) + ' ms · ' +
+          if (tip) tip.textContent = (zh() ? s.zh : s.en) + ' · ' + ms.toFixed(1) + ' ms · ' +
             ((ms / budget) * 100).toFixed(0) + '%';
           d.classList.add('is-hot');
         });

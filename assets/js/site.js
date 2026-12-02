@@ -116,16 +116,30 @@
   var tick = setInterval(function () {
     real = Math.max(real, loadFraction());
     progress = Math.min(1, progress + (real - progress) * 0.22 + 0.012);
+    if (loader && loader.dataset.pre === '1') return;   /* inline preloader owns the count */
     if (lbar) lbar.style.transform = 'scaleX(' + progress.toFixed(3) + ')';
     if (lpct) lpct.textContent = String(Math.round(progress * 100)).padStart(3, '0');
   }, 48);
 
   var finished = false;
+  function afterLift() {
+    body.classList.remove('is-lock');
+    revealNow();
+    doc.dispatchEvent(new CustomEvent('kasper:ready'));
+  }
   function done() {
     if (finished) return;
     finished = true;
     clearInterval(tick);
     clearInterval(noteTimer);
+    /* On pages carrying the inline preloader (the home page) that script owns
+       the count, the ring and the lift. Hand over and wait for its event —
+       otherwise `load` can fire early and cut the sequence at ~75%. */
+    if (loader && loader.dataset.pre === '1') {
+      if (loader.hasAttribute('hidden') || loader.classList.contains('is-done')) { afterLift(); return; }
+      doc.addEventListener('kasper:loader-done', afterLift, { once: true });
+      return;
+    }
     if (lbar) lbar.style.transform = 'scaleX(1)';
     if (lpct) lpct.textContent = '100';
     var wait = Math.max(0, 900 - (Date.now() - started));

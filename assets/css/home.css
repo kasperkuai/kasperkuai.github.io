@@ -216,8 +216,10 @@
 .loader.is-door-open .ld__door-panel { transform: rotateY(-78deg); }
 .ld__astro {
   position: absolute; left: 50%; top: 46%; z-index: 1;
-  width: 44px; height: 58px; margin: -29px 0 0 -22px;
+  width: 46px; height: auto; margin: -42px 0 0 -23px;
   opacity: 0;
+  /* generated astronaut, black field blends into the loader sheet */
+  mix-blend-mode: lighten;
 }
 .loader.is-door-open .ld__astro {
   animation: ldAstroSink .9s .25s cubic-bezier(.5, 0, .75, .4) forwards;

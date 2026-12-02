@@ -23,6 +23,7 @@
 <script src="assets/js/folder.js"></script>
 <link rel="stylesheet" href="assets/css/atelier.css">
 <link rel="stylesheet" href="assets/css/atmosphere.css">
+<link rel="stylesheet" href="assets/css/interact.css">
 <link rel="stylesheet" href="assets/css/home.css">
 <link rel="stylesheet" href="assets/css/albums.css">
 <link rel="stylesheet" href="assets/css/kinetic.css">
@@ -435,7 +436,7 @@
 </section>
 
 <section class="feat" data-rv>
-  <img class="feat__img" src="assets/img/hero/hero-sculpture.webp" alt="A chrome and glass ribbon sculpture floating in a dark studio void" width="1536" height="960" loading="lazy" decoding="async">
+  <img class="feat__img" data-cursor="view" src="assets/img/hero/hero-sculpture.webp" alt="A chrome and glass ribbon sculpture floating in a dark studio void" width="1536" height="960" loading="lazy" decoding="async">
   <div class="feat__in">
     <div>
       <span class="mono mono--acid" data-t="feat.kicker">FEATURED EXPERIMENT / 001</span>
@@ -475,6 +476,18 @@
   </div>
 </section>
 
+<!-- Kinetic marquee: plain text on purpose (no data-t) so the bilingual
+     switch never touches it. Two identical tracks, -50% loop. -->
+<section class="marquee" aria-hidden="true">
+  <div class="marquee__inner">
+    <div class="marquee__track">
+      <span>PRODUCT</span><span>×</span><span>AI</span><span>×</span><span>HUMAN EXPERIENCE</span><span>—</span>
+    </div>
+    <div class="marquee__track">
+      <span>PRODUCT</span><span>×</span><span>AI</span><span>×</span><span>HUMAN EXPERIENCE</span><span>—</span>
+    </div>
+  </div>
+</section>
 
 </main>
 
@@ -527,6 +540,7 @@
 <script defer src="assets/js/site.js"></script>
 <script defer src="assets/js/kinetic.js"></script>
 <script defer src="assets/js/atmosphere.js"></script>
+<script defer src="assets/js/interact.js"></script>
 <script defer src="assets/js/atelier.js"></script>
 <script defer src="assets/js/band.js"></script>
 <script defer src="assets/js/home.js"></script>

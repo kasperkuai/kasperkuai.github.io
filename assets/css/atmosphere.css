@@ -39,7 +39,35 @@ body {
   pointer-events: none; overflow: hidden;
   contain: strict;
 }
-.atmos__wash, .atmos__grid, .atmos__beam { will-change: transform; }
+.atmos__wash, .atmos__grid, .atmos__beam, .atmos__bg { will-change: transform; }
+
+/* ---- site background image: chrome waves + acid glow along the bottom --
+   Lives in the atmosphere layer only (never a body background, so it can't
+   fight the loader sheet or page-specific grounds). Oversized by 4% so the
+   pointer/scroll parallax never shows an edge; the shade keeps the top
+   dark enough for text. Moved only with transform, from atmosphere.js. */
+.atmos__bg {
+  position: absolute; inset: -4%;
+  background-image: url("../img/site-background.webp");
+  background-size: cover;
+  background-position: center 78%;
+  background-repeat: no-repeat;
+  opacity: .85;
+}
+.atmos__bg-shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg,
+    rgba(9, 10, 11, .85) 0%, rgba(9, 10, 11, .28) 42%,
+    transparent 68%, rgba(9, 10, 11, .22) 100%);
+}
+
+/* ---- scroll progress: 2px acid bar, viewport top, below loader/cursor --- */
+.scrollprog {
+  position: fixed; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--acid, #C7FF4D);
+  transform: scaleX(0); transform-origin: left;
+  z-index: 115; pointer-events: none;
+}
 
 .atmos__wash {
   position: absolute; inset: -24%;

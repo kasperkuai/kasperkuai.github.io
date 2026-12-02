@@ -25,6 +25,8 @@
   layer.className = 'atmos';
   layer.setAttribute('aria-hidden', 'true');
   layer.innerHTML =
+    '<div class="atmos__bg"></div>' +
+    '<div class="atmos__bg-shade"></div>' +
     '<div class="atmos__wash"></div>' +
     '<div class="atmos__grid"></div>' +
     '<div class="atmos__beam"></div>' +
@@ -32,10 +34,40 @@
     '<div class="atmos__glow"></div>' +
     '<div class="atmos__grain"></div>';
   body.insertBefore(layer, body.firstChild);
+  var bg = layer.querySelector('.atmos__bg');
   var wash = layer.querySelector('.atmos__wash');
   var grid = layer.querySelector('.atmos__grid');
   var beam = layer.querySelector('.atmos__beam');
   var glow = layer.querySelector('.atmos__glow');
+
+  /* ---- scroll progress: a 2px acid bar, fixed to the viewport top -------
+     Created here (not in any page's HTML) so every page gets it. Updated
+     inside paint(), which already runs on every scroll event and every
+     Lenis tick — no new loop. z-index sits above the nav, below the loader
+     and the custom cursor. */
+  var prog = doc.createElement('div');
+  prog.className = 'scrollprog';
+  prog.setAttribute('aria-hidden', 'true');
+  body.appendChild(prog);
+  function updateProg(y) {
+    var max = doc.documentElement.scrollHeight - win.innerHeight;
+    var f = max > 0 ? clamp(y / max, 0, 1) : 0;
+    prog.style.transform = 'scaleX(' + f.toFixed(3) + ')';
+  }
+
+  /* ---- background image parallax: pointer + scroll, one composition -----
+     gx/gy live here (not inside the glow block) so paint() can use them
+     even on touch, where the glow never runs. bgTransform() is the only
+     place that writes the bg transform; paint() feeds it the scroll drift
+     and the glow loop feeds it the pointer drift. */
+  var gx = win.innerWidth / 2, gy = win.innerHeight * 0.4;
+  var bgScroll = 0;
+  function bgTransform() {
+    if (!bg || reduced) return;
+    var px = ((gx - win.innerWidth / 2) * 0.012).toFixed(2);
+    var py = ((gy - win.innerHeight / 2) * 0.012 + bgScroll * -0.02).toFixed(1);
+    bg.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0)';
+  }
 
   /* ---- per-zone colour: watch top-level blocks crossing the viewport ---- */
   var ZONES = [
@@ -87,6 +119,9 @@
   /* ---- scroll-driven parallax on the sheet ----------------------------- */
   var band = 0, bandTarget = 0;
   function paint(y) {
+    updateProg(y);
+    bgScroll = y;
+    bgTransform();
     if (reduced) return;
     wash.style.transform = 'translate3d(0,' + (-y * .10 + band).toFixed(1) + 'px,0)';
     grid.style.transform = 'translate3d(0,' + (-y * .04).toFixed(1) + 'px,0)';
@@ -102,7 +137,6 @@
      in CSS); touch and reduced-motion never start the loop. */
   var finePointer = !reduced && !coarse;
   if (finePointer && glow) {
-    var gx = win.innerWidth / 2, gy = win.innerHeight * 0.4;
     var tx = gx, ty = gy, glowOn = false, glowRunning = false;
     doc.addEventListener('pointermove', function (e) {
       tx = e.clientX; ty = e.clientY;
@@ -123,6 +157,7 @@
         gx += (tx - gx) * 0.08;                 /* slow lerp: light lags the hand */
         gy += (ty - gy) * 0.08;
         glow.style.transform = 'translate3d(' + (gx - 320).toFixed(1) + 'px,' + (gy - 320).toFixed(1) + 'px,0)';
+        bgTransform();                          /* same loop, same lerp — no second rAF */
       }
       if (glowOn) requestAnimationFrame(glowTick);
       else glowRunning = false;

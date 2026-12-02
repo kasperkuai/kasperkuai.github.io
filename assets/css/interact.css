@@ -1,0 +1,78 @@
+/* ==========================================================================
+   INTERACT — second motion pass: magnetic controls, card tilt, kinetic
+   marquee, footer word hover, button arrow slide. All original, in the
+   site's own palette (black / ivory / acid). Desktop fine-pointer only —
+   reduced-motion and coarse pointers get native behaviour (guarded in JS,
+   marquee hidden by the media query below).
+   ========================================================================== */
+
+/* ---- magnetic: elements spring toward the pointer, then back ------------ */
+.mag { transition: transform .5s cubic-bezier(.16, 1.12, .3, 1); will-change: transform; }
+
+/* ---- card tilt: applied to the inner face/media so it never fights the
+   outer .album fan transform or the .pcard hover lift ---------------------- */
+.album, .pcard { perspective: 900px; }
+.album__face, .pcard__media { transition: transform .18s ease-out; will-change: transform; }
+
+/* ---- button arrows slide a touch on hover -------------------------------- */
+.btn svg { transition: transform .3s var(--ease, ease); }
+.btn:hover svg { transform: translateX(4px); }
+
+/* ---- kinetic marquee band (index.html, between work and footer) ----------
+   Plain text on purpose — no data-t, so the bilingual switch never touches
+   it. Outlined and solid words alternate; pauses on hover. */
+.marquee {
+  overflow: hidden;
+  border-top: 1px solid rgba(242, 241, 237, .12);
+  border-bottom: 1px solid rgba(242, 241, 237, .12);
+  padding: 1.1rem 0;
+  margin: 2rem 0 0;
+}
+.marquee__inner {
+  display: flex; width: max-content;
+  animation: mqScroll 30s linear infinite;
+  will-change: transform;
+}
+.marquee:hover .marquee__inner { animation-play-state: paused; }
+.marquee__track {
+  display: flex; gap: 2.5rem; width: max-content;
+  padding-right: 2.5rem; /* matches the gap so the -50% loop is seamless */
+}
+.marquee__track span {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.9rem, 4.6vw, 3.6rem);
+  font-weight: 700; line-height: 1; letter-spacing: .01em;
+  color: var(--ivory, #F2F1ED);
+  white-space: nowrap;
+}
+.marquee__track span:nth-child(even) {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(242, 241, 237, .65);
+}
+.marquee__track span:nth-child(3n) { color: var(--acid, #C7FF4D); }
+@keyframes mqScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ---- footer big word: letters lift slightly on hover (CSS only) ---------
+   .kw are the words kinetic.js split out; the lift is small enough to stay
+   inside their masks. */
+.foot__t .kw {
+  display: inline-block;
+  transition: transform .35s cubic-bezier(.16, 1.12, .3, 1);
+}
+.foot__t:hover .kw { transform: translateY(-.06em); }
+.foot__t .kwm:nth-child(2) .kw { transition-delay: .02s; }
+.foot__t .kwm:nth-child(3) .kw { transition-delay: .04s; }
+.foot__t .kwm:nth-child(4) .kw { transition-delay: .06s; }
+.foot__t .kwm:nth-child(5) .kw { transition-delay: .08s; }
+.foot__t .kwm:nth-child(6) .kw { transition-delay: .10s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { display: none; }
+  .mag, .album__face, .pcard__media { transition: none; }
+}
+@media (hover: none), (pointer: coarse) {
+  .mag, .album__face, .pcard__media { transition: none; }
+}

@@ -235,37 +235,37 @@
 
 <main id="top">
 <section class="hero" data-hero>
-  <canvas class="hx" data-hx aria-hidden="true"></canvas>
-  <div class="hx__glow" aria-hidden="true"></div>
-  <canvas class="hx__dust" data-hero-dust aria-hidden="true"></canvas>
-  <div class="hx__grid" aria-hidden="true"></div>
-  <div class="hx__vig" aria-hidden="true"></div>
+  <!-- mote: right 5 columns on desktop, below the copy on mobile (<=40vh).
+       All six layers stay inside this wrapper so the field never competes
+       with the identity text for the first look. -->
+  <div class="hero__mote" data-hero-mote aria-hidden="true">
+    <canvas class="hx" data-hx></canvas>
+    <div class="hx__glow"></div>
+    <canvas class="hx__dust" data-hero-dust></canvas>
+    <div class="hx__grid"></div>
+    <div class="hx__vig"></div>
+    <canvas class="hx__front" data-hx-front></canvas>
+  </div>
 
   <div class="hglass" data-hglass>
-    <div class="hglass__top">
-      <span class="mono">KASPER&#174; — DIGITAL ARTIFACTS</span>
-      <span class="mono hglass__coord">PRODUCT &amp; UI DESIGNER · WUHAN 30.59&#176;N · 2026</span>
-    </div>
     <div class="hglass__core">
-      <p class="hglass__eyebrow" data-t="hero.eyebrow">HELLO, I'M</p>
+      <p class="hglass__eyebrow" data-t="hero.eyebrow">HELLO, I'M KASPER</p>
       <div class="hglass__rule" aria-hidden="true"></div>
-      <h1 class="hero__title">Kasper</h1>
-      <p class="hglass__role" data-t="hero.role">PRODUCT &amp; UI DESIGNER — building <b>AI products</b>, interface systems and interactions people actually want to play with.</p>
-    </div>
-    <div class="hglass__foot">
+      <h1 class="hero__title" data-t="hero.title">Product &amp; UI Designer</h1>
+      <p class="hglass__role" data-t="hero.role">building <b>AI products</b>, interface systems and interactions people actually want to play with.</p>
       <div class="hglass__acts">
-        <a class="btn btn--solid" href="work.html"><span data-t="hero.b1">View selected works</span>
+        <a class="btn btn--accent" href="work.html"><span data-t="hero.b1">View selected works</span>
           <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4"/></svg>
         </a>
         <a class="btn" href="about.html"><span data-t="hero.b2">About me</span></a>
       </div>
-      <div class="hglass__meta">
-        <span class="mono" data-t="hero.foot2">06 PROJECTS · 08 LIVE SPECIMENS · 01 EI PAPER · 01 SCI IN REVIEW</span>
-      </div>
+    </div>
+    <div class="hglass__foot">
+      <span class="mono">KASPER&#174; — DIGITAL ARTIFACTS</span>
+      <span class="mono hglass__coord">PRODUCT &amp; UI DESIGNER · WUHAN 30.59&#176;N · 2026</span>
+      <span class="mono" data-t="hero.foot2">06 PROJECTS · 08 LIVE SPECIMENS · 01 EI PAPER · 01 SCI IN REVIEW</span>
     </div>
   </div>
-
-  <canvas class="hx__front" data-hx-front aria-hidden="true"></canvas>
 
   <div class="hfoot hfoot--end">
     <span class="mono hfoot__stage">01 — KASPER&#174; / 2026 EDITION</span>

@@ -19,6 +19,7 @@
    * ------------------------------------------------------------------ */
   var cv = doc.querySelector('[data-hx]');
   var hero = doc.querySelector('[data-hero]');
+  var mote = doc.querySelector('[data-hero-mote]');
   var glass = doc.querySelector('[data-hglass]');
   var title = doc.querySelector('.hglass .hero__title');
   var track = doc.querySelector('[data-morph-bar]');
@@ -64,7 +65,7 @@
   build();
 
   function size() {
-    var r = hero.getBoundingClientRect();
+    var r = (mote || hero).getBoundingClientRect();
     dpr = Math.min(win.devicePixelRatio || 1, 2);
     W = Math.max(1, r.width); H = Math.max(1, r.height);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
@@ -108,11 +109,11 @@
   var px = -9999, py = -9999;   /* viewport-space pointer, for the name */
   var nx = 0, ny = 0;           /* eased pointer for the name's 3D tilt */
   hero.addEventListener('pointermove', function (e) {
-    var r = hero.getBoundingClientRect();
+    var r = (mote || hero).getBoundingClientRect();
     mx = e.clientX - r.left; my = e.clientY - r.top;
     px = e.clientX; py = e.clientY;
-    gx = (mx / r.width - 0.5) * 2;
-    gy = (my / r.height - 0.5) * 2;
+    gx = clamp((mx / r.width - 0.5) * 2, -1, 1);
+    gy = clamp((my / r.height - 0.5) * 2, -1, 1);
   }, { passive: true });
   hero.addEventListener('pointerleave', function () {
     mx = -9999; my = -9999; px = -9999; py = -9999; gx = 0; gy = 0;
@@ -177,7 +178,7 @@
       glass.style.webkitBackdropFilter = 'blur(' + blur.toFixed(1) + 'px) saturate(135%)';
     }
     if (title) {
-      title.style.letterSpacing = (-0.055 + p * 0.185).toFixed(4) + 'em';
+      title.style.letterSpacing = (-0.03 + p * 0.16).toFixed(4) + 'em';
       title.style.opacity = (1 - p * 0.58).toFixed(3);
       nx += (gx - nx) * 0.085;
       ny += (gy - ny) * 0.085;

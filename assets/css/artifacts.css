@@ -436,6 +436,10 @@ body.has-gl .hero__poster, body.has-3d .hero__poster { opacity: 0; }
 .btn:hover { color: var(--void); border-color: var(--acid); }
 .btn:hover::after { transform: none; }
 .btn--solid { --bg: var(--ivory); --fg: var(--void); --bd: var(--ivory); }
+/* hero primary CTA: accent outline, never a solid block */
+.btn--accent { --bg: transparent; --fg: var(--text-primary); --bd: var(--accent); }
+.btn--accent:hover { color: var(--text-primary); background: rgba(199, 255, 77, .08); }
+.btn--accent svg { color: var(--accent); }
 .btn--solid:hover { color: var(--void); }
 .btn--acid { --bg: var(--acid); --fg: var(--void); --bd: var(--acid); }
 .btn--acid::after { background: var(--ivory); }

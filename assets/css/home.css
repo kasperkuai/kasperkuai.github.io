@@ -239,10 +239,24 @@
    -------------------------------------------------------------------------- */
 .hero {
   min-height: 100svh;
-  padding: 0;
-  display: block;
+  padding: clamp(86px, 11vh, 132px) var(--margin) clamp(1.2rem, 3vh, 2.4rem);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
   background: #060708;
   isolation: isolate;
+}
+/* mote: right 5 columns, behind the copy; the text column bleeds 1 col over
+   it for the editorial overlap. The canvases fill this box, not the viewport. */
+.hero__mote {
+  position: relative;
+  grid-column: 8 / 13;
+  grid-row: 1;
+  z-index: 1;
+  min-height: 320px;
+  overflow: hidden;
+  opacity: .85;
+  pointer-events: none;
 }
 /* the old stage is retired on the home page only */
 .hero > .hero__stage { display: none; }
@@ -288,8 +302,10 @@
 /* ---- the frosted sheet ---- */
 .hglass {
   position: relative; z-index: 3;
-  margin: clamp(86px, 11vh, 132px) var(--margin) clamp(1.2rem, 3vh, 2.4rem);
-  min-height: calc(100svh - clamp(86px, 11vh, 132px) - clamp(1.2rem, 3vh, 2.4rem) - 46px);
+  grid-column: 1 / 9;
+  grid-row: 1;
+  margin: 0;
+  min-height: 0;
   display: flex; flex-direction: column; justify-content: space-between;
   padding: clamp(1.3rem, 2.6vw, 2.4rem);
   border: 1px solid rgba(246,239,227,.16);
@@ -315,36 +331,38 @@
 }
 @keyframes hxSheen { 0%, 100% { transform: translateX(-38%) } 50% { transform: translateX(38%) } }
 
-.hglass__top, .hglass__foot {
+.hglass__foot {
   position: relative; display: flex; justify-content: space-between;
-  align-items: baseline; gap: 1rem; flex-wrap: wrap;
-  font-size: .5rem; letter-spacing: .2em; color: var(--text-secondary);
+  align-items: baseline; gap: .5rem 1.5rem; flex-wrap: wrap;
+  font-size: 11px; letter-spacing: .08em;
+  color: var(--text-primary); opacity: .45;
+  border-top: 1px solid rgba(246,239,227,.12); padding-top: 1rem;
+  margin-top: clamp(1.6rem, 4vh, 2.6rem);
 }
-.hglass__top { border-bottom: 1px solid rgba(246,239,227,.12); padding-bottom: .9rem; }
-.hglass__foot { border-top: 1px solid rgba(246,239,227,.12); padding-top: 1rem; align-items: center; }
 .hglass__coord { text-align: right; }
 
-.hglass__core { position: relative; text-align: center; padding: clamp(1rem, 4vh, 3rem) 0; }
+.hglass__core { position: relative; text-align: left; padding: clamp(1rem, 4vh, 3rem) 0; }
 .hglass__eyebrow {
-  font-size: .56rem; letter-spacing: .42em; text-transform: uppercase;
-  color: var(--acid); margin: 0 0 clamp(.7rem, 2vh, 1.6rem);
+  font-size: clamp(1rem, 2.4vw, 2rem); font-weight: 500;
+  letter-spacing: .06em; text-transform: uppercase;
+  color: var(--text-secondary); margin: 0 0 clamp(.7rem, 2vh, 1.6rem);
 }
 .hglass__rule {
-  width: 1px; height: clamp(20px, 4vh, 44px); margin: 0 auto clamp(.6rem, 2vh, 1.3rem);
+  width: 1px; height: clamp(20px, 4vh, 44px); margin: 0 0 clamp(.6rem, 2vh, 1.3rem);
   background: linear-gradient(to bottom, rgba(198,242,75,.8), transparent);
 }
 .hglass .hero__title {
   position: relative;
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(5.2rem, 20.5vw, 19rem);
-  line-height: .8;
-  letter-spacing: -.055em;
-  text-transform: none;
+  font-weight: 700;
+  font-size: var(--t-mega);
+  line-height: 1.02;
+  letter-spacing: -.03em;
+  text-transform: uppercase;
   margin: 0;
-  color: transparent;
-  -webkit-text-stroke: 1.4px rgba(246,239,227,.88);
-  text-shadow: 0 0 70px rgba(159,232,224,.10);
+  color: var(--text-primary);
+  -webkit-text-stroke: 0;
+  text-shadow: none;
   will-change: transform, opacity, letter-spacing;
 }
 /* each glyph leans toward the pointer; independent translate/scale leave
@@ -352,8 +370,9 @@
 .hglass .hero__title .k {
   translate: var(--kx, 0px) var(--ky, 0px);
   scale: var(--ks, 1);
-  -webkit-text-stroke-color: rgba(246,239,227,calc(.88 + var(--kg, 0) * .12));
-  text-shadow: 0 0 calc(var(--kg, 0) * 36px) rgba(255,246,226,calc(var(--kg, 0) * .52));
+  color: inherit;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
 }
 /* a specular sweep across the wordmark, sliding with the pointer */
 .hglass .hero__title::after {
@@ -375,14 +394,13 @@
   mix-blend-mode: screen;
 }
 /* alternate solid / outline glyphs: a typefoundry sheet, not one font */
-.hglass .hero__title .k:nth-of-type(3n+1) {
-  color: var(--warm, #F6EFE3);
-  -webkit-text-stroke: 0;
-}
+/* no alternating glyph colours on the identity line: one solid voice */
+.hglass .hero__title .k:nth-of-type(3n+1),
 .hglass .hero__title .k:nth-of-type(4n+2) {
-  color: var(--glow, #FFE9C9);
+  color: inherit;
   -webkit-text-stroke: 0;
 }
+.hglass .hero__title::after { display: none; }
 .hglass__suffix {
   font-family: var(--f-mono, monospace); font-size: .12em; letter-spacing: 0;
   -webkit-text-stroke: 0; color: var(--acid); vertical-align: top;
@@ -393,15 +411,15 @@
    letting the glyph sit on the copy. */
 .hglass .hero__title { padding-bottom: .14em; }
 .hglass__role {
-  max-width: 62ch; margin: clamp(1.7rem, 4.6vh, 3rem) auto 0;
-  font-size: clamp(.72rem, 1.05vw, .9rem);
-  line-height: 1.8; letter-spacing: .02em;
-  color: rgba(246,239,227,.72);
+  max-width: 52ch; margin: clamp(1.2rem, 3vh, 2rem) 0 0;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  line-height: 1.65; letter-spacing: 0;
+  color: var(--text-primary);
+  opacity: .72;
 }
 .hglass__role b { color: var(--warm); font-weight: 500; }
-.hglass__acts { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
+.hglass__acts { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin-top: clamp(1.4rem, 3.5vh, 2.2rem); }
 .hglass__acts .btn { backdrop-filter: blur(6px); }
-.hglass__meta { text-align: right; display: flex; flex-direction: column; gap: .45rem; align-items: flex-end; }
 .hglass__morph {
   display: flex; align-items: center; gap: .7rem;
   font-size: .5rem; letter-spacing: .18em; color: var(--text-secondary);
@@ -412,8 +430,9 @@
 /* ---- the thin status strip under the sheet ---- */
 .hfoot {
   position: relative; z-index: 3;
+  grid-column: 1 / -1; grid-row: 2;
   display: flex; justify-content: space-between; align-items: center;
-  gap: 1rem; padding: 0 var(--margin) clamp(1.1rem, 2.6vh, 2rem);
+  gap: 1rem; padding: clamp(1.1rem, 2.6vh, 2rem) 0 0;
   font-size: .5rem; letter-spacing: .2em; color: var(--text-muted);
 }
 .hfoot__stage { color: var(--aqua); }
@@ -423,12 +442,15 @@ html[lang="zh-CN"] .hx-en { display: none !important; }
 html:not([lang="zh-CN"]) .hx-zh { display: none !important; }
 
 @media (max-width: 860px) {
-  .hglass { margin-left: 1rem; margin-right: 1rem; min-height: calc(100svh - 160px); }
-  .hglass .hero__title { font-size: clamp(2.5rem, 6vw, 5rem); -webkit-text-stroke-width: 1px; }
+  .hero { grid-template-columns: 1fr; padding-top: 84px; }
+  .hglass { grid-column: 1; grid-row: 1; margin: 0; min-height: 0; }
+  .hero__mote { grid-column: 1; grid-row: 2; height: 38vh; min-height: 0; opacity: .8; margin-top: clamp(1.6rem, 4vh, 2.4rem); }
+  .hfoot { grid-column: 1; grid-row: 3; }
+  .hglass .hero__title { font-size: clamp(2.5rem, 6vw, 5rem); }
   .hglass__core { padding: 2rem 0; }
-  .hglass__role { font-size: .78rem; max-width: 36ch; }
-  .hglass__meta, .hglass__coord { text-align: left; align-items: flex-start; }
-  .hglass__foot { flex-direction: column; }
+  .hglass__role { font-size: 1rem; max-width: 52ch; }
+  .hglass__coord { text-align: left; }
+  .hglass__foot { flex-direction: column; align-items: flex-start; gap: .4rem; }
   .ld__stage { gap: 1rem; }
   .ld__ring { width: 92px; height: 92px; }
   .ld__num { font-size: clamp(6rem, 30vw, 11rem); }

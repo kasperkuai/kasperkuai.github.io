@@ -684,6 +684,13 @@ body.has-gl .hero__poster, body.has-3d .hero__poster { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .feat__drift, .feat__shine { animation: none; }
 }
+/* while the 3D is live, the photo's Ken Burns drift and the flat light
+   sweep are switched off: the sculpture has its own motion and real
+   flowing highlights, and the CSS transforms would force the canvas
+   layer through the compositor every frame. The photograph keeps
+   both; losing the GL context brings them back automatically. */
+.feat__stage.is-gl .feat__drift { animation: none; }
+.feat__stage.is-gl .feat__shine { animation: none; opacity: 0; }
 .feat__img {
   width: 100%;
   height: clamp(420px, 78vh, 820px);

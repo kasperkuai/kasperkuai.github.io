@@ -61,6 +61,18 @@
    recentre it so the form is never cropped. WebGL resources are
    released on a real pagehide (not a bfcache park), and rendering
    pauses off-screen.
+
+   OPTIMIZATION (2026-12-03 audit) — geometry is already light
+   (~25k verts, ~49k tris; built once, never rebuilt per frame, no
+   per-frame allocations). Fill rate is the cost — transmission
+   renders the scene a second time — so quality adapts through DPR:
+   start at 1.5 on touch devices or few-core machines, step down
+   2 → 1.5 → 1.25 → 1 if sustained FPS drops below 40, never back up.
+   The CSS Ken Burns drift and the flat light sweep are switched off
+   while the 3D is live (they were drawn for the static photo; over
+   live chrome they are redundant motion and a compositing cost every
+   frame) — the photograph keeps them, and losing the GL context
+   brings them back. A lost WebGL context degrades to the photo.
    ========================================================================== */
 (function () {
   'use strict';
@@ -196,9 +208,35 @@
     if (!win.IridescentForm) return; /* geometry module missing: keep the photo */
     var renderer;
     try {
-      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     } catch (e) { return; /* keep the photograph */ }
-    renderer.setPixelRatio(Math.min(win.devicePixelRatio || 1, 2));
+    /* adaptive quality: the sculpture is ~25k verts, so the cost is
+       fill rate — the transmission pass renders the scene a second
+       time. DPR is the lever: start at 1.5 on touch devices or
+       few-core machines, and step down if the frame rate sags. The
+       governor only ever steps down, so it cannot oscillate. */
+    var dprSteps = [2, 1.5, 1.25, 1];
+    var dprIndex = 0;
+    var coarsePointer = win.matchMedia('(pointer: coarse)').matches;
+    var fewCores = (navigator.hardwareConcurrency || 8) <= 4;
+    if (coarsePointer || fewCores) dprIndex = 1;
+    renderer.setPixelRatio(Math.min(win.devicePixelRatio || 1, dprSteps[dprIndex]));
+    /* a lost WebGL context degrades to the photograph instead of a
+       frozen black canvas; three.js restores GPU resources itself,
+       so on restore we just render again and resume. */
+    var contextLost = false;
+    canvas.addEventListener('webglcontextlost', function (e) {
+      e.preventDefault();
+      contextLost = true;
+      if (raf !== null) { win.cancelAnimationFrame(raf); raf = null; }
+      stage.classList.remove('is-gl');
+    });
+    canvas.addEventListener('webglcontextrestored', function () {
+      contextLost = false;
+      renderer.render(scene, camera);
+      stage.classList.add('is-gl');
+      if (visible && !reduced && raf === null) raf = win.requestAnimationFrame(frame);
+    });
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
     renderer.outputEncoding = THREE.sRGBEncoding;
@@ -355,6 +393,11 @@
       pointer.down = false;
       dragTarget.yaw = 0;
       dragTarget.pitch = 0;
+      /* touch and pen leave the screen on release; the mouse may
+         still be hovering, so only non-mouse pointers clear "inside" —
+         otherwise the hover state (and the slowed turntable) would
+         stick after the finger lifts. */
+      if (pointer.type !== 'mouse') pointer.inside = false;
     }
     stage.addEventListener('pointerup', endPointer);
     stage.addEventListener('pointercancel', endPointer);
@@ -379,9 +422,8 @@
       /* interaction: hover test once per frame. The raycast against
          the proxy sphere is the source of truth for "on the sculpture";
          the pointer's screen position alone would also fire over the
-         empty stage. The slow Ken Burns drift on the stage wrapper
-         makes the mapping approximate by a few percent — the generous
-         proxy radius absorbs it. */
+         empty stage. (The Ken Burns drift on the stage wrapper is
+         switched off while the 3D is live, so the mapping is exact.) */
       if (pointer.inside) {
         proxy.position.copy(group.position);
         proxy.updateMatrixWorld();
@@ -390,7 +432,12 @@
       } else {
         pointer.hovering = false;
       }
-      if (pointer.hovering && !pointer.down) {
+      if (pointer.down && pointer.type !== 'mouse') {
+        /* touch drag owns the rotation while the finger is down; the
+           hover tilt would otherwise stack on top of the drag. */
+        tiltTarget.x = 0;
+        tiltTarget.y = 0;
+      } else if (pointer.hovering && !pointer.down) {
         /* mouse over the model: lean toward the cursor. Left and right
            give opposite yaw; the lights and the iridescence follow on
            their own, because the model turns against fixed lights. */
@@ -479,11 +526,28 @@
     var visible = true;
     var raf = null;
 
+    var govFrames = 0, govTime = 0;
+    function govern(dt) {
+      /* adaptive quality: average the frame rate over 90 frames; if
+         it sags below 40 fps, step the pixel ratio down one notch and
+         re-measure. One-way only — stepping back up would oscillate. */
+      govTime += dt; govFrames++;
+      if (govFrames < 90) return;
+      var avgFps = govFrames / govTime;
+      govFrames = 0; govTime = 0;
+      if (avgFps < 40 && dprIndex < dprSteps.length - 1) {
+        dprIndex++;
+        renderer.setPixelRatio(Math.min(win.devicePixelRatio || 1, dprSteps[dprIndex]));
+        resize();
+      }
+    }
+
     function frame() {
       raf = null;
       var dt = Math.min(clock.getDelta(), 0.05);
       animate(dt);
       renderer.render(scene, camera);
+      govern(dt);
       if (!shown) { shown = true; stage.classList.add('is-gl'); }
       if (visible && !reduced) raf = win.requestAnimationFrame(frame);
     }

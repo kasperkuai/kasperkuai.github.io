@@ -1020,6 +1020,27 @@ body[data-page="about"] .body-copy p { font-size: clamp(1rem, 1.05vw, 1.06rem); 
 
 /* the small note that sits at the right edge of every section head */
 body[data-page="about"] .shead__note { font-size: .78rem; line-height: 1.7; }
+
+/* the career-path line is a sentence, not a label: it must stay on one
+   line in both languages. Widen its grid span, drop the uppercase mono
+   tracking (it inflates the English by ~25%), and let the size ride the
+   viewport so it fits instead of wrapping. */
+.shead .shead__note.shead__note--path {
+  grid-column: 7 / 13;
+  max-width: none;
+  white-space: nowrap;
+  text-transform: none;
+  letter-spacing: .02em;
+  font-size: clamp(.72rem, 1.35vw, .875rem);
+}
+@media (max-width: 768px) {
+  .shead .shead__note.shead__note--path {
+    grid-column: 1 / -1;
+    justify-self: start;
+    text-align: left;
+    font-size: clamp(.6rem, 2.9vw, .78rem);
+  }
+}
 body[data-page="about"] .shead__no { font-size: .72rem; }
 body[data-page="about"] .split__cap { font-size: .66rem; letter-spacing: .12em; }
 

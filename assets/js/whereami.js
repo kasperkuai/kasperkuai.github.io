@@ -47,7 +47,10 @@
     { n: 'SHANGHAI', nz: '上海', lon: 121.47, lat: 31.23 },
     { n: 'CHENGDU', nz: '成都', lon: 104.07, lat: 30.67 },
     { n: 'SHENZHEN', nz: '深圳', lon: 114.06, lat: 22.54 },
-    { n: 'HONG KONG, CHINA', nz: '中国香港', lon: 114.17, lat: 22.32 }
+    /* Shenzhen and Hong Kong are 27 km apart and coincide at this scale
+       (~6px): Hong Kong is nudged for legibility, so both nodes stay
+       separately hoverable. Tooltip distances still use true coords. */
+    { n: 'HONG KONG, CHINA', nz: '中国香港', lon: 114.17, lat: 22.32, ox: 18, oy: 12 }
   ];
   CITIES.forEach(function (o) { o.p = proj(o.lon, o.lat); });
 
@@ -101,7 +104,7 @@
     }
   })();
 
-  var w = 0, h = 0, hostH = 0, dpr = 1, mx = 0, my = 0, pxA = 0, pyA = 0, pxB = 0, pyB = 0, cTop = 0;
+  var w = 0, h = 0, hostH = 0, hostW = 0, dpr = 1, mx = 0, my = 0, pxA = 0, pyA = 0, pxB = 0, pyB = 0, cTop = 0, cLeft = 0;
   var hover = -1;   /* index into CITIES, -2 for Wuhan, -1 for none */
   var mX = 0, mY = 0, mType = 'mouse';
   function size() {
@@ -109,12 +112,16 @@
        ~80px, and sizing from the host squashed the projection ~15%
        vertically (circles drew as ellipses). */
     var r = c.getBoundingClientRect();
-    hostH = host.getBoundingClientRect().height;
+    var hr = host.getBoundingClientRect();
+    hostH = hr.height; hostW = hr.width;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = r.width; h = r.height;
     c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cTop = c.offsetTop;
+    /* canvas offset inside the host, for the tooltip (the hit test now
+       reads canvas-relative coords straight from the event). */
+    cTop = r.top - hr.top;
+    cLeft = r.left - hr.left;
   }
   size();
   window.addEventListener('resize', size);
@@ -122,15 +129,18 @@
     var r = host.getBoundingClientRect();
     mx = (e.clientX - r.left) / r.width - .5;
     my = (e.clientY - r.top) / r.height - .5;
-    /* host pixels, for the city hit test (nodes live in the slow
-       parallax layer, so the test adds its offset in frame) */
-    mX = e.clientX - r.left;
-    mY = e.clientY - r.top;
+    /* canvas pixels, for the city hit test: the canvas sits inside the
+       host's .9rem padding, so host-relative coords shifted every hit
+       zone ~14px left of its node — dead-centre hover scored 207/225,
+       and any small offset missed entirely (Beijing kept failing). */
+    var cr = c.getBoundingClientRect();
+    mX = e.clientX - cr.left;
+    mY = e.clientY - cr.top;
     mType = e.pointerType || 'mouse';
   }, { passive: true });
   host.addEventListener('pointerleave', function () { mx = 0; my = 0; hover = -1; });
 
-  function pt(o) { return { x: o.p.x * w, y: o.p.y * h }; }
+  function pt(o) { return { x: o.p.x * w + (o.ox || 0), y: o.p.y * h + (o.oy || 0) }; }
 
   /* quadratic arc control point, lifted above the straight line */
   function ctrl(a, b) {
@@ -206,10 +216,10 @@
     tip.innerHTML = '<b>' + name + '</b><span>' + coord + '</span><span>' + dist + '</span>';
     /* near the node, clamped inside the host */
     var P = hover === -2 ? pt(HERO) : pt(CITIES[hover]);
-    var tx = P.x + pxB + 14, ty = cTop + P.y + pyB - 12;
+    var tx = cLeft + P.x + pxB + 14, ty = cTop + P.y + pyB - 12;
     tip.style.left = '0px'; tip.style.top = '0px';
     var tw = tip.offsetWidth, th = tip.offsetHeight;
-    tx = Math.max(8, Math.min(w - tw - 8, tx));
+    tx = Math.max(8, Math.min(hostW - tw - 8, tx));
     ty = Math.max(8, Math.min(hostH - th - 8, ty));
     tip.style.left = tx + 'px';
     tip.style.top = ty + 'px';
@@ -351,18 +361,19 @@
     g.save();
     g.translate(pxB, pyB);
 
-    /* hover hit test, in this layer's coordinates */
+    /* hover hit test, in this layer's coordinates (mX/mY are already
+       canvas-relative, read off the canvas rect per event) */
     var newHover = -1;
     if (mType === 'mouse' || mType === 'pen') {
       var best = 15 * 15;
       for (var hi = 0; hi < CITIES.length; hi++) {
         var HP = pt(CITIES[hi]);
-        var hdx = (mX - (HP.x + pxB)), hdy = (mY - cTop - (HP.y + pyB));
+        var hdx = (mX - (HP.x + pxB)), hdy = (mY - (HP.y + pyB));
         var hd = hdx * hdx + hdy * hdy;
         if (hd < best) { best = hd; newHover = hi; }
       }
       var HH = pt(HERO);
-      var whx = mX - (HH.x + pxB), why = (mY - cTop) - (HH.y + pyB);
+      var whx = mX - (HH.x + pxB), why = mY - (HH.y + pyB);
       if (whx * whx + why * why < 18 * 18) newHover = -2;
     }
     if (newHover !== hover) { hover = newHover; updateTip(); }

@@ -31,10 +31,9 @@
   });
 
   /* ---- card tilt: rotate the INNER face/media, never the outer card -----
-     .album already owns a rotateY fan transform per nth-child and a hover
-     lift; .pcard owns a hover translateY. Setting transform on the card
-     itself would destroy both, so the tilt goes on .album__face (keeping
-     its translateZ) and .pcard__media. Max ~4deg each axis. */
+     .album owns a hover lift and .pcard a hover translateY; setting
+     transform on the card itself would destroy both, so the tilt goes on
+     .album__face and .pcard__media. Max ~4deg each axis. */
   function bindTilt(card, inner, keepZ) {
     card.addEventListener('mousemove', function (e) {
       var r = card.getBoundingClientRect();

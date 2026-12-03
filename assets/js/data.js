@@ -11,15 +11,15 @@
     },
     hero: {
       pos: '产品设计师 · AI / UI / 交互<br>武汉 30.59°N · 2026',
-      name: '蒯义泉',
-      title: '在复杂中，<br>构建秩序。',
-      role: '产品与界面设计师。专注于 <em>AI</em>、空间界面与人类体验的交叉点。',
-      meta: '[ 定位：产品设计 / 焦点：AI与系统 / 状态：持续探索中 ]',
+      eyebrow: '产品设计师 / 创意技术专家',
+      name: 'KASPER<sup>&reg;</sup>',
+      tagline: '设计下一个<span class="hl">未来。</span>',
+      keys: 'PRODUCT · UI/UX · INTERACTION · GAME · AI',
       morph: '向下滚动，画面会变',
       l1: '产品', l3: '交互', l4: '与游戏',
       sub: '把模型的能力，变成拿起来就会用的界面，和越用越想玩的系统。',
       now: '目前在 · 上海，AI 产品实习',
-      b1: '查看精选作品', b2: '关于我', scroll: '向下',
+      b1: '探索作品', b2: '关于我', scroll: '向下',
       foot1: '向下滚动', foot2: '06 个项目 · 08 个可交互示例 · 01 篇 EI 论文 · 01 篇 SCI 在投'
     },
     sec: {
@@ -264,7 +264,7 @@
       lead: '每一条消息我都会回。一个 brief、一个问题，或者对我某个设计决定的不同意见——都欢迎。',
       mail: 'kasper5201314@gmail.com',
       cv: '下载简历', copy: '复制邮箱',
-      mapK: '全球信号 / 武汉', mapNote: '武汉 · 中国', mapOpen: '[ 展开完整网络 ↗ ]', mapTag: '实时节点，瞥见我的数字足迹。',
+      mapK: '全球信号 / 武汉', mapNote: '武汉 · 中国', mapOpen: '[ 展开完整网络 ]', mapTag: '实时节点，瞥见我的数字足迹。',
       t: '一起做点<br>有意义的事。'
     },
     foot: {

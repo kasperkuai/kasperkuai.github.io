@@ -249,7 +249,10 @@
 }
 /* mote: right 5 columns, behind the copy; the text column bleeds 1 col over
    it for the editorial overlap. The canvases fill this box, not the viewport. */
+/* mote: kept in the DOM so home.js keeps running (loader ring, glass
+   scroll), but hidden — the reference hero is a clean black field. */
 .hero__mote {
+  display: none;
   position: relative;
   grid-column: 8 / 13;
   grid-row: 1;
@@ -318,11 +321,11 @@
    (Keita-style minimal cover; the frosted panel is retired.) ---- */
 .hglass {
   position: relative; z-index: 3;
-  grid-column: 1 / 9;
+  grid-column: 1 / 8;
   grid-row: 1;
   margin: 0;
   min-height: 0;
-  display: flex; flex-direction: column; justify-content: space-between;
+  display: flex; flex-direction: column; justify-content: center;
   padding: clamp(1.3rem, 2.6vw, 2.4rem) clamp(1.3rem, 2.6vw, 2.4rem) clamp(1.3rem, 2.6vw, 2.4rem) 0;
   border: 0;
   border-radius: 0;
@@ -346,16 +349,99 @@
 .hglass__coord { text-align: right; }
 
 .hglass__core { position: relative; text-align: left; padding: clamp(1rem, 4vh, 3rem) 0; }
-/* the name, Keita-style: thin, large, the anchor of the cover.
-   (Was a .78rem eyebrow — "HELLO, I'M KASPER" — now the name itself.) */
+/* eyebrow: mono label with an acid square, per the reference. */
+.hero__eyebrow {
+  display: flex; align-items: center; gap: .7rem;
+  font-size: .72rem; font-weight: 500;
+  letter-spacing: .28em; text-transform: uppercase;
+  color: var(--text-muted); margin: 0 0 clamp(1.1rem, 2.6vh, 1.8rem);
+}
+.hero__eyebrow::before {
+  content: ""; width: 8px; height: 8px; flex: none;
+  background: var(--accent);
+}
+/* the name as the hero itself — giant bold wordmark, per the reference. */
 .hero__name {
   font-family: var(--font-display);
-  font-weight: 300;
-  font-size: clamp(2.6rem, 7.5vw, 6.5rem);
-  line-height: 1;
-  letter-spacing: .03em;
+  font-weight: 700;
+  font-size: clamp(4rem, 10vw, 11rem);
+  line-height: .95;
+  letter-spacing: -.02em;
   color: var(--text-primary);
-  margin: 0 0 clamp(.9rem, 2.2vh, 1.6rem);
+  margin: 0 0 clamp(1rem, 2.4vh, 1.8rem);
+}
+.hero__name sup {
+  font-size: .16em;
+  font-weight: 500;
+  letter-spacing: 0;
+  vertical-align: super;
+  line-height: 0;
+}
+/* tagline: light, with the last word in acid. */
+.hero__tag {
+  font-weight: 300;
+  font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+  line-height: 1.25;
+  letter-spacing: -.01em;
+  color: var(--text-primary);
+  opacity: .92;
+  margin: 0;
+}
+.hero__tag .hl { color: var(--accent); font-weight: 400; }
+/* thin horizontal rule with a tick at the left end. */
+.hero__rule {
+  position: relative;
+  width: 140px; height: 1px;
+  background: rgba(246,239,227,.28);
+  margin: clamp(1.6rem, 3.6vh, 2.4rem) 0 clamp(1.4rem, 3vh, 2rem);
+}
+.hero__rule::before {
+  content: ""; position: absolute; left: 0; top: -5px;
+  width: 1px; height: 11px; background: rgba(246,239,227,.28);
+}
+.hero__keys {
+  font-size: .72rem; font-weight: 500;
+  letter-spacing: .22em;
+  color: var(--text-muted); margin: 0;
+}
+/* the sculpture, right half — the same IRIDESCENT FORM render as the
+   Featured Experiment. Screen blend drops its black studio void. */
+.hero__art {
+  position: relative; z-index: 1;
+  grid-column: 7 / 13;
+  grid-row: 1;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
+  min-height: 420px;
+}
+.hero__art img {
+  position: relative; z-index: 2;
+  width: 100%; height: auto; max-height: 94vh;
+  object-fit: contain;
+  mix-blend-mode: screen;
+}
+.hero__orbit {
+  position: absolute; z-index: 1;
+  width: 88%; aspect-ratio: 2 / 1;
+  border: 1px solid rgba(246,239,227,.16);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-14deg);
+  top: 50%; left: 50%;
+}
+/* plain-text secondary button, per the reference. */
+.btn--text {
+  border-color: transparent;
+  background: transparent;
+  padding-inline: .4rem;
+}
+.btn--text::after { display: none; }
+.btn--text:hover { color: var(--accent); background: transparent; border-color: transparent; }
+/* availability dot after Contact in the nav, per the reference. */
+.nav__cta::after {
+  content: ""; display: inline-block;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent);
+  margin-left: .5rem; vertical-align: middle;
 }
 .hglass__rule {
   width: 1px; height: clamp(20px, 4vh, 44px); margin: 0 0 clamp(.6rem, 2vh, 1.3rem);
@@ -465,7 +551,9 @@ html:not([lang="zh-CN"]) .hx-zh { display: none !important; }
   .hero__mote { grid-column: 1; grid-row: 2; height: 38vh; min-height: 0; opacity: .8; margin-top: clamp(1.6rem, 4vh, 2.4rem); }
   .hfoot { grid-column: 1; grid-row: 3; }
   .hglass .hero__title { font-size: clamp(1.9rem, 8.5vw, 2.7rem); }
-  .hero__name { font-size: clamp(2rem, 11vw, 3.2rem); }
+  .hero__name { font-size: clamp(3rem, 16vw, 4.6rem); }
+  .hero__art { grid-column: 1; grid-row: 2; min-height: 0; margin-top: clamp(1.6rem, 4vh, 2.4rem); }
+  .hero__art img { max-height: 42vh; }
   .hglass__core { padding: 2rem 0; }
   .hglass__role { font-size: 1rem; max-width: 52ch; }
   .hglass__coord { text-align: left; }

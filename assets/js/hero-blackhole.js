@@ -29,6 +29,24 @@
      scroll); a smooth-scroll fallback covers the case where that handler
      is absent. Upward input is never blocked — the page moves and the
      hole closes as the hero returns.
+   - v7.1 scroll gating: while the hero is in view the page is LOCKED
+     (body.hero-lock: overflow hidden + Lenis stopped, a separate class
+     from the loader/menu .is-lock) — wheel, trackpad, touch, scrollbar
+     drag and keyboard alike cannot scroll past the hero, so the fall is
+     the ONLY way down. A scroll-position guard is the backstop: if the
+     page ever leaves the hero zone without the fall having played, the
+     fall is driven (down) or the lock re-engages (up). Touch decides on
+     the first few px of movement (iOS starts native scrolling before a
+     24px threshold), and the prompt sits in the wordmark flow so it can
+     never cover the slogan.
+   - The return from #works is the visible mirror of the fall, never a
+     hard cut or a waterfall scroll: an up-gesture at the works boundary
+     blacks the screen out under a veil, jumps to the top invisibly,
+     then climbs out of the hole (fall 1 -> 0, ~1.0s easeInOutCubic) as
+     the veil lifts in step — the hole visibly shrinks from full-screen
+     black, the disk arcs reappear, the wordmark stretches back in with
+     the blur lifting. Mid-fall up-gestures retarget the tween; up-
+     gestures mid-glide cancel the glide and play the same reverse.
    - Scrolling back up climbs back out of the hole symmetrically (same
      easing, same duration family) as the hero returns; a fall in progress
      retargets instead of snapping, so the gesture can be reversed mid-flight.
@@ -72,6 +90,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
   var audioBtn = doc.querySelector('[data-hero-audio]');
   var audioLabel = doc.querySelector('[data-hero-audio-label]');
   var works = doc.getElementById('works');
+  var veil = doc.querySelector('[data-hero-veil]');
   if (!canvas || !hero || !pin || !works) return;
 
   var reduced = win.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -566,8 +585,86 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
   var OPEN_MS = 1200, CLOSE_MS = 1000;
   var bhTime = 0;
 
+  /* ---- hero scroll lock + reverse veil ----
+     hero-lock (own class, NOT the loader/menu .is-lock — those toggle it
+     themselves) freezes the page by CSS overflow hidden and stops Lenis
+     (directly via window.__lenis and via atmosphere.js's MutationObserver
+     backstop). While it is on, no input can scroll the page at all, so
+     the fall is the only way down from the hero. The veil is the
+     blackout the return hides under: works -> black -> (invisible jump
+     to the top) -> climb out of the hole as the veil lifts in step. */
+  var reverseActive = false, reverseTimer = 0, veilValue = 0;
+  var VEIL_IN_MS = 300, VEIL_JUMP_DELAY = 330;
+  function lenis() { return win.__lenis || null; }
+  function heroLockOn() {
+    doc.body.classList.add('hero-lock');
+    var L = lenis();
+    if (L && L.stop) { try { L.stop(); } catch (e) {} }
+  }
+  function heroLockOff() {
+    doc.body.classList.remove('hero-lock');
+    var L = lenis();
+    if (L && L.start && !doc.body.classList.contains('is-lock')) { try { L.start(); } catch (e) {} }
+  }
+  function setVeil(v, ms, ease) {
+    if (!veil) return;
+    veil.style.transition = 'opacity ' + (ms || 300) + 'ms ' + (ease || 'ease');
+    veil.style.opacity = String(clamp01(v));
+    veilValue = clamp01(v);
+  }
+  /* jump to the top under the veil. The lock comes off for one synchronous
+     block so the jump can move, then goes straight back on; Lenis's own
+     immediate scrollTo keeps it in sync (plain scrollTo if Lenis is absent). */
+  function jumpToTop() {
+    var L = lenis();
+    heroLockOff();
+    try {
+      if (L && L.scrollTo) L.scrollTo(0, { immediate: true, force: true });
+      else win.scrollTo(0, 0);
+    } catch (e) { win.scrollTo(0, 0); }
+    lastY = 0;
+    heroLockOn();
+  }
+  /* the reverse: works -> black (veil) -> jump to the top (invisible) ->
+     climb out of the hole as the veil lifts in step with the fall.
+     Mid-fall up-gestures retarget the tween instead (no veil, no jump —
+     the hero is already on screen). Returns false when there is nothing
+     to reverse (already at the hero, or one already running). */
+  function startReverse() {
+    if (reduced || reverseActive) return false;
+    if (tweening && fallTo === 1) { cancelSettle(); startFall(0, CLOSE_MS); return true; }
+    if (fall < 0.001 && !settling) return false;
+    if (!veil) { cancelSettle(); startFall(0, CLOSE_MS); return true; } /* degraded: no veil, climb only */
+    cancelSettle();
+    reverseActive = true;
+    heroLockOn();
+    start(); /* the loop may be paused (hero offscreen) — it drives the climb */
+    setVeil(1, VEIL_IN_MS);
+    reverseTimer = win.setTimeout(function () {
+      reverseTimer = 0;
+      jumpToTop();
+      setVeil(0, CLOSE_MS, 'cubic-bezier(.65, 0, .35, 1)'); /* lifts in step with the climb */
+      startFall(0, CLOSE_MS);
+    }, VEIL_JUMP_DELAY);
+    return true;
+  }
+  function abortReverse() {
+    if (!reverseActive) return;
+    if (reverseTimer) { win.clearTimeout(reverseTimer); reverseTimer = 0; }
+    reverseActive = false;
+    setVeil(0, 300);
+    heroLockOff(); /* back at works, free to scroll */
+  }
+  function tryReverse() {
+    if (settling || reduced || !loaderDone || reverseActive) return false;
+    if (fall < 0.999 || fallTo !== 1) return false; /* the fall never played — nothing to climb out of */
+    if ((win.scrollY || 0) > worksTop + 4) return false; /* deeper in the page — scroll up normally first */
+    return startReverse();
+  }
+
   function startFall(to, ms) {
     fallFrom = fall; fallTo = to; fallStart = performance.now(); fallDur = ms; tweening = true;
+    if (to === 1) heroLockOn(); /* the page holds still while the fall plays */
     if (scrollPrompt) {
       if (to === 1) scrollPrompt.classList.add('is-gone');
       else scrollPrompt.classList.remove('is-gone');
@@ -583,6 +680,8 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     settling = true;
     measureWorks();
     works.classList.remove('split-in'); void works.offsetWidth; works.classList.add('split-in');
+    if (reverseActive) { setVeil(0, 500); reverseActive = false; } /* a reverse climb retargeted back into a fall — clear its veil over the glide */
+    heroLockOff(); /* release the page so the glide can scroll */
     if (gotoLink) gotoLink.click();
     win.setTimeout(function () {
       if ((win.scrollY || 0) < 4) works.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -639,30 +738,67 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
   function onWheel(e) {
     if (reduced) return;
     var dy = e.deltaY || 0;
-    if (!dy || settling) return;
+    if (!dy) return;
+    if (reverseActive) { /* a reverse is playing — down aborts it mid-veil, or retargets the climb back into a fall */
+      if (dy > 0) {
+        if (reverseTimer) { e.preventDefault(); e.stopPropagation(); abortReverse(); }
+        else if (tryFall()) { e.preventDefault(); e.stopPropagation(); }
+      }
+      return;
+    }
+    if (settling) {
+      if (dy < 0) { e.preventDefault(); e.stopPropagation(); cancelSettle(); startReverse(); }
+      return; /* dy > 0 mid-glide: let Lenis carry on down */
+    }
     if (dy > 0) {
       if (tryFall()) { e.preventDefault(); e.stopPropagation(); }
       else if (tweening && fallTo === 1) { e.preventDefault(); e.stopPropagation(); }
-    } else if (tweening && fallTo === 1) {
-      startFall(0, CLOSE_MS); /* changed mind mid-fall — climb back out */
+    } else {
+      if (tweening && fallTo === 1) { startFall(0, CLOSE_MS); } /* changed mind mid-fall — climb back out */
+      else if (tryReverse()) { e.preventDefault(); e.stopPropagation(); }
     }
   }
   win.addEventListener('wheel', onWheel, { capture: true, passive: false });
 
-  var touchStartY = 0, touchActive = false;
+  var touchStartY = 0, touchActive = false, touchDecided = false;
   function onTouchStart(e) {
     if (reduced) return;
     var t = e.touches && e.touches[0];
-    if (t) { touchStartY = t.clientY; touchActive = true; }
+    if (t) { touchStartY = t.clientY; touchActive = true; touchDecided = false; }
   }
   function onTouchMove(e) {
     if (reduced || !touchActive) return;
     var t = e.touches && e.touches[0];
     if (!t) return;
-    if (settling) return;
-    if (tweening && fallTo === 1) { e.preventDefault(); e.stopPropagation(); return; }
-    var up = touchStartY - t.clientY; /* > 0 = swiped up = scrolling down */
-    if (up > 24 && tryFall()) { e.preventDefault(); e.stopPropagation(); touchActive = false; }
+    /* Decide on the first few px of movement: iOS starts native scrolling
+       well before a 24px threshold, so waiting that long lets the page
+       waterfall before the handler can intervene. */
+    var dy = t.clientY - touchStartY; /* > 0 = finger moved down = scroll-up intent */
+    if (tweening && fallTo === 1) { e.preventDefault(); e.stopPropagation(); return; } /* hold the page while the fall plays */
+    if (reverseActive) {
+      if (dy < -5) {
+        if (reverseTimer) { e.preventDefault(); e.stopPropagation(); abortReverse(); touchActive = false; }
+        else if (tryFall()) { e.preventDefault(); e.stopPropagation(); touchActive = false; }
+      }
+      return;
+    }
+    if (settling) {
+      if (!touchDecided && Math.abs(dy) >= 5) {
+        touchDecided = true;
+        if (dy > 0) { e.preventDefault(); e.stopPropagation(); cancelSettle(); startReverse(); touchActive = false; }
+      }
+      return;
+    }
+    if (!touchDecided && Math.abs(dy) >= 5) {
+      touchDecided = true;
+      if (dy < 0) { /* swipe up = scroll down */
+        if (tryFall()) { e.preventDefault(); e.stopPropagation(); touchActive = false; }
+      } else { /* swipe down = scroll up */
+        if (tryReverse()) { e.preventDefault(); e.stopPropagation(); touchActive = false; }
+      }
+    } else if (touchDecided && (tweening || reverseActive)) {
+      e.preventDefault(); e.stopPropagation();
+    }
   }
   function onTouchEnd() { touchActive = false; }
   win.addEventListener('touchstart', onTouchStart, { capture: true, passive: true });
@@ -671,13 +807,35 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
   win.addEventListener('touchcancel', onTouchEnd, { capture: true, passive: true });
 
   function onKey(e) {
-    if (reduced || settling) return;
+    if (reduced) return;
     var k = e.key;
-    if (k !== 'ArrowDown' && k !== 'PageDown' && k !== ' ' && k !== 'Spacebar') return;
+    var down = (k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Spacebar');
+    var up = (k === 'ArrowUp' || k === 'PageUp' || k === 'Home');
+    if (!down && !up) return;
     var tgt = e.target;
-    if (tgt && tgt !== doc.body && !hero.contains(tgt)) return; /* a focused control keeps its keys */
-    if (tryFall()) { e.preventDefault(); e.stopPropagation(); }
-    else if (tweening && fallTo === 1) { e.preventDefault(); e.stopPropagation(); }
+    if (tgt && tgt !== doc.body) {
+      if (tgt === scrollPrompt) return; /* the prompt has its own key handler */
+      if (!hero.contains(tgt)) return; /* a focused control outside the hero keeps its keys */
+      if (tgt.closest && tgt.closest('button, a, input, select, textarea')) return; /* a focused control inside the hero (e.g. the audio toggle) keeps its keys */
+    }
+    if (reverseActive) {
+      if (down) {
+        if (reverseTimer) { e.preventDefault(); e.stopPropagation(); abortReverse(); }
+        else if (tryFall()) { e.preventDefault(); e.stopPropagation(); }
+      }
+      return;
+    }
+    if (settling) {
+      if (up) { e.preventDefault(); e.stopPropagation(); cancelSettle(); startReverse(); }
+      return;
+    }
+    if (down) {
+      if (tryFall()) { e.preventDefault(); e.stopPropagation(); }
+      else if (tweening && fallTo === 1) { e.preventDefault(); e.stopPropagation(); }
+    } else if (up) {
+      if (tweening && fallTo === 1) { startFall(0, CLOSE_MS); } /* changed mind mid-fall */
+      else if (tryReverse()) { e.preventDefault(); e.stopPropagation(); }
+    }
   }
   win.addEventListener('keydown', onKey, { capture: true });
 
@@ -696,25 +854,58 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     });
   }
 
-  /* ---- scroll: direction, arrival, and the symmetric climb back ----
-     Scrolling back up climbs out of the hole with the same easing as the
-     fall, as the hero returns into view. A mid-glide change of mind
-     (scrolling up during the settle) cancels the settle and climbs out. */
+  /* nav anchors while locked: #works plays the fall (the only way down);
+     any other in-page anchor is a deliberate jump — unlock and let the
+     site's own anchor glide run. (The hidden goto anchor's own
+     programmatic click is excluded: settling is true while it fires.) */
+  doc.addEventListener('click', function (e) {
+    if (reduced || settling || reverseActive || tweening) return;
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a || a === gotoLink) return;
+    var href = a.getAttribute('href');
+    if (!href || href === '#') return;
+    if (href === '#top') { /* returning home from below: climb out of the hole, never a plain jump */
+      if (fall > 0.999) { e.preventDefault(); e.stopPropagation(); startReverse(); }
+      return; /* the fall never played — plain jump; the guard re-locks at the top */
+    }
+    if (fall > 0.001 || (win.scrollY || 0) > 2) return; /* not at the hero — normal navigation */
+    if (href === '#works') {
+      e.preventDefault(); e.stopPropagation();
+      tryFall();
+    } else {
+      heroLockOff(); /* deliberate jump elsewhere — release the lock and let it glide */
+    }
+  }, { capture: true });
+
+  /* ---- scroll: direction, arrival, the symmetric climb back, and the
+     position guard ----
+     The guard is the backstop behind the lock: the page must never rest
+     between the hero and works, and must never leave the hero without
+     the fall having played. Scrollbar drags and keys the capture
+     handlers cannot see are the only way in — the guard catches them. */
   function onScroll() {
     var y = win.scrollY || 0;
     var dir = y > lastY + 0.5 ? 1 : (y < lastY - 0.5 ? -1 : 0);
     lastY = y;
     if (reduced) return;
     if (settling) {
-      if (dir < 0) { cancelSettle(); startFall(0, CLOSE_MS); }
+      if (dir < 0) { cancelSettle(); startReverse(); }
       else if (y >= worksTop - 24) {
         settling = false;
         if (settleTimer) { win.clearTimeout(settleTimer); settleTimer = 0; }
       }
       return;
     }
-    if (dir < 0 && y < win.innerHeight && fallTo !== 0 && fall > 0.001) {
-      startFall(0, CLOSE_MS);
+    if (tweening || reverseActive) return; /* an animation owns the scroll position right now */
+    if (fall < 0.001) {
+      if (y > 2 && y < worksTop - 2) {
+        if (dir > 0 && loaderDone && !pageLocked()) { heroLockOn(); startFall(1, OPEN_MS); } /* slipped past the hero without falling — drive the fall */
+        /* dir < 0: heading back up to the hero — let it pass; the lock re-engages at the top */
+      } else if (y <= 2) { heroLockOn(); } /* back at the top — re-engage the lock */
+      return;
+    }
+    if (fall > 0.999 && dir < 0 && y <= worksTop + 2) {
+      startReverse(); /* scrolling up past the works boundary — climb out of the hole */
     }
   }
   win.addEventListener('scroll', onScroll, { passive: true });
@@ -737,6 +928,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
       if (p >= 1) {
         tweening = false; fall = fallTo;
         if (fallTo === 1) onFallDone();
+        else if (reverseActive) reverseActive = false; /* a reverse climb finished — the hero is locked again */
       }
     }
     if (Math.abs(fall - lastFall) >= 0.0005 || Math.abs(introE - lastIntro) >= 0.001) {
@@ -780,6 +972,11 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
   size();
   measureWorks();
+  /* the hero owns the scroll while it is in view: lock it until the fall
+     plays (unless the page loaded below the hero, or reduced motion /
+     WebGL failure left scrolling plain — those paths never lock). The
+     guard in onScroll re-engages the lock if the user returns to the top. */
+  if (!reduced && nearTop()) heroLockOn();
   if (reduced) {
     introE = 1;
     applyVisual(); updateClock();

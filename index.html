@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="assets/css/atelier.css?v=4">
 <link rel="stylesheet" href="assets/css/atmosphere.css?v=4">
 <link rel="stylesheet" href="assets/css/interact.css">
-<link rel="stylesheet" href="assets/css/home.css?v=11">
+<link rel="stylesheet" href="assets/css/home.css?v=12">
 <link rel="stylesheet" href="assets/css/albums.css?v=1">
 <link rel="stylesheet" href="assets/css/kinetic.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -257,8 +257,8 @@
       <span class="hero__name hero__name--kuai">KUAI</span>
       <span class="hero__badge" data-t="hero.badge">Product &amp; UI Designer</span>
       <span class="hero__slogan" data-t="hero.slogan">Crafting order within complexity.</span>
+      <p class="hero__scroll mono" data-hero-scroll tabindex="0" role="button"><span data-t="hero.scroll">SCROLL TO FALL INTO THE VOID ↓</span></p>
     </div>
-    <p class="hero__scroll mono" data-hero-scroll tabindex="0" role="button"><span data-t="hero.scroll">SCROLL TO FALL INTO THE VOID ↓</span></p>
     <div class="hero__hud mono" data-hero-hud>
       <span class="hero__hud-l">
         <span class="hero__hud-copy">© 2026 KASPER KUAI — UI/UX · GAME INTERACTION · AI PRODUCT</span>
@@ -553,6 +553,10 @@
   </div>
 </footer>
 
+<!-- reverse veil: the blackout the climb-out hides under, so the return
+     from #works is never a visible jump or a waterfall scroll. -->
+<div class="hero__veil" data-hero-veil aria-hidden="true"></div>
+
 <script async src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script async src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script defer src="assets/js/data.js?v=19"></script>
@@ -565,7 +569,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script defer src="assets/js/iridescent-form.js?v=1"></script>
 <script defer src="assets/js/feat3d.js?v=9"></script>
-<script type="module" src="assets/js/hero-blackhole.js?v=1"></script>
+<script type="module" src="assets/js/hero-blackhole.js?v=2"></script>
 <script defer src="assets/js/albums.js"></script>
 </body>
 </html>

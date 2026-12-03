@@ -202,9 +202,11 @@
      the CDN is unreachable. Native touch scrolling is untouched
      (smoothTouch stays off), and reduced-motion gets no smoothing at all. */
   var lenis = null;
+  win.__lenis = null; /* exposed for the hero module: it needs stop()/scrollTo()
+     to freeze a mid-flight glide and to jump under the reverse veil */
   function syncLenisLock() {
     if (!lenis) return;
-    if (body.classList.contains('is-lock')) lenis.stop();
+    if (body.classList.contains('is-lock') || body.classList.contains('hero-lock')) lenis.stop();
     else lenis.start();
   }
   function initLenis() {
@@ -217,6 +219,7 @@
         touch: false,
         syncTouch: false
       });
+      win.__lenis = lenis;
       /* keep GSAP ScrollTrigger in step with the smoothed scroll */
       if (win.gsap && win.ScrollTrigger) lenis.on('scroll', win.ScrollTrigger.update);
       lenis.on('scroll', function (e) { paint(e.scroll); updateZone(); });

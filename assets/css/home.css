@@ -305,7 +305,10 @@
   display: flex; flex-direction: column;
   align-items: center; justify-content: flex-end;
   text-align: center;
-  padding-bottom: 12.5vh;
+  /* the floor (76px) keeps the whole stack — prompt included — clear of
+     the HUD row at short viewports; the prompt is in this flow now, so
+     the slogan and the prompt can never overlap at any width. */
+  padding-bottom: max(12.5vh, 76px);
   pointer-events: none;
   will-change: transform, filter, opacity;
 }
@@ -441,15 +444,14 @@ html[lang="zh-CN"] .hero__slogan {
   animation: heroAudioPulse 2s ease-in-out infinite;
 }
 @keyframes heroAudioPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(2.2); } }
-/* scroll prompt — the fall's affordance. Clickable (and keyboard
-   accessible); it fades out as the fall starts. Dark pill so it reads
-   over any frame. */
+/* scroll prompt — the fall's affordance. It lives IN the wordmark flow
+   now (last child of .hero__word, below the slogan with a clear gap),
+   never absolutely positioned over the text: stacking makes the
+   prompt/slogan overlap structurally impossible in either language at
+   any width. Clickable (and keyboard accessible); it fades out as the
+   fall starts. Dark pill so it reads over any frame. */
 .hero__scroll {
-  position: absolute;
-  left: 50%; bottom: 76px;
-  transform: translateX(-50%);
-  z-index: 10;
-  margin: 0;
+  margin: clamp(1rem, 2.4vh, 1.5rem) 0 0;
   font-family: var(--hero-mono);
   font-size: 10px;
   letter-spacing: .24em;
@@ -467,6 +469,27 @@ html[lang="zh-CN"] .hero__slogan {
 }
 .hero__scroll.is-gone { animation: none; opacity: 0; }
 @keyframes heroScrollPulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+/* reverse veil: a full-screen blackout the climb-out hides under. The
+   return from #works goes black first, then the page jumps to the top
+   under the veil, then the hole climbs out as the veil lifts — so the
+   return is never a visible jump or a waterfall scroll. The JS drives
+   its opacity (with a CSS transition); it never intercepts input. */
+.hero__veil {
+  position: fixed; inset: 0;
+  z-index: 200;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+/* hero scroll lock: while the hero is in view the page cannot scroll by
+   any input — wheel, trackpad, touch, scrollbar drag, keyboard — so the
+   fall is the only way down. A separate class from the loader/menu
+   .is-lock (which those toggle themselves). scrollbar-gutter keeps the
+   layout from shifting when the scrollbar appears/disappears. */
+html { scrollbar-gutter: stable; }
+html.hero-lock, html.hero-lock body { overflow: hidden; }
+body.hero-lock { overscroll-behavior: none; }
+html.hero-lock .hero__pin { touch-action: none; }
 /* availability dot after Contact in the nav (kept from v5). */
 .nav__cta::after {
   content: ""; display: inline-block;
@@ -477,7 +500,11 @@ html[lang="zh-CN"] .hero__slogan {
 /* the works section emerges as the fall settles: a gentle fade + rise +
    scale (1.2s, matching the glide to #works). The class is added by
    hero-blackhole.js when the glide starts; without JS the section is in
-   its normal state, and the flowing-water background shows through it. */
+   its normal state, and the flowing-water background shows through it.
+   The top padding is trimmed from the .sec default (160px at desktop):
+   after the fall's blackout that much void read as a dead black band
+   above the title. */
+#works { padding-top: clamp(40px, 5vw, 88px); }
 #works.split-in { animation: worksEmerge 1.2s cubic-bezier(.22, 1, .36, 1) both; }
 @keyframes worksEmerge {
   from { opacity: 0; transform: translateY(18px) scale(.992); }
@@ -486,9 +513,8 @@ html[lang="zh-CN"] .hero__slogan {
 
 @media (max-width: 860px) {
   .hero__hud-copy, .hero__hud-clock { display: none; }
-  .hero__scroll { bottom: 92px; font-size: 10px; }
   .hero__badge { letter-spacing: .22em; }
-  .hero__word { padding-bottom: 15vh; }
+  .hero__word { padding-bottom: max(15vh, 76px); }
 }
 @media (max-width: 640px) {
   .hero__hudtop-r { display: none; }

@@ -9,29 +9,21 @@
 
 
 :root {
-  /* a serif that behaves like a signature: high contrast, tight italic */
-  /* Latin display: a high-contrast Didone. Chinese display: ZCOOL XiaoWei, a
-     light song face with real character — it was chosen after measuring that
-     the previous webfont (lxgw-wenkai) was silently falling back to a hei face
-     on Windows, which is why the Chinese headlines looked like default UI text. */
-  /* Latin: Cormorant Garamond is a high-contrast old-style with a long,
-     flowing italic. Chinese: Zhi Mang Xing is a running-script face with real
-     brush entry strokes — chosen after a five-way rendered comparison because
-     it reads as designed rather than as a default system font. */
-  --f-disp: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
-  /* Chinese accents use the same song face at a heavier weight — a proper,
-     professional family rather than a handwriting imitation */
-  --f-hand: "Noto Serif SC", "Songti SC", "SimSun", serif;
-  --f-body: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
-  --f-zh-display: "Noto Serif SC", "Songti SC", "SimSun", serif;
-  --f-zh-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-  /* a type specimen, not one face: each display headline picks a different
-     cut so the page never settles into a single uniform voice */
-  --f-didone: "Bodoni Moda", "Didot", Georgia, serif;
-  --f-trans: "Playfair Display", Georgia, serif;
-  --f-grot: "Space Grotesk", "Inter", sans-serif;
-  --f-thin: "Italiana", "Cormorant Garamond", serif;
-  --f-swash: "Cormorant Garamond", Georgia, serif;
+  /* 2026-12-03: two-family system. Every former display face (Cormorant,
+     Bodoni, Playfair, Italiana, Zhi Mang Xing, ZCOOL XiaoWei, Noto Serif SC)
+     now resolves to Space Grotesk / Inter with Noto Sans SC fallback.
+     Hierarchy comes from size / weight / tracking / colour, never from a
+     font-family switch. */
+  --f-disp: var(--font-display);
+  --f-hand: var(--font-display);
+  --f-body: var(--font-body);
+  --f-zh-display: var(--font-display);
+  --f-zh-sans: var(--font-body);
+  --f-didone: var(--font-display);
+  --f-trans: var(--font-display);
+  --f-grot: var(--font-display);
+  --f-thin: var(--font-display);
+  --f-swash: var(--font-display);
 
   --warm: #F6EFE3;
   --glow: #FFE9C9;
@@ -605,7 +597,7 @@ body.has-gl .hero__poster { opacity: 1; }
 .mo__cell {
   display: flex; justify-content: space-between; gap: .35rem;
   padding: .06rem .3rem; border-left: 1px solid transparent;
-  color: rgba(246,239,227,.32); transition: color .22s, background .22s, border-color .22s;
+  color: var(--text-muted); transition: color .22s, background .22s, border-color .22s;
 }
 .mo__cell b { font-weight: 500; color: rgba(246,239,227,.66); }
 .mo__cell i { font-style: normal; letter-spacing: .06em; }
@@ -739,7 +731,7 @@ body.has-gl .hero__poster { opacity: 1; }
   mask-image: radial-gradient(circle 74px at var(--x,50%) var(--y,50%), #000 0 62%, transparent 72%);
 }
 /* experiment hints read as instructions, not as hover-only secrets */
-.exp__hint { opacity: .66; color: rgba(246,239,227,.46); font-size: .52rem; letter-spacing: .12em; }
+.exp__hint { color: var(--text-muted); font-size: .52rem; letter-spacing: .12em; }
 .exp:hover .exp__hint, .exp.is-live .exp__hint { opacity: 1; color: var(--glow); }
 .wv span { transition: color .25s linear; }
 
@@ -1083,7 +1075,7 @@ body[data-page="about"] .step:last-child { border-bottom: 0; }
 .pnext__cat {
   grid-area: cat; align-self: end; text-align: right; max-width: 26ch;
   font-size: .54rem; line-height: 1.8; letter-spacing: .14em;
-  color: rgba(246,239,227,.48); opacity: 0; transform: translateX(16px);
+  color: var(--text-muted); opacity: 0; transform: translateX(16px);
   transition: opacity .7s .62s var(--ease), transform .7s .62s var(--ease);
 }
 .pnext__arrow {

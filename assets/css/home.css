@@ -98,13 +98,13 @@
 }
 .ld__top {
   display: flex; justify-content: space-between; align-items: baseline;
-  font-size: .5rem; letter-spacing: .2em; color: rgba(246,239,227,.42);
+  font-size: .5rem; letter-spacing: .2em; color: var(--text-muted);
   border-bottom: 1px solid rgba(246,239,227,.12);
   padding-bottom: .85rem; margin-bottom: clamp(1.4rem, 4vh, 3rem);
 }
 .loader .ld__mark {
   justify-content: flex-start;
-  font-family: var(--f-didone, "Bodoni Moda", Georgia, serif);
+  font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(1.05rem, 2.1vw, 1.7rem);
   letter-spacing: .42em;
@@ -122,7 +122,7 @@
   margin: clamp(.6rem, 2vh, 1.6rem) 0 clamp(1.4rem, 3.4vh, 2.6rem);
 }
 .ld__num {
-  font-family: var(--f-didone, "Bodoni Moda", Georgia, serif);
+  font-family: var(--font-display);
   font-size: clamp(8rem, 26vw, 22rem);
   line-height: .78;
   letter-spacing: -.055em;
@@ -318,7 +318,7 @@
 .hglass__top, .hglass__foot {
   position: relative; display: flex; justify-content: space-between;
   align-items: baseline; gap: 1rem; flex-wrap: wrap;
-  font-size: .5rem; letter-spacing: .2em; color: rgba(246,239,227,.52);
+  font-size: .5rem; letter-spacing: .2em; color: var(--text-secondary);
 }
 .hglass__top { border-bottom: 1px solid rgba(246,239,227,.12); padding-bottom: .9rem; }
 .hglass__foot { border-top: 1px solid rgba(246,239,227,.12); padding-top: 1rem; align-items: center; }
@@ -335,7 +335,7 @@
 }
 .hglass .hero__title {
   position: relative;
-  font-family: var(--f-didone, "Bodoni Moda", Georgia, serif);
+  font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(5.2rem, 20.5vw, 19rem);
   line-height: .8;
@@ -404,7 +404,7 @@
 .hglass__meta { text-align: right; display: flex; flex-direction: column; gap: .45rem; align-items: flex-end; }
 .hglass__morph {
   display: flex; align-items: center; gap: .7rem;
-  font-size: .5rem; letter-spacing: .18em; color: rgba(246,239,227,.55);
+  font-size: .5rem; letter-spacing: .18em; color: var(--text-secondary);
 }
 .hglass__track { width: clamp(60px, 9vw, 130px); height: 1px; background: rgba(246,239,227,.18); position: relative; }
 .hglass__track i { position: absolute; inset: 0 auto 0 0; width: 0%; background: var(--acid); box-shadow: 0 0 10px rgba(198,242,75,.7); }
@@ -414,7 +414,7 @@
   position: relative; z-index: 3;
   display: flex; justify-content: space-between; align-items: center;
   gap: 1rem; padding: 0 var(--margin) clamp(1.1rem, 2.6vh, 2rem);
-  font-size: .5rem; letter-spacing: .2em; color: rgba(246,239,227,.42);
+  font-size: .5rem; letter-spacing: .2em; color: var(--text-muted);
 }
 .hfoot__stage { color: var(--aqua); }
 
@@ -424,7 +424,7 @@ html:not([lang="zh-CN"]) .hx-zh { display: none !important; }
 
 @media (max-width: 860px) {
   .hglass { margin-left: 1rem; margin-right: 1rem; min-height: calc(100svh - 160px); }
-  .hglass .hero__title { font-size: clamp(4.4rem, 23vw, 9rem); -webkit-text-stroke-width: 1px; }
+  .hglass .hero__title { font-size: clamp(2.5rem, 6vw, 5rem); -webkit-text-stroke-width: 1px; }
   .hglass__core { padding: 2rem 0; }
   .hglass__role { font-size: .78rem; max-width: 36ch; }
   .hglass__meta, .hglass__coord { text-align: left; align-items: flex-start; }

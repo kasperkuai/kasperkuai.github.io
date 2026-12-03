@@ -196,7 +196,7 @@
 .mx-seg button {
   position: relative; z-index: 1; border: 0; background: transparent; cursor: pointer;
   font-family: var(--f-mono); font-size: .5rem; letter-spacing: .06em;
-  color: rgba(246,239,227,.45); padding: .34rem .5rem; border-radius: 6px;
+  color: var(--text-muted); padding: .34rem .5rem; border-radius: 6px;
   transition: color .3s;
 }
 .mx-seg button.is-on { color: var(--ink); }
@@ -475,7 +475,7 @@
 .mx-acc__h i { width: 7px; height: 7px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .3s; }
 .mx-acc.is-on .mx-acc__h i { transform: rotate(-135deg) translateY(-2px); }
 .mx-acc__b { overflow: hidden; height: 0; transition: height .35s var(--ease-io, cubic-bezier(.22,1,.36,1)); }
-.mx-acc__b p { margin: .34rem 0 0; font-size: .44rem; line-height: 1.6; color: rgba(246,239,227,.45); font-family: var(--f-mono); }
+.mx-acc__b p { margin: .34rem 0 0; font-size: .44rem; line-height: 1.6; color: var(--text-muted); font-family: var(--f-mono); }
 
 /* 22 · number ticker */
 .mx-tick { display: grid; place-items: center; gap: .3rem; }

@@ -263,7 +263,7 @@
       lead: '每一条消息我都会回。一个 brief、一个问题，或者对我某个设计决定的反对意见——都欢迎。',
       mail: 'kasper5201314@gmail.com',
       cv: '下载简历', copy: '复制邮箱',
-      mapK: '定位 / 武汉', mapNote: '武汉 · 中国', mapOpen: '打开完整地图 ↗',
+      mapK: '全球信号 / 武汉', mapNote: '武汉 · 中国', mapOpen: '打开完整地图', mapTag: '实时连接我的设计网络。',
       t: '一起做点<br>有意义的事。'
     },
     foot: {

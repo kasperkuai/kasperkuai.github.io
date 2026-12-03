@@ -1,11 +1,21 @@
 /* ==========================================================================
-   WHEREAMI — schematic coordinate locator.
+   WHEREAMI — schematic coordinate locator ("GLOBAL SIGNAL").
 
    Compliance note: no third-party map tiles, no boundary polygons, no API key.
    Everything below is generated locally: a graticule, an abstract dot-matrix
    landmass (a schematic impression, NOT a national or administrative border),
    real city coordinates in an equirectangular projection, and two-way great
    circle-ish flight paths with aircraft. Hong Kong is labelled as part of China.
+
+   Hierarchy: Wuhan is the hero (breathing halo, expanding rings, radar
+   sweep, capsule label); the five city routes are the network (solid
+   1.5px arcs, signal dots, aircraft); the dots and graticule are the
+   quiet background, brighter only around Wuhan. Meta text is the
+   quietest layer. Hover a city (or Wuhan) for a tooltip with real
+   coordinates and the real great-circle distance from Wuhan. The loop
+   pauses off-screen, and the intro (Wuhan first, then routes west →
+   east with one radar sweep) plays once on first entry. Reduced motion
+   draws one finished frame, no flow, no parallax.
    ========================================================================== */
 (function () {
   'use strict';
@@ -14,6 +24,7 @@
   if (!host) return;
   var c = host.querySelector('canvas');
   var readout = host.querySelector('[data-where-time]');
+  var tip = host.querySelector('[data-where-tip]');
   if (!c) return;
   var g = c.getContext('2d');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -39,6 +50,20 @@
     { n: 'HONG KONG, CHINA', nz: '中国香港', lon: 114.17, lat: 22.32 }
   ];
   CITIES.forEach(function (o) { o.p = proj(o.lon, o.lat); });
+
+  /* great-circle distance from Wuhan, in km — computed from the real
+     coordinates above, so the tooltip never shows an invented number. */
+  function haversine(a, b) {
+    var R = 6371, dLa = (b.lat - a.lat) * Math.PI / 180, dLo = (b.lon - a.lon) * Math.PI / 180;
+    var s = Math.sin(dLa / 2) * Math.sin(dLa / 2)
+      + Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180)
+      * Math.sin(dLo / 2) * Math.sin(dLo / 2);
+    return 2 * R * Math.asin(Math.sqrt(s));
+  }
+  CITIES.forEach(function (o) { o.km = Math.round(haversine(HERO, o)); });
+  /* west → east, for the intro: routes light up left to right. */
+  var ORDER = CITIES.map(function (o, i) { return i; })
+    .sort(function (a, b) { return CITIES[a].lon - CITIES[b].lon; });
 
   /* An abstract dot-matrix landmass. This is a schematic cluster of points,
      not a traced outline: no border line is drawn at any point. */
@@ -76,13 +101,20 @@
     }
   })();
 
-  var w = 0, h = 0, dpr = 1, mx = 0, my = 0, px = 0, py = 0;
+  var w = 0, h = 0, hostH = 0, dpr = 1, mx = 0, my = 0, pxA = 0, pyA = 0, pxB = 0, pyB = 0, cTop = 0;
+  var hover = -1;   /* index into CITIES, -2 for Wuhan, -1 for none */
+  var mX = 0, mY = 0, mType = 'mouse';
   function size() {
-    var r = host.getBoundingClientRect();
+    /* the canvas's own box, not the host's: the head and foot add
+       ~80px, and sizing from the host squashed the projection ~15%
+       vertically (circles drew as ellipses). */
+    var r = c.getBoundingClientRect();
+    hostH = host.getBoundingClientRect().height;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = r.width; h = r.height;
     c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cTop = c.offsetTop;
   }
   size();
   window.addEventListener('resize', size);
@@ -90,8 +122,13 @@
     var r = host.getBoundingClientRect();
     mx = (e.clientX - r.left) / r.width - .5;
     my = (e.clientY - r.top) / r.height - .5;
+    /* host pixels, for the city hit test (nodes live in the slow
+       parallax layer, so the test adds its offset in frame) */
+    mX = e.clientX - r.left;
+    mY = e.clientY - r.top;
+    mType = e.pointerType || 'mouse';
   }, { passive: true });
-  host.addEventListener('pointerleave', function () { mx = 0; my = 0; });
+  host.addEventListener('pointerleave', function () { mx = 0; my = 0; hover = -1; });
 
   function pt(o) { return { x: o.p.x * w, y: o.p.y * h }; }
 
@@ -133,30 +170,88 @@
     g.globalAlpha = 1;
   }
 
+  /* rounded-rect path (roundRect is not in every browser yet) */
+  function capsule(x, y, w, h, r) {
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.lineTo(x + w - r, y);
+    g.arcTo(x + w, y, x + w, y + r, r);
+    g.lineTo(x + w, y + h - r);
+    g.arcTo(x + w, y + h, x + w - r, y + h, r);
+    g.lineTo(x + r, y + h);
+    g.arcTo(x, y + h, x, y + h - r, r);
+    g.lineTo(x, y + r);
+    g.arcTo(x, y, x + r, y, r);
+    g.closePath();
+  }
+
+  /* the city tooltip: name, real coordinates, real distance from
+     Wuhan. No project counts — the map holds no such data, and none
+     is invented for the tooltip. */
+  function fmtKm(km) { return km.toLocaleString('en-US'); }
+  function updateTip() {
+    if (!tip) return;
+    if (hover === -1) { tip.classList.remove('is-on'); return; }
+    var name, coord, dist;
+    if (hover === -2) {
+      name = zh() ? '武汉 · 中国' : 'WUHAN · CHINA';
+      coord = '30.59°N 114.31°E';
+      dist = zh() ? '你在这里' : 'YOU ARE HERE';
+    } else {
+      var cc = CITIES[hover];
+      name = zh() ? cc.nz : cc.n;
+      coord = cc.lat.toFixed(2) + '°N ' + cc.lon.toFixed(2) + '°E';
+      dist = zh() ? ('距武汉 ' + fmtKm(cc.km) + ' 公里') : (fmtKm(cc.km) + ' KM FROM WUHAN');
+    }
+    tip.innerHTML = '<b>' + name + '</b><span>' + coord + '</span><span>' + dist + '</span>';
+    /* near the node, clamped inside the host */
+    var P = hover === -2 ? pt(HERO) : pt(CITIES[hover]);
+    var tx = P.x + pxB + 14, ty = cTop + P.y + pyB - 12;
+    tip.style.left = '0px'; tip.style.top = '0px';
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    tx = Math.max(8, Math.min(w - tw - 8, tx));
+    ty = Math.max(8, Math.min(hostH - th - 8, ty));
+    tip.style.left = tx + 'px';
+    tip.style.top = ty + 'px';
+    tip.classList.add('is-on');
+  }
+
   function route(a, b, t, idx, alpha) {
     var A = pt(a), B = pt(b), CP = ctrl(A, B);
+    var hot = hover === idx;
+    var lineCol = hot ? '198,242,75' : '159,232,224';
     /* soft glow under the corridor */
     g.beginPath();
     g.moveTo(A.x, A.y);
     g.quadraticCurveTo(CP.x, CP.y, B.x, B.y);
-    g.strokeStyle = 'rgba(159,232,224,' + (alpha * 0.10).toFixed(3) + ')';
+    g.strokeStyle = 'rgba(' + lineCol + ',' + (alpha * 0.10).toFixed(3) + ')';
     g.lineWidth = 5.5; g.stroke();
-    /* dashed flight path */
+    /* solid flight path — 1.5px, no longer a thin dash */
     g.beginPath();
     g.moveTo(A.x, A.y);
     g.quadraticCurveTo(CP.x, CP.y, B.x, B.y);
-    g.setLineDash([2, 7]);
-    g.lineDashOffset = -t * 0.014 - idx * 9;
-    g.strokeStyle = 'rgba(159,232,224,' + (alpha * 0.78).toFixed(3) + ')';
-    g.lineWidth = 1.05;
+    g.strokeStyle = 'rgba(' + lineCol + ',' + (alpha * (hot ? 0.95 : 0.42)).toFixed(3) + ')';
+    g.lineWidth = hot ? 2 : 1.5;
     g.stroke();
-    g.setLineDash([]);
     /* route label at the apex of the arc */
     var mid = q(A, CP, B, 0.5);
-    g.font = '500 7.5px ui-monospace, monospace';
-    g.fillStyle = 'rgba(159,232,224,.44)';
+    g.font = '500 8px "Space Grotesk", ui-monospace, monospace';
+    g.fillStyle = 'rgba(159,232,224,' + (alpha * 0.44).toFixed(3) + ')';
     var tag = (zh() ? '武汉' : 'WUH') + ' ⇄ ' + (zh() ? b.nz : b.n.split(',')[0]);
     g.fillText(tag, mid.x + 5, mid.y - 6);
+
+    /* a signal dot with a short tail, Wuhan → city, slow like a
+       satellite handover — the data-flow the dashes used to hint at */
+    var sk = (t * 0.00007 + idx * 0.23) % 1;
+    for (var s2 = 0; s2 < 4; s2++) {
+      var kk = sk - s2 * 0.022;
+      if (kk < 0) continue;
+      var Q = q(A, CP, B, kk);
+      g.globalAlpha = alpha * (0.9 - s2 * 0.22);
+      g.fillStyle = '#C6F24B';
+      g.beginPath(); g.arc(Q.x, Q.y, s2 === 0 ? 2.2 : 1.4, 0, Math.PI * 2); g.fill();
+    }
+    g.globalAlpha = 1;
 
     /* two aircraft on each route, flying in opposite directions */
     var speed = 0.000075 + idx * 0.000009;
@@ -168,27 +263,43 @@
       /* contrail: a short tail behind the aircraft */
       g.beginPath();
       for (var s = 0; s <= 7; s++) {
-        var kk = Math.max(0, k - s * 0.012);
-        var Q = q(A, CP, B, kk);
-        if (s === 0) g.moveTo(Q.x, Q.y); else g.lineTo(Q.x, Q.y);
+        var kk2 = Math.max(0, k - s * 0.012);
+        var Q2 = q(A, CP, B, kk2);
+        if (s === 0) g.moveTo(Q2.x, Q2.y); else g.lineTo(Q2.x, Q2.y);
       }
-      g.strokeStyle = 'rgba(255,233,201,' + (0.20 * (1 - j * 0.35)).toFixed(3) + ')';
+      g.strokeStyle = 'rgba(255,233,201,' + (0.20 * alpha * (1 - j * 0.35)).toFixed(3) + ')';
       g.lineWidth = 1.1;
       g.stroke();
-      plane(P.x, P.y, ang, 0.92, j === 0 && idx % 2 === 0);
+      plane(P.x, P.y, ang, 0.92 * alpha, j === 0 && idx % 2 === 0);
     });
   }
 
+  var visible = true, rafId = null;
+  var introDone = false, introStart = -1, introT = 0;
   function frame(t) {
-    requestAnimationFrame(frame);
+    if (!visible) { rafId = null; return; }
+    if (!reduced) rafId = requestAnimationFrame(frame);
     if (!w || c.offsetParent === null) return;
-    px += (mx * 9 - px) * 0.045;
-    py += (my * 7 - py) * 0.045;
+    /* intro: Wuhan lights first, then the routes sweep in west → east
+       over ~1.6 s. Reduced motion skips straight to the finished state. */
+    if (reduced) { introT = 1; introDone = true; }
+    else if (!introDone) {
+      if (introStart < 0) introStart = t;
+      introT = Math.min(1, (t - introStart) / 1600);
+      if (introT >= 1) introDone = true;
+    }
+    /* parallax in two depths: the background drifts one way, the
+       network the other, a few pixels only — depth without detaching
+       the routes, which move together with their nodes in the slow layer. */
+    pxA += (mx * 12 - pxA) * 0.045;
+    pyA += (my * 9 - pyA) * 0.045;
+    pxB += (mx * -4 - pxB) * 0.045;
+    pyB += (my * -3 - pyB) * 0.045;
     g.clearRect(0, 0, w, h);
 
-    /* --- graticule --- */
+    /* --- graticule + dot landmass (far layer) --- */
     g.save();
-    g.translate(px, py);
+    g.translate(pxA, pyA);
     g.lineWidth = 1;
     g.strokeStyle = 'rgba(246,239,227,.055)';
     for (var lon = LON0; lon <= LON1; lon += 4) {
@@ -208,8 +319,11 @@
     for (var i = 0; i < DOTS.length; i++) {
       var D = DOTS[i];
       var flick = 0.76 + Math.sin(t * 0.0011 + D.x * 31 + D.y * 17) * 0.24;
-      g.globalAlpha = D.a * 0.46 * flick;
-      g.fillStyle = D.a > 0.72 ? '#FFE9C9' : '#9FE8E0';
+      /* the field around Wuhan burns a little brighter */
+      var ddx = D.x * w - HERO.p.x * w, ddy = D.y * h - HERO.p.y * h;
+      var near = (ddx * ddx + ddy * ddy) < 110 * 110 ? 1.6 : 1;
+      g.globalAlpha = Math.min(1, D.a * 0.46 * flick * near);
+      g.fillStyle = (D.a > 0.72 || near > 1) ? '#FFE9C9' : '#9FE8E0';
       g.beginPath(); g.arc(D.x * w, D.y * h, D.a > 0.72 ? 1.05 : 0.85, 0, Math.PI * 2); g.fill();
     }
     /* a handful of slow-blinking survey sparks keep the plate alive */
@@ -223,7 +337,7 @@
     g.globalAlpha = 1;
 
     /* --- lon/lat tick labels --- */
-    g.font = '500 8px ui-monospace, monospace';
+    g.font = '500 8px "Space Grotesk", ui-monospace, monospace';
     g.fillStyle = 'rgba(246,239,227,.30)';
     g.fillText('100°E', proj(100, 0).x * w + 3, h - 8);
     g.fillText('110°E', proj(110, 0).x * w + 3, h - 8);
@@ -233,29 +347,75 @@
     g.fillText('20°N', 5, proj(0, 20).y * h - 4);
     g.restore();
 
-    /* --- routes --- */
-    for (var i2 = 0; i2 < CITIES.length; i2++) route(HERO, CITIES[i2], t, i2, 1);
+    /* --- network (near layer): routes, nodes, Wuhan --- */
+    g.save();
+    g.translate(pxB, pyB);
 
-    /* --- city nodes --- */
+    /* hover hit test, in this layer's coordinates */
+    var newHover = -1;
+    if (mType === 'mouse' || mType === 'pen') {
+      var best = 15 * 15;
+      for (var hi = 0; hi < CITIES.length; hi++) {
+        var HP = pt(CITIES[hi]);
+        var hdx = (mX - (HP.x + pxB)), hdy = (mY - cTop - (HP.y + pyB));
+        var hd = hdx * hdx + hdy * hdy;
+        if (hd < best) { best = hd; newHover = hi; }
+      }
+      var HH = pt(HERO);
+      var whx = mX - (HH.x + pxB), why = (mY - cTop) - (HH.y + pyB);
+      if (whx * whx + why * why < 18 * 18) newHover = -2;
+    }
+    if (newHover !== hover) { hover = newHover; updateTip(); }
+
+    /* routes: west → east stagger on entry; a hovered route stays
+       full while the others dim, so the eye knows where to look */
+    for (var i2 = 0; i2 < CITIES.length; i2++) {
+      var order = ORDER.indexOf(i2);
+      var rA = reduced ? 1 : Math.min(1, Math.max(0, (introT - order * 0.12) / 0.5));
+      if (hover >= 0 && hover !== i2) rA *= 0.5;
+      route(HERO, CITIES[i2], t, i2, rA);
+    }
+
+    /* --- city nodes: brighter dots, larger labels --- */
     for (var j = 0; j < CITIES.length; j++) {
       var ci = CITIES[j], P = pt(ci);
-      g.beginPath(); g.arc(P.x, P.y, 2.1, 0, Math.PI * 2);
-      g.fillStyle = 'rgba(246,239,227,.7)'; g.fill();
-      g.beginPath(); g.arc(P.x, P.y, 6.5, 0, Math.PI * 2);
-      g.strokeStyle = 'rgba(246,239,227,.28)'; g.lineWidth = 0.8; g.stroke();
+      var cA = reduced ? 1 : Math.min(1, Math.max(0, (introT - ORDER.indexOf(j) * 0.12) / 0.5));
+      var isHot = hover === j;
+      g.globalAlpha = cA;
+      g.beginPath(); g.arc(P.x, P.y, isHot ? 3.9 : 2.6, 0, Math.PI * 2);
+      g.fillStyle = isHot ? '#FFFFFF' : 'rgba(246,239,227,.95)'; g.fill();
+      g.beginPath(); g.arc(P.x, P.y, isHot ? 9.5 : 6.5, 0, Math.PI * 2);
+      g.strokeStyle = isHot ? 'rgba(198,242,75,.85)' : 'rgba(246,239,227,.4)';
+      g.lineWidth = isHot ? 1.2 : 0.8; g.stroke();
       var cph = ((t * 0.00035) + j * 0.2) % 1;
       g.beginPath(); g.arc(P.x, P.y, 3 + cph * 15, 0, Math.PI * 2);
       g.strokeStyle = 'rgba(159,232,224,' + (0.24 * (1 - cph)).toFixed(3) + ')';
       g.lineWidth = 0.8; g.stroke();
-      g.font = '500 8.5px ui-monospace, monospace';
-      g.fillStyle = 'rgba(246,239,227,.62)';
+      g.font = '500 10px "Space Grotesk", ui-monospace, monospace';
+      g.fillStyle = 'rgba(246,239,227,.85)';
       var label = zh() ? ci.nz : ci.n;
       var tw = g.measureText(label).width;
       g.fillText(label, Math.min(w - tw - 4, P.x + 9), P.y + 3);
+      g.globalAlpha = 1;
     }
 
-    /* --- Wuhan marker --- */
+    /* --- Wuhan marker: hero first in the intro --- */
+    var wA = reduced ? 1 : Math.min(1, introT / 0.3);
     var H = pt(HERO), hx = H.x, hy = H.y;
+    g.globalAlpha = wA;
+    /* breathing halo: slow, soft, acid — the field around the hero */
+    var breathe = 0.10 + 0.05 * Math.sin(t * 0.0012);
+    var halo = g.createRadialGradient(hx, hy, 0, hx, hy, 85);
+    halo.addColorStop(0, 'rgba(198,242,75,' + breathe.toFixed(3) + ')');
+    halo.addColorStop(1, 'rgba(198,242,75,0)');
+    g.fillStyle = halo;
+    g.beginPath(); g.arc(hx, hy, 85, 0, Math.PI * 2); g.fill();
+    /* entry radar ring: one sweep out from Wuhan as the block arrives */
+    if (!introDone && !reduced) {
+      g.beginPath(); g.arc(hx, hy, 8 + introT * 220, 0, Math.PI * 2);
+      g.strokeStyle = 'rgba(198,242,75,' + (0.5 * (1 - introT)).toFixed(3) + ')';
+      g.lineWidth = 1; g.stroke();
+    }
     for (var k = 0; k < 3; k++) {
       var ph = ((t * 0.00042) + k / 3) % 1;
       g.beginPath(); g.arc(hx, hy, 7 + ph * 52, 0, Math.PI * 2);
@@ -270,13 +430,24 @@
     g.beginPath(); g.moveTo(hx, hy);
     g.arc(hx, hy, 140, ang - 0.22, ang);
     g.closePath(); g.fillStyle = grad; g.fill();
-    g.beginPath(); g.arc(hx, hy, 12, 0, Math.PI * 2);
+    /* the core ring breathes 1 → 1.15 */
+    var ringR = 12 * (1 + 0.075 * Math.sin(t * 0.0012));
+    g.beginPath(); g.arc(hx, hy, ringR, 0, Math.PI * 2);
     g.strokeStyle = 'rgba(255,226,184,.7)'; g.lineWidth = 1; g.stroke();
     g.beginPath(); g.arc(hx, hy, 3.6, 0, Math.PI * 2);
     g.fillStyle = '#FFE9C9'; g.fill();
-    g.font = '600 9px ui-monospace, monospace';
-    g.fillStyle = 'rgba(255,233,201,.9)';
-    g.fillText(zh() ? '武汉 · 中国' : 'WUHAN · CHINA', hx + 16, hy - 12);
+    /* Wuhan label in an accent-outlined capsule */
+    var wLabel = zh() ? '武汉 · 中国' : 'WUHAN · CHINA';
+    g.font = '600 11px "Space Grotesk", ui-monospace, monospace';
+    var lw = g.measureText(wLabel).width;
+    var lx = hx + 20, ly = hy - 12;
+    capsule(lx - 7, ly - 14, lw + 14, 20, 10);
+    g.fillStyle = 'rgba(9,10,11,.72)'; g.fill();
+    g.strokeStyle = 'rgba(198,242,75,.55)'; g.lineWidth = 1; g.stroke();
+    g.fillStyle = 'rgba(255,233,201,.95)';
+    g.fillText(wLabel, lx, ly);
+    g.globalAlpha = 1;
+    g.restore();
 
     if (readout) {
       var now = new Date(Date.now() + (8 * 60 + new Date().getTimezoneOffset()) * 60000);
@@ -286,6 +457,18 @@
       readout.textContent = hh + ':' + mm + ':' + ss + ' UTC+8';
     }
   }
-  if (reduced) frame(0);
-  else requestAnimationFrame(frame);
+  /* the loop runs only while the block is on screen; the intro plays
+     the first time it enters view. */
+  function start() {
+    if (rafId === null && visible) rafId = requestAnimationFrame(frame);
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting;
+      if (visible) start();
+    }, { threshold: 0.1 }).observe(host);
+  } else {
+    visible = true;
+    start();
+  }
 })();

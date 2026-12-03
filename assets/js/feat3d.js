@@ -1,10 +1,20 @@
 /* ==========================================================================
    FEAT 3D — the Featured Experiment is a real-time 3D chrome knot, not a
    photograph. A torus knot (the same topology as the sculpture in the old
-   still) rendered with Three.js, metalness 1, lit by a procedural studio
-   environment so the chrome has something to reflect. It turns
-   right-to-left: rotation.y decreases, so the front of the knot travels
-   toward the left, with a slow helical bob for the spiral read.
+   still) rendered with Three.js. It turns right-to-left: rotation.y
+   decreases, so the front of the knot travels toward the left, with a
+   slow helical bob for the spiral read.
+
+   MATERIAL — three materials, strictly following the reference still:
+   (1) liquid chrome knot — metalness 1, roughness 0.045, clearcoat,
+       a touch of iridescence for the faint rainbow the reference has;
+   (2) frosted-glass hoop — transparent, iridescent, the rainbow ribbon;
+   (3) thin ivory ring — matte ceramic, the milky core of the reference.
+   The chrome only looks like chrome because of what it reflects, so the
+   environment is a hand-painted high-contrast studio: near-black room,
+   sharp white window strips, one warm floor bounce, one acid edge.
+   Sharp strips in the env = sharp streaks on the metal. A flat grey
+   env is what made the first version look cheap.
    The still image stays underneath as the fallback: it is only hidden
    after the first WebGL frame renders. No WebGL / no CDN / reduced
    motion -> the photograph stays and nothing breaks.
@@ -26,6 +36,43 @@
     if (tries < 8) setTimeout(boot, 400); /* ~3.2s max; then the photo stays */
   }
 
+  /* ---- the studio the chrome reflects, painted on a canvas -------------
+     Dark room, hard-edged bright windows. Soft, even light makes chrome
+     look like grey plastic; hard strips make it look like liquid metal. */
+  function makeEnvTexture(THREE) {
+    var c = doc.createElement('canvas');
+    c.width = 1024; c.height = 512;
+    var g = c.getContext('2d');
+    g.fillStyle = '#040405';
+    g.fillRect(0, 0, 1024, 512);
+    /* a very faint rainbow wash across the middle — the source of the
+       iridescent tints on the glass and the chrome's edge colours */
+    var rain = g.createLinearGradient(0, 180, 1024, 330);
+    rain.addColorStop(0, 'rgba(120,180,255,0.10)');
+    rain.addColorStop(0.35, 'rgba(140,255,210,0.08)');
+    rain.addColorStop(0.6, 'rgba(255,220,150,0.08)');
+    rain.addColorStop(0.85, 'rgba(255,150,200,0.07)');
+    rain.addColorStop(1, 'rgba(150,180,255,0.10)');
+    g.fillStyle = rain;
+    g.fillRect(0, 180, 1024, 150);
+    /* hard window strips */
+    function strip(x, y, w, h, color, alpha) {
+      g.globalAlpha = alpha;
+      g.fillStyle = color;
+      g.fillRect(x, y, w, h);
+    }
+    strip(90, 40, 260, 90, '#ffffff', 1);      /* key window, top-left */
+    strip(700, 60, 200, 70, '#e8f0ff', 0.95);  /* cool window, right */
+    strip(330, 380, 360, 60, '#ffe9c4', 0.8);  /* warm floor bounce */
+    strip(60, 200, 14, 130, '#c7ff4d', 0.9);   /* acid edge, brand green */
+    strip(950, 180, 12, 110, '#ffffff', 0.85); /* rim slit */
+    g.globalAlpha = 1;
+    var tex = new THREE.CanvasTexture(c);
+    tex.mapping = THREE.EquirectangularReflectionMapping;
+    tex.encoding = THREE.sRGBEncoding;
+    return tex;
+  }
+
   function init() {
     var THREE = win.THREE;
     var renderer;
@@ -34,32 +81,15 @@
     } catch (e) { return; /* keep the photograph */ }
     renderer.setPixelRatio(Math.min(win.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 1.12;
     renderer.outputEncoding = THREE.sRGBEncoding;
 
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
     camera.position.set(0, 0.1, 7.4);
 
-    /* ---- the studio the chrome reflects: dark room, bright softboxes -- */
     var pmrem = new THREE.PMREMGenerator(renderer);
-    var studio = new THREE.Scene();
-    studio.background = new THREE.Color(0x050506);
-    function softbox(w, h, x, y, z, color, intensity) {
-      var m = new THREE.Mesh(
-        new THREE.PlaneGeometry(w, h),
-        new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(intensity) })
-      );
-      m.position.set(x, y, z);
-      m.lookAt(0, 0, 0);
-      studio.add(m);
-    }
-    softbox(6, 2.2, -4, 3.5, 2, 0xffffff, 9);    /* key, top-left */
-    softbox(5, 1.6, 4.5, 2.5, 1.5, 0xdfe8ff, 7); /* cool fill, right */
-    softbox(7, 1.2, 0, -3.5, 2.5, 0xfff2dd, 4);  /* warm floor bounce */
-    softbox(0.5, 4, -4.5, 0, 1, 0xc7ff4d, 5);    /* acid edge, brand green */
-    softbox(3, 3, 0, 0, -4, 0xffffff, 2.5);      /* back wall glow */
-    scene.environment = pmrem.fromScene(studio, 0.04).texture;
+    scene.environment = pmrem.fromEquirectangular(makeEnvTexture(THREE)).texture;
 
     var key = new THREE.DirectionalLight(0xffffff, 1.1);
     key.position.set(-4, 5, 6);
@@ -69,33 +99,56 @@
     scene.add(rim);
     scene.add(new THREE.AmbientLight(0xffffff, 0.12));
 
-    /* ---- the knot: chrome ribbon, same topology as the sculpture ------ */
+    /* ---- (1) liquid chrome knot --------------------------------------- */
     var knot = new THREE.Mesh(
       new THREE.TorusKnotGeometry(1.02, 0.33, 340, 48, 2, 3),
       new THREE.MeshPhysicalMaterial({
-        color: 0xf2f2f2,
+        color: 0xffffff,
         metalness: 1,
-        roughness: 0.09,
+        roughness: 0.045,
         clearcoat: 1,
-        clearcoatRoughness: 0.08,
-        envMapIntensity: 1.25
+        clearcoatRoughness: 0.06,
+        iridescence: 0.45,
+        iridescenceIOR: 1.3,
+        envMapIntensity: 1.5
       })
     );
     knot.position.set(0.85, 0, 0);
     knot.rotation.x = 0.35;
     scene.add(knot);
 
-    /* a thin solid chrome hoop, tilted, counter-rotating — the spiral's
-       second voice. It is geometry in the scene, not a DOM decoration. */
+    /* ---- (2) frosted-glass hoop, the rainbow ribbon ------------------- */
     var hoop = new THREE.Mesh(
-      new THREE.TorusGeometry(1.95, 0.022, 16, 160),
-      new THREE.MeshStandardMaterial({
-        color: 0x9aa0a8, metalness: 1, roughness: 0.22, envMapIntensity: 1
+      new THREE.TorusGeometry(1.95, 0.09, 24, 160),
+      new THREE.MeshPhysicalMaterial({
+        color: 0xdfeef2,
+        metalness: 0,
+        roughness: 0.06,
+        transparent: true,
+        opacity: 0.38,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+        clearcoat: 1,
+        clearcoatRoughness: 0.05,
+        iridescence: 1,
+        iridescenceIOR: 1.3,
+        envMapIntensity: 2.4
       })
     );
     hoop.position.set(0.85, 0, -0.4);
     hoop.rotation.set(1.15, 0.2, 0);
     scene.add(hoop);
+
+    /* ---- (3) thin ivory ring, the milky core -------------------------- */
+    var ivory = new THREE.Mesh(
+      new THREE.TorusGeometry(2.35, 0.03, 12, 180),
+      new THREE.MeshStandardMaterial({
+        color: 0xf4efe6, metalness: 0, roughness: 0.38, envMapIntensity: 0.7
+      })
+    );
+    ivory.position.set(0.85, 0, -0.7);
+    ivory.rotation.set(1.25, -0.15, 0);
+    scene.add(ivory);
 
     function resize() {
       var w = stage.clientWidth, h = stage.clientHeight;
@@ -123,6 +176,7 @@
       knot.position.y = Math.sin(t * 0.5) * 0.06;
       hoop.rotation.y += dt * 0.14;
       hoop.rotation.x = 1.15 + Math.sin(t * 0.22) * 0.05;
+      ivory.rotation.y -= dt * 0.1;
       renderer.render(scene, camera);
       if (!shown) { shown = true; stage.classList.add('is-gl'); }
       if (visible && !reduced) raf = win.requestAnimationFrame(frame);

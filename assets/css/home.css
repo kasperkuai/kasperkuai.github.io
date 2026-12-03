@@ -400,6 +400,9 @@
   margin: 0;
 }
 .hero__tag .hl { color: var(--accent); font-weight: 400; }
+/* Chinese tagline: same air as the big titles — the Latin -.01em tracking
+   crowds CJK characters. */
+html[lang="zh-CN"] .hero__tag { letter-spacing: .05em; line-height: 1.5; }
 /* thin horizontal rule with a tick at the left end. */
 .hero__rule {
   position: relative;

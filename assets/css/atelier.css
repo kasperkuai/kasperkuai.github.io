@@ -119,6 +119,31 @@ html[lang="zh-CN"] h2 em {
 .hero__title em { font-style: italic; }
 .shead__title { letter-spacing: -.01em; }
 
+/* ---- Chinese display titles: give the squares air ----------------------
+   The Latin display settings (line-height .95, tracking -.04em) were tuned
+   for uppercase grotesque and crush CJK characters: the two lines of a
+   title nearly touch and the characters crowd each other. In Chinese mode
+   the big titles on every page get generous leading and positive tracking
+   instead. Specificity (0,2,2) beats the body.lang-zh rules above, so this
+   wins over the -.006em tracking set there. */
+html[lang="zh-CN"] body.lang-zh .phead__t,
+html[lang="zh-CN"] body.lang-zh .shead__title,
+html[lang="zh-CN"] body.lang-zh .feat__t,
+html[lang="zh-CN"] body.lang-zh .foot__t,
+html[lang="zh-CN"] body.lang-zh .cs-hero__title,
+html[lang="zh-CN"] body.lang-zh .cs__t,
+html[lang="zh-CN"] body.lang-zh .glband__t {
+  line-height: 1.35;
+  letter-spacing: .06em;
+}
+/* the emphasised (outlined) line keeps the same tracking as its sibling */
+html[lang="zh-CN"] body.lang-zh .phead__t em,
+html[lang="zh-CN"] body.lang-zh .feat__t em,
+html[lang="zh-CN"] body.lang-zh .foot__t em,
+html[lang="zh-CN"] body.lang-zh .cs-hero__title em {
+  letter-spacing: .06em;
+}
+
 /* small caps labels stay mono — the contrast against the serif is the point */
 .mono, .nav__link, .btn, .pcard__cat, .pcard__desc, .shead__note {
   font-family: var(--f-body);

@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="assets/css/atelier.css?v=4">
 <link rel="stylesheet" href="assets/css/atmosphere.css?v=4">
 <link rel="stylesheet" href="assets/css/interact.css">
-<link rel="stylesheet" href="assets/css/home.css?v=9">
+<link rel="stylesheet" href="assets/css/home.css?v=10">
 <link rel="stylesheet" href="assets/css/albums.css?v=1">
 <link rel="stylesheet" href="assets/css/kinetic.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -244,41 +244,26 @@
 
 <main id="top">
 <section class="hero" data-hero>
-  <!-- mote: right 5 columns on desktop, below the copy on mobile (<=40vh).
-       All six layers stay inside this wrapper so the field never competes
-       with the identity text for the first look. -->
-  <div class="hero__mote" data-hero-mote aria-hidden="true">
-    <canvas class="hx" data-hx></canvas>
-    <div class="hx__glow"></div>
-    <canvas class="hx__dust" data-hero-dust></canvas>
-    <div class="hx__grid"></div>
-    <div class="hx__vig"></div>
-    <canvas class="hx__front" data-hx-front></canvas>
-  </div>
-
-  <div class="hero__grid">
-    <div class="hglass" data-hglass>
-      <div class="hglass__core">
-        <p class="hero__eyebrow mono"><span class="eyebrow__line" aria-hidden="true"></span><span data-t="hero.eyebrow">KASPER / Product &amp; UI Designer</span></p>
-        <h1 class="hero__title" data-t="hero.title">Crafting Order<br>within Complexity.</h1>
-        <p class="hero__sub" data-t="hero.sub">Product &amp; UI Designer exploring the intersection of artificial intelligence, spatial interfaces, and human experience.</p>
-        <div class="hglass__acts">
-          <a class="btn btn--accent" href="#works"><span data-t="hero.b1">EXPLORE WORKS</span>
-            <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4"/></svg>
-          </a>
-          <a class="btn btn--text" href="about.html"><span data-t="hero.b2">ABOUT ME</span></a>
-        </div>
-      </div>
+  <div class="hero__pin" data-hero-pin>
+    <canvas class="hero__gl" data-hero-galaxy aria-label="A slowly turning galaxy of tiny glowing particles"></canvas>
+    <div class="hero__word" data-hero-word>
+      <h1 class="hero__name">KASPER</h1>
+      <span class="hero__name hero__name--kuai">KUAI</span>
+      <span class="hero__badge" data-t="hero.badge">Product &amp; UI Designer</span>
+      <span class="hero__slogan" data-t="hero.slogan">Crafting order within complexity.</span>
     </div>
-  </div>
-
-  <div class="hero__art" aria-hidden="true">
-    <canvas data-hero-sphere aria-label="A slowly turning cloud of tiny white particles"></canvas>
-  </div>
-
-  <div class="hero__meta mono">
-    <span data-t="hero.meta1">PRODUCT &amp; UI DESIGNER · WUHAN 30.59°N 114.31°E</span>
-    <span data-t="hero.meta2">6 PROJECTS · 8 INTERACTIVE EXPERIMENTS · 1 SCIE PAPER UNDER REVIEW</span>
+    <div class="hero__tide" data-hero-tide aria-hidden="true"></div>
+    <p class="hero__scroll mono" data-hero-scroll><span data-t="hero.scroll">SCROLL TO INITIATE WARP ↓</span></p>
+    <div class="hero__hud mono">
+      <span class="hero__hud-l">
+        <span class="hero__hud-status"><i class="dot" aria-hidden="true"></i>SYSTEM ONLINE</span>
+        <span class="hero__hud-loc">LOC: WUHAN, CN [30.59°N]</span>
+      </span>
+      <span class="hero__hud-r">
+        <span class="hero__hud-clock">TIME <span data-hero-clock>--:--:--</span> UTC+8</span>
+        <span class="hero__hud-depth">DEPTH <span data-hero-depth>00.00%</span></span>
+      </span>
+    </div>
   </div>
 </section>
 
@@ -565,7 +550,7 @@
 
 <script async src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script async src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script defer src="assets/js/data.js?v=17"></script>
+<script defer src="assets/js/data.js?v=18"></script>
 <script defer src="assets/js/site.js"></script>
 <script defer src="assets/js/kinetic.js"></script>
 <script defer src="assets/js/atmosphere.js"></script>
@@ -575,8 +560,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script defer src="assets/js/iridescent-form.js?v=1"></script>
 <script defer src="assets/js/feat3d.js?v=9"></script>
-<script defer src="assets/js/home.js?v=3"></script>
-<script defer src="assets/js/hero-sphere.js?v=2"></script>
+<script type="module" src="assets/js/hero-galaxy.js?v=1"></script>
 <script defer src="assets/js/albums.js"></script>
 </body>
 </html>

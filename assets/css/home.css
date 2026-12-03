@@ -234,209 +234,157 @@
 }
 
 /* --------------------------------------------------------------------------
-   2. HERO — "Kasper" is the single visual centre. The particle sculpture
-   lives BEHIND a sheet of frosted glass; scrolling morphs both.
+   2. HERO v6 — WebGL bloom galaxy. A 240vh sticky track: the canvas and the
+   wordmark stay pinned while the scroll warp flies the camera through the
+   sphere. The tide veil (inside the pin) and the 55vh band above #works
+   hand the galaxy over to the flowing-water background.
    -------------------------------------------------------------------------- */
 .hero {
   position: relative;
-  min-height: 100svh;
-  padding: clamp(86px, 11vh, 132px) var(--margin) clamp(1.2rem, 3vh, 2.4rem);
-  display: flex; flex-direction: column;
-  /* faint 80px grid over the flowing water — the structure that makes the
-     cover read as designed, not empty. The water still shows through. */
-  background-image:
-    linear-gradient(rgba(246, 239, 227, .02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(246, 239, 227, .02) 1px, transparent 1px);
-  background-size: 80px 80px;
-  background-color: transparent;
-  isolation: isolate;
-  overflow: clip;
-}
-/* the two-column cover grid: statement left, sphere right. */
-.hero__grid {
-  position: relative; z-index: 3;
-  flex: 1;
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  align-items: center;
-  column-gap: var(--gap);
-}
-/* mote: kept in the DOM so home.js keeps running (loader ring, glass
-   scroll), but hidden — the reference hero is a clean field. */
-.hero__mote {
-  display: none;
-  position: relative;
   z-index: 1;
-  min-height: 320px;
-  overflow: hidden;
-  opacity: .5;
-  pointer-events: none;
+  height: 240vh;
+  height: 240svh;
+  padding: 0;
+  background: transparent;
 }
-.hx {
-  position: absolute; inset: 0; z-index: 0;
+.hero__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.hero__gl {
+  position: absolute; inset: 0;
   width: 100%; height: 100%;
   display: block;
+  z-index: 1;
+  background: #030303;
 }
-.hx__glow {
-  position: absolute; inset: -20%; z-index: 0;
-  background:
-    radial-gradient(46% 50% at 68% 38%, rgba(159,232,224,.30), transparent 70%),
-    radial-gradient(42% 44% at 28% 68%, rgba(255,233,201,.22), transparent 72%),
-    radial-gradient(30% 34% at 82% 78%, rgba(198,242,75,.10), transparent 70%);
-  mix-blend-mode: screen;
+/* the wordmark: centred, exclusion-blended like the preview. The warp
+   scales / blurs / dissolves it (hero-galaxy.js writes transform + filter).
+   The blend lives on this container, not the spans, so the warp filter
+   cannot isolate it away from the canvas. */
+.hero__word {
+  position: absolute; inset: 0;
+  z-index: 10;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
   pointer-events: none;
-  animation: hxGlow 18s ease-in-out infinite alternate;
+  mix-blend-mode: exclusion;
+  will-change: transform, filter, opacity;
 }
-@keyframes hxGlow { to { transform: translate3d(-3%, 2%, 0) scale(1.12); opacity: .75; } }
-.hx__dust {
-  position: absolute; inset: 0; z-index: 1;
-  width: 100%; height: 100%; opacity: .65; pointer-events: none;
-}
-.hx__grid {
-  position: absolute; inset: 0; z-index: 1;
-  background-image:
-    linear-gradient(rgba(246,239,227,.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(246,239,227,.035) 1px, transparent 1px);
-  background-size: 88px 88px;
-  mask-image: radial-gradient(72% 62% at 50% 46%, #000 0%, transparent 82%);
-  pointer-events: none;
-}
-.hx__front {
-  position: absolute; inset: 0; z-index: 4;
-  width: 100%; height: 100%; pointer-events: none;
-}
-.hx__vig {
-  position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: radial-gradient(88% 80% at 50% 48%, transparent 54%, rgba(6,7,8,.48) 100%);
-}
-
-/* ---- the cover: no sheet, no glass — type and air do it. ---- */
-.hglass {
-  position: relative; z-index: 3;
-  grid-column: 1;
-  margin: 0; min-height: 0;
-  display: flex; flex-direction: column; justify-content: center;
-  background: transparent;
-  border: 0; border-radius: 0;
-  -webkit-backdrop-filter: none; backdrop-filter: none;
-  box-shadow: none;
-  padding: 0;
-  overflow: visible;
-}
-.hglass__core { position: relative; text-align: left; padding: clamp(1rem, 4vh, 3rem) 0; }
-/* eyebrow: mono label with an acid rule. */
-.hero__eyebrow {
-  display: flex; align-items: center; gap: 12px;
-  font-size: 13px; font-weight: 500;
-  letter-spacing: .15em; text-transform: uppercase;
-  color: var(--text-muted); margin: 0 0 24px;
-}
-.eyebrow__line { width: 24px; height: 1px; flex: none; background: var(--accent); }
-/* the statement, not a wordmark: sentence case, medium weight. */
-.hero__title {
+.hero__name {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(3rem, 5vw, 4.5rem);
-  line-height: 1.1;
-  letter-spacing: -.03em;
-  color: var(--text-primary);
-  margin: 0 0 32px;
-  will-change: transform, opacity, letter-spacing;
+  font-weight: 700;
+  font-size: clamp(3.4rem, 13vw, 10.5rem);
+  line-height: .94;
+  letter-spacing: .02em;
+  color: #F6EFE3;
+  margin: 0;
 }
-/* CJK statement: the Latin -.03em tracking crowds Chinese squares. */
-html[lang="zh-CN"] .hero__title { letter-spacing: .04em; line-height: 1.35; }
-/* each glyph leans toward the pointer (home.js + kinetic.js). */
-.hero__title .k { translate: var(--kx, 0px) var(--ky, 0px); scale: var(--ks, 1); }
-/* subtitle: the claim under the statement. */
-.hero__sub {
+.hero__name--kuai { color: #8A8F98; }
+/* acid role badge (preview) — the same pill in both languages. */
+.hero__badge {
+  margin-top: clamp(1.2rem, 3vh, 2rem);
+  font-family: var(--font-display);
+  font-size: clamp(.72rem, 1.3vw, .95rem);
+  font-weight: 500;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid rgba(199, 255, 77, .45);
+  border-radius: 999px;
+  padding: .6em 1.2em .55em 1.5em;
+  white-space: nowrap;
+}
+/* the slogan under the badge. */
+.hero__slogan {
+  margin-top: clamp(1rem, 2.4vh, 1.5rem);
   font-family: var(--font-body);
-  font-size: 1.125rem;
-  line-height: 1.7;
-  color: var(--text-muted);
-  max-width: 480px;
-  margin: 0 0 48px;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 34ch;
 }
-.hero__sub strong { color: var(--text-primary); font-weight: 500; }
-.hglass__acts { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
-/* plain-text secondary button. */
-.btn--text {
-  border-color: transparent;
-  background: transparent;
-  padding-inline: .4rem;
+/* the tide: a dark veil rising from the bottom of the pin as the seam
+   deepens (opacity written by hero-galaxy.js). */
+.hero__tide {
+  position: absolute; inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(to top, rgba(9, 10, 11, .96) 0%, rgba(9, 10, 11, .55) 42%, rgba(9, 10, 11, 0) 72%);
 }
-.btn--text::after { display: none; }
-.btn--text:hover { color: var(--accent); background: transparent; border-color: transparent; }
-/* availability dot after Contact in the nav. */
+/* HUD corner meta (preview HUD, adapted: no second fixed top bar — the
+   site nav already owns the top). Live clock + DEPTH are written by JS. */
+.hero__hud {
+  position: absolute;
+  left: var(--margin); right: var(--margin);
+  bottom: 22px;
+  z-index: 10;
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: .5rem 1.5rem; flex-wrap: wrap;
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: rgba(246, 239, 227, .55);
+  pointer-events: none;
+}
+.hero__hud-l, .hero__hud-r { display: flex; gap: 1.4em; align-items: baseline; }
+.hero__hud .dot {
+  display: inline-block;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent);
+  margin-right: .55em;
+  vertical-align: 1px;
+  box-shadow: 0 0 8px rgba(199, 255, 77, .8);
+}
+/* scroll prompt — fades out as the warp starts. */
+.hero__scroll {
+  position: absolute;
+  left: 50%; bottom: 64px;
+  transform: translateX(-50%);
+  z-index: 10;
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: .22em;
+  color: rgba(246, 239, 227, .5);
+  pointer-events: none;
+  white-space: nowrap;
+  animation: heroScrollPulse 2.4s ease-in-out infinite;
+}
+@keyframes heroScrollPulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+/* availability dot after Contact in the nav (kept from v5). */
 .nav__cta::after {
   content: ""; display: inline-block;
   width: 6px; height: 6px; border-radius: 50%;
   background: var(--accent);
   margin-left: .5rem; vertical-align: middle;
 }
-/* the tamed sphere: absolute, right and low, dimmed, never intercepting
-   clicks. Fades in once the cloud is drawn (.is-ready on the canvas). */
-.hero__art {
-  position: absolute; right: -5%; bottom: -10%;
-  width: 50vw; height: 50vw;
+/* the works band: a 55vh gradient above the works section, the tide's
+   partner — it dims the galaxy's remains as the section arrives. The band
+   paints above the whole hero (later in the DOM, z-index 1 vs the hero's
+   stacking context), so the handover never hard-cuts. */
+#works::before {
+  content: "";
+  position: absolute;
+  top: -55vh; left: 0; right: 0;
+  height: 55vh;
   z-index: 1;
-  opacity: .6;
   pointer-events: none;
+  background: linear-gradient(to bottom, rgba(9, 10, 11, 0), rgba(9, 10, 11, .92) 82%);
 }
-.hero__art canvas {
-  width: 100%; height: 100%; display: block;
-  opacity: 0; transition: opacity 1.2s ease .2s;
-  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 96%);
-  mask-image: linear-gradient(to bottom, #000 70%, transparent 96%);
+#works {
+  background: linear-gradient(to bottom, rgba(9, 10, 11, .9), rgba(9, 10, 11, 0) 34vh);
 }
-.hero__art canvas.is-ready { opacity: 1; }
-/* the meta strip under the cover: coordinates + counts, quiet mono. */
-.hero__meta {
-  position: relative; z-index: 3;
-  display: flex; justify-content: space-between; align-items: baseline;
-  gap: .5rem 1.5rem; flex-wrap: wrap;
-  padding: 24px 0 0;
-  border-top: 1px solid rgba(246, 239, 227, .05);
-  font-size: 11px; letter-spacing: .1em;
-  color: rgba(246, 239, 227, .3);
-}
-/* ---- the thin status strip under the sheet ---- */
-.hfoot {
-  position: relative; z-index: 3;
-  grid-column: 1 / -1; grid-row: 2;
-  display: flex; justify-content: space-between; align-items: center;
-  gap: 1rem; padding: clamp(1.1rem, 2.6vh, 2rem) 0 0;
-  font-size: .5rem; letter-spacing: .2em; color: var(--text-muted);
-}
-.hfoot__stage { color: var(--aqua); }
-
-/* language-scoped copy that is not part of the data-t dictionary */
-html[lang="zh-CN"] .hx-en { display: none !important; }
-html:not([lang="zh-CN"]) .hx-zh { display: none !important; }
 
 @media (max-width: 860px) {
-  .hero { padding-top: 84px; }
-  .hero__grid { grid-template-columns: 1fr; order: 1; }
-  .hglass { grid-column: 1; margin: 0; min-height: 0; }
-  .hero__title { font-size: clamp(2rem, 8.5vw, 2.8rem); }
-  .hero__art {
-    position: relative; right: auto; bottom: auto;
-    width: 100%; height: 100vw;
-    order: 2; opacity: .3;
-    margin-top: clamp(1.6rem, 4vh, 2.4rem);
-  }
-  .hero__meta { order: 3; flex-direction: column; align-items: flex-start; gap: 8px; }
-  .hglass__core { padding: 2rem 0; }
-  .ld__stage { gap: 1rem; }
-  .ld__ring { width: 92px; height: 92px; }
-  .ld__num { font-size: clamp(6rem, 30vw, 11rem); }
-  .ld__code { display: none; }
-  .ld__corner { width: 14px; height: 14px; }
+  .hero__hud-status, .hero__hud-clock { display: none; }
+  .hero__scroll { bottom: 58px; font-size: 10px; }
+  .hero__badge { letter-spacing: .22em; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hx__glow, .hglass::before { animation: none; }
-  .hglass .hero__title::after { display: none; }
-  .hglass .hero__title .k { translate: none; scale: none; }
+  .hero { height: 100svh; }
+  .hero__scroll { animation: none; }
 }
-
-/* the hero footer now carries a single edition label, flush right */
-.hfoot--end { justify-content: flex-end; }

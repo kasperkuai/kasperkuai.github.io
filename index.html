@@ -280,71 +280,83 @@
   </div>
   <div class="albums" data-albums>
     <div class="albums__rail" data-albums-rail>
-      <button class="album" type="button" data-album data-tone="46,143,196" data-href="case.html?p=virtuwear" data-cursor="view" aria-label="AI VIRTUAL TRY-ON">
+      <button class="album album--feature" type="button" data-album data-tone="46,143,196" data-href="case.html?p=virtuwear"  data-cursor="view" aria-label="AI VIRTUAL TRY-ON">
         <span class="album__face">
           <img src="assets/img/live-virtuwear.webp" alt="AI Virtual Try-On key visual: a live model in a silver top beside a wireframed body, with a garment picker and a body-tracking / Unreal Engine / real-time rendering pipeline" width="1600" height="900" loading="lazy" decoding="async">
           <span class="album__no">01</span>
           <span class="album__cap" data-t="w1.s">VIRTUWEAR</span>
-          <span class="album__full" hidden data-t="w1.t">AI VIRTUAL TRY-ON</span>
-          <span class="album__cat" hidden data-t="w1.c">AI / COMPUTER VISION / UNREAL ENGINE</span>
-          <span class="album__desc" hidden data-t="w1.d">A real-time fitting pipeline: 13 landmarks in Python, one UDP hop, a cloth-solved garment in Unreal at 30 fps.</span>
         </span>
-        <span class="album__spine" aria-hidden="true"></span>
+        <span class="album__body">
+          <span class="album__full" data-t="w1.t">AI VIRTUAL TRY-ON</span>
+          <span class="album__cat" data-t="w1.c">AI / COMPUTER VISION / UNREAL ENGINE</span>
+          <span class="album__desc" data-t="w1.d">A real-time fitting pipeline: 13 landmarks in Python, one UDP hop, a cloth-solved garment in Unreal at 30 fps.</span>
+          <span class="album__decision"><b data-t="dec.label">Decision</b> <span data-t="w1.dec">The pipeline is the product: 13 landmarks, one UDP hop, 30 fps.</span></span>
+        </span>
       </button>
-      <button class="album album--plate" type="button" data-album data-tone="111,91,214" data-plate="#6F5BD6" data-href="case.html?p=research" data-cursor="view" aria-label="AI RESEARCH ASSISTANT">
+      <button class="album album--plate" type="button" data-album data-tone="111,91,214" data-href="case.html?p=research"  data-plate="#6F5BD6" data-cursor="view" aria-label="AI RESEARCH ASSISTANT">
         <span class="album__face">
           <span class="album__plate" aria-hidden="true"><b>AI</b></span>
           <span class="album__no">02</span>
           <span class="album__cap" data-t="w2.s">RESEARCH</span>
-          <span class="album__full" hidden data-t="w2.t">AI RESEARCH ASSISTANT</span>
-          <span class="album__cat" hidden data-t="w2.c">AI / LLM / PRODUCT UX</span>
-          <span class="album__desc" hidden data-t="w2.d">Reading-heavy research, restructured: upload, extract, compare, cite. Concept design with an explicit capability map.</span>
         </span>
-        <span class="album__spine" aria-hidden="true"></span>
+        <span class="album__body">
+          <span class="album__full" data-t="w2.t">AI RESEARCH ASSISTANT</span>
+          <span class="album__cat" data-t="w2.c">AI / LLM / PRODUCT UX</span>
+          <span class="album__desc" data-t="w2.d">Reading-heavy research, restructured: upload, extract, compare, cite. Concept design with an explicit capability map.</span>
+          <span class="album__decision"><b data-t="dec.label">Decision</b> <span data-t="w2.dec">Four verbs only — upload, extract, compare, cite.</span></span>
+        </span>
       </button>
-      <button class="album" type="button" data-album data-tone="199,76,122" data-href="case.html?p=pillow" data-cursor="view" aria-label="SMART BEAUTY PILLOW">
+      <button class="album" type="button" data-album data-tone="199,76,122" data-href="case.html?p=pillow"  data-cursor="view" aria-label="SMART BEAUTY PILLOW">
         <span class="album__face">
           <img src="assets/img/live-pillow.webp" alt="A sculptural pillow on a bed at night, dim warm light" width="1600" height="900" loading="lazy" decoding="async">
           <span class="album__no">03</span>
           <span class="album__cap" data-t="w3.s">PILLOW</span>
-          <span class="album__full" hidden data-t="w3.t">SMART BEAUTY PILLOW</span>
-          <span class="album__cat" hidden data-t="w3.c">SMART HARDWARE / PRODUCT UX / EI PAPER</span>
-          <span class="album__desc" hidden data-t="w3.d">A contoured pillow with lateral air cells — 42 interviews, 11 parts modelled in Blender, one EI paper as second author.</span>
         </span>
-        <span class="album__spine" aria-hidden="true"></span>
+        <span class="album__body">
+          <span class="album__full" data-t="w3.t">SMART BEAUTY PILLOW</span>
+          <span class="album__cat" data-t="w3.c">SMART HARDWARE / PRODUCT UX / EI PAPER</span>
+          <span class="album__desc" data-t="w3.d">A contoured pillow with lateral air cells — 42 interviews, 11 parts modelled in Blender, one EI paper as second author.</span>
+          <span class="album__decision"><b data-t="dec.label">Decision</b> <span data-t="w3.dec">42 interviews before a single curve was drawn.</span></span>
+        </span>
       </button>
-      <button class="album" type="button" data-album data-tone="63,167,105" data-href="case.html?p=ecorea" data-cursor="view" aria-label="ECOREA — A LIVING WORLD">
+      <button class="album" type="button" data-album data-tone="63,167,105" data-href="case.html?p=ecorea"  data-cursor="view" aria-label="ECOREA — A LIVING WORLD">
         <span class="album__face">
           <img src="assets/img/ecorea-main.webp" alt="ECOREA title screen: sunlit forest ruins, waterfalls and a leaf-tailed spirit companion" width="1536" height="960" loading="lazy" decoding="async">
           <span class="album__no">04</span>
           <span class="album__cap" data-t="w4.s">ECOREA</span>
-          <span class="album__full" hidden data-t="w4.t">ECOREA — A LIVING WORLD</span>
-          <span class="album__cat" hidden data-t="w4.c">3D ADVENTURE / ECO-RESTORATION / LEVEL &amp; UI</span>
-          <span class="album__desc" hidden data-t="w4.d">A third-person eco-adventure: follow a leaf-tailed companion, clean a polluted river and bring the ruins back to green.</span>
         </span>
-        <span class="album__spine" aria-hidden="true"></span>
+        <span class="album__body">
+          <span class="album__full" data-t="w4.t">ECOREA — A LIVING WORLD</span>
+          <span class="album__cat" data-t="w4.c">3D ADVENTURE / ECO-RESTORATION / LEVEL &amp; UI</span>
+          <span class="album__desc" data-t="w4.d">A third-person eco-adventure: follow a leaf-tailed companion, clean a polluted river and bring the ruins back to green.</span>
+          <span class="album__decision"><b data-t="dec.label">Decision</b> <span data-t="w4.dec">Restore one link and the whole web heals.</span></span>
+        </span>
       </button>
-      <button class="album" type="button" data-album data-tone="217,90,43" data-href="case.html?p=culinary-connect" data-cursor="view" aria-label="HONG KONG CHA CHAAN TENG">
+      <button class="album" type="button" data-album data-tone="217,90,43" data-href="case.html?p=culinary-connect"  data-cursor="view" aria-label="HONG KONG CHA CHAAN TENG">
         <span class="album__face">
           <img src="assets/img/live-culinary.webp" alt="A visitor holding up a phone ordering card inside a cha chaan teng booth" width="1600" height="900" loading="lazy" decoding="async">
           <span class="album__no">05</span>
           <span class="album__cap" data-t="w5.s">CHA CHAAN TENG</span>
-          <span class="album__full" hidden data-t="w5.t">HONG KONG CHA CHAAN TENG</span>
-          <span class="album__cat" hidden data-t="w5.c">CULTURAL RESEARCH / VISUAL NARRATIVE / EXPERIENCE</span>
-          <span class="album__desc" hidden data-t="w5.d">Turning Cantonese ordering shorthand into an 11-screen ordering card a visitor can hold up to the waiter.</span>
         </span>
-        <span class="album__spine" aria-hidden="true"></span>
+        <span class="album__body">
+          <span class="album__full" data-t="w5.t">HONG KONG CHA CHAAN TENG</span>
+          <span class="album__cat" data-t="w5.c">CULTURAL RESEARCH / VISUAL NARRATIVE / EXPERIENCE</span>
+          <span class="album__desc" data-t="w5.d">Turning Cantonese ordering shorthand into an 11-screen ordering card a visitor can hold up to the waiter.</span>
+          <span class="album__decision"><b data-t="dec.label">Decision</b> <span data-t="w5.dec">The card speaks Cantonese so the visitor doesn't have to.</span></span>
+        </span>
       </button>
-      <button class="album" type="button" data-album data-tone="166,206,46" data-href="case.html?p=ui-studio" data-cursor="view" aria-label="KASPER UI STUDIO">
+      <button class="album" type="button" data-album data-tone="166,206,46" data-href="case.html?p=ui-studio"  data-cursor="view" aria-label="KASPER UI STUDIO">
         <span class="album__face">
           <img src="assets/img/scene-ui.webp" alt="A matrix of thin-line interface icons on a black grid" width="1536" height="960" loading="lazy" decoding="async">
           <span class="album__no">06</span>
           <span class="album__cap" data-t="w6.s">UI STUDIO</span>
-          <span class="album__full" hidden data-t="w6.t">KASPER UI STUDIO</span>
-          <span class="album__cat" hidden data-t="w6.c">DESIGN SYSTEM / ICONOGRAPHY / MOTION</span>
-          <span class="album__desc" hidden data-t="w6.d">36 icons, eight motion behaviours, one token file — a public repo and a live, filterable matrix.</span>
         </span>
-        <span class="album__spine" aria-hidden="true"></span>
+        <span class="album__body">
+          <span class="album__full" data-t="w6.t">KASPER UI STUDIO</span>
+          <span class="album__cat" data-t="w6.c">DESIGN SYSTEM / ICONOGRAPHY / MOTION</span>
+          <span class="album__desc" data-t="w6.d">36 icons, eight motion behaviours, one token file — a public repo and a live, filterable matrix.</span>
+          <span class="album__decision"><b data-t="dec.label">Decision</b> <span data-t="w6.dec">One token file, 36 icons, zero exceptions.</span></span>
+        </span>
       </button>
     </div>
 
@@ -452,13 +464,14 @@
 </section>
 
 <section class="sec wrap">
-  <div class="shead" data-rv>
+  <div class="shead shead--minor" data-rv>
     <span class="shead__no">03</span>
     <h2 class="shead__title disp"><span class="mask"><span data-t="sec.about">BEHIND THE INTERFACE</span></span></h2>
     <p class="shead__note mono" data-t="sec.aboutNote">Fashion design → digital media → AI product.</p>
   </div>
   <div class="split">
     <div class="split__txt" data-rv>
+      <p class="mono split__meta">N 30.59° — WUHAN, CN</p>
       <p class="abt__lede" data-t="abt.ledeHome">I learned clothes first. Then interfaces. Both are about the distance between a person and a thing.</p>
       <div class="body-copy" style="margin-top:1.6rem">
         <p data-t="abt.p1Home">Trained in fashion and apparel design at Wuhan Business University, I moved into interaction design in my first year and never really left. A pattern is an interface for the body; a flow is a layout for behaviour.</p>

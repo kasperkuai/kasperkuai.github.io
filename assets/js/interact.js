@@ -55,4 +55,10 @@
     var media = card.querySelector('.pcard__media');
     if (media) bindTilt(card, media, false);
   });
+
+  /* ---- feat turntable: the whole sculpture stage leans toward the
+     cursor, while the image inside keeps its own idle drift -------- */
+  var feat = doc.querySelector('.feat');
+  var stage = feat && feat.querySelector('[data-feat-stage]');
+  if (feat && stage) bindTilt(feat, stage, false);
 })();

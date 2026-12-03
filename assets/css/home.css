@@ -244,7 +244,9 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gap);
-  background: #060708;
+  /* transparent: the flowing-water atmosphere (.atmos, chrome waves)
+     shows through, and the frosted .hglass blurs it. */
+  background: transparent;
   isolation: isolate;
 }
 /* mote: right 5 columns, behind the copy; the text column bleeds 1 col over
@@ -326,6 +328,16 @@
   margin: 0;
   min-height: 0;
   display: flex; flex-direction: column; justify-content: center;
+  /* frosted glass over the flowing water: translucent dark + blur, so the
+     chrome waves behind show through softened. */
+  background: rgba(9, 10, 11, .42);
+  backdrop-filter: blur(22px) saturate(1.25);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  border: 1px solid rgba(246, 239, 227, .09);
+  border-radius: 3px;
+  padding: clamp(1.6rem, 3vw, 2.8rem);
+  overflow: hidden;
+}
   padding: clamp(1.3rem, 2.6vw, 2.4rem) clamp(1.3rem, 2.6vw, 2.4rem) clamp(1.3rem, 2.6vw, 2.4rem) 0;
   border: 0;
   border-radius: 0;
@@ -404,8 +416,8 @@
   letter-spacing: .22em;
   color: var(--text-muted); margin: 0;
 }
-/* the sculpture, right half — the same IRIDESCENT FORM render as the
-   Featured Experiment. Screen blend drops its black studio void. */
+/* the live 3D model, right half — a canvas, not an image. Fades in once
+   the model has loaded (.is-live); before that the water shows through. */
 .hero__art {
   position: relative; z-index: 1;
   grid-column: 7 / 13;
@@ -414,20 +426,11 @@
   pointer-events: none;
   min-height: 420px;
 }
-.hero__art img {
-  position: relative; z-index: 2;
-  width: 100%; height: auto; max-height: 94vh;
-  object-fit: contain;
-  mix-blend-mode: screen;
+.hero__art canvas {
+  width: 100%; height: 100%; display: block;
+  opacity: 0; transition: opacity 1s ease .1s;
 }
-.hero__orbit {
-  position: absolute; z-index: 1;
-  width: 88%; aspect-ratio: 2 / 1;
-  border: 1px solid rgba(246,239,227,.16);
-  border-radius: 50%;
-  transform: translate(-50%, -50%) rotate(-14deg);
-  top: 50%; left: 50%;
-}
+.hero__art.is-live canvas { opacity: 1; }
 /* plain-text secondary button, per the reference. */
 .btn--text {
   border-color: transparent;
@@ -553,7 +556,7 @@ html:not([lang="zh-CN"]) .hx-zh { display: none !important; }
   .hglass .hero__title { font-size: clamp(1.9rem, 8.5vw, 2.7rem); }
   .hero__name { font-size: clamp(3rem, 16vw, 4.6rem); }
   .hero__art { grid-column: 1; grid-row: 2; min-height: 0; margin-top: clamp(1.6rem, 4vh, 2.4rem); }
-  .hero__art img { max-height: 42vh; }
+  .hero__art canvas { max-height: 42vh; }
   .hglass__core { padding: 2rem 0; }
   .hglass__role { font-size: 1rem; max-width: 52ch; }
   .hglass__coord { text-align: left; }

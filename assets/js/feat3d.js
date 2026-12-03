@@ -1,33 +1,46 @@
 /* ==========================================================================
-   FEAT 3D — IRIDESCENT FORM, materials step.
+   FEAT 3D — IRIDESCENT FORM: geometry + materials + living animation.
    The geometry (assets/js/iridescent-form.js) is two intertwined swept
-   solids: a twisted Möbius band and a coil wound around it. This file
-   gives them their finish:
+   solids: a twisted Möbius band and a coil wound around it.
 
+   MATERIALS
    BAND  — LIQUID CHROME. MeshPhysicalMaterial, metalness 1, roughness
            0.06, clearcoat 1. Its black/white flowing reflections come
-           from the environment, not from a texture: the studio env below
-           is painted with large white softboxes against large dark
-           voids, so the broad ribbon faces read as liquid mirror.
-   WRAP  — TRANSPARENT IRIDESCENT GLASS. MeshPhysicalMaterial with
-           real transmission (refraction through the transmission render
-           target), thickness 0.45, ior 1.5, full iridescence (pale blue /
-           silver / violet thin-film), and a procedural roughness+bump
+           from the environment: the studio env below is painted with
+           large white softboxes against large dark voids.
+   WRAP  — TRANSPARENT IRIDESCENT GLASS. MeshPhysicalMaterial with real
+           transmission (thickness 0.45, ior 1.5), full iridescence
+           (pale blue / silver / violet), and a procedural roughness+bump
            map: fine grain, soft frosted patches, tiny bubble rings.
-           Clearcoat gives the hard edge highlights.
 
-   ENVIRONMENT — a painted studio "HDRI": a 2048x1024 equirect canvas
-   (ceiling softbox, key + cool windows, warm floor bounce, violet and
-   cyan bands, acid slit, hard white slits, faint rainbow wash, sparkle
-   points), PMREM-filtered. No external HDR file is fetched, so the page
-   has no extra network weight; the same canvas is the only light source
-   the PBR materials reflect. If a photographed HDRI is wanted later,
-   swap makeEnvTexture for an RGBELoader load — the materials need no
-   other change.
+   ENVIRONMENT — a painted studio "HDRI": a 2048x1024 equirect canvas,
+   PMREM-filtered. No external HDR file is fetched, so the page has no
+   extra network weight.
 
-   TRANSPARENCY ORDER — the chrome band is opaque, so it renders into
-   the transmission target first and the glass refracts it correctly.
-   The glass is FrontSide, closed-solid, winding verified 100%.
+   ANIMATION — a living sculpture, not a turntable. Everything is driven
+   by accumulated time t (seconds, summed from delta time) so the speed
+   is identical at any frame rate, and every motion is slow, sine-based
+   and restrained:
+     1. turntable: slow Y rotation, speed breathing gently (not constant
+        — constant speed reads mechanical), eased in over ~2.5 s.
+     2. float: two slow harmonics, total travel ~6 cm.
+     3. glass breathing: the coil's vertices are displaced along their
+        normals by two travelling waves (max ~0.018 world units — well
+        inside the 0.083 self-clearance and 0.128 band clearance, so it
+        can never intersect). Pure sine waves with integer cycles along
+        the coil, so the seam stays closed.
+     4. flowing light on the chrome: the key light sweeps slowly around
+        its home direction, the rim light drifts on a small Lissajous,
+        the violet accent breathes, and the chrome's env intensity
+        shimmers — highlights travel across the metal.
+     5. iridescence: the thin-film colours already shift with viewing
+        angle as the form turns (that is physical, in the material);
+        iridescenceIOR breathes slowly on top, so the hues drift.
+     6. layering: the coil sways a few degrees relative to the band, so
+        the two surfaces never read as one solid; the glass also
+        refracts the chrome behind it, which is real depth.
+   requestAnimationFrame, delta time throughout, infinite loop, nothing
+   pre-rendered — no video, no GIF, no frame sequence.
 
    The still image stays underneath as the fallback: it is only hidden
    after the first WebGL frame renders. No WebGL / no CDN / reduced
@@ -230,10 +243,74 @@
       envMapIntensity: 1.8
     });
     var group = new THREE.Group();
-    group.add(new THREE.Mesh(win.IridescentForm.toGeometry(THREE, form.band), chromeMat));
-    group.add(new THREE.Mesh(win.IridescentForm.toGeometry(THREE, form.wrap), glassMat));
+    var bandMesh = new THREE.Mesh(win.IridescentForm.toGeometry(THREE, form.band), chromeMat);
+    var coilMesh = new THREE.Mesh(win.IridescentForm.toGeometry(THREE, form.wrap), glassMat);
+    group.add(bandMesh);
+    group.add(coilMesh);
     group.position.set(0.85, 0, 0);
     scene.add(group);
+
+    /* ---- glass breathing: per-vertex state for the coil ------------- */
+    var coilGeo = coilMesh.geometry;
+    var coilBase = new Float32Array(coilGeo.attributes.position.array);
+    var coilNormal = new Float32Array(coilGeo.attributes.normal.array);
+    var coilU = new Float32Array(coilGeo.attributes.position.count);
+    var uvAttr = coilGeo.attributes.uv;
+    for (var vi = 0; vi < coilU.length; vi++) coilU[vi] = uvAttr.getX(vi);
+    coilGeo.computeBoundingSphere();
+    if (coilGeo.boundingSphere) coilGeo.boundingSphere.radius += 0.05;
+
+    function deformCoil(time) {
+      var pos = coilGeo.attributes.position;
+      var arr = pos.array;
+      var n = pos.count;
+      for (var i = 0; i < n; i++) {
+        var u = coilU[i];
+        /* two travelling waves, integer cycles along the coil so the
+           seam stays closed; max |d| = 0.018, far inside clearance */
+        var d = 0.012 * Math.sin(u * 4 * Math.PI - time * 0.9)
+              + 0.006 * Math.sin(u * 6 * Math.PI + time * 0.55);
+        var i3 = i * 3;
+        arr[i3]     = coilBase[i3]     + coilNormal[i3]     * d;
+        arr[i3 + 1] = coilBase[i3 + 1] + coilNormal[i3 + 1] * d;
+        arr[i3 + 2] = coilBase[i3 + 2] + coilNormal[i3 + 2] * d;
+      }
+      pos.needsUpdate = true;
+    }
+
+    /* ---- the living part: all motion from accumulated time ---------- */
+    var t = 0;    /* animation time, seconds, summed from delta time */
+    var spin = 0; /* accumulated turntable angle, radians */
+    function animate(dt) {
+      t += dt;
+      /* 1. turntable: slow Y rotation, right-to-left. Speed breathes
+         gently (0.19–0.31 rad/s) instead of running constant, and
+         eases in over the first ~2.5 s so it never starts abruptly. */
+      var ease = Math.min(1, t / 2.5);
+      ease = ease * ease * (3 - 2 * ease);
+      spin += dt * 0.25 * (1 + 0.25 * Math.sin(t * 0.08)) * ease;
+      group.rotation.y = -spin;
+      /* 2. float: two slow harmonics, ~6 cm total travel */
+      group.position.y = 0.05 * Math.sin(t * 0.5) + 0.015 * Math.sin(t * 0.83 + 1.3);
+      /* 3. glass breathing */
+      deformCoil(t);
+      /* 4. flowing light on the chrome: the key light sweeps slowly
+         around its home direction (-4, 5, 6); the rim light drifts on
+         a small Lissajous; the violet accent and the chrome's env
+         intensity breathe. Highlights travel across the metal. */
+      var a = -0.588 + 0.35 * Math.sin(t * 0.1);
+      key.position.set(7.2 * Math.sin(a), 5 + 0.8 * Math.sin(t * 0.13), 7.2 * Math.cos(a));
+      rim.position.set(-3.4 + 0.8 * Math.sin(t * 0.09),
+                      -2.2 + 0.5 * Math.sin(t * 0.07 + 2),
+                      2.4 + 0.6 * Math.sin(t * 0.12));
+      violet.intensity = 6 + 1.5 * Math.sin(t * 0.7);
+      chromeMat.envMapIntensity = 1.45 + 0.08 * Math.sin(t * 0.5);
+      /* 5. iridescence drifts: thin-film colour already shifts with
+         viewing angle as the form turns; the IOR breathes slowly on top */
+      glassMat.iridescenceIOR = 1.3 + 0.06 * Math.sin(t * 0.42);
+      /* 6. layering: the coil sways a few degrees relative to the band */
+      coilMesh.rotation.y = 0.06 * Math.sin(t * 0.12);
+    }
 
     function resize() {
       var w = stage.clientWidth, h = stage.clientHeight;
@@ -254,18 +331,14 @@
     function frame() {
       raf = null;
       var dt = Math.min(clock.getDelta(), 0.05);
-      var t = clock.elapsedTime;
-      /* slow turntable, right-to-left — presentation only, so the
-         materials can be read from all sides */
-      group.rotation.y -= dt * 0.25;
-      group.position.y = Math.sin(t * 0.5) * 0.05;
+      animate(dt);
       renderer.render(scene, camera);
       if (!shown) { shown = true; stage.classList.add('is-gl'); }
       if (visible && !reduced) raf = win.requestAnimationFrame(frame);
     }
 
     if (reduced) {
-      /* one still frame: the model is present, it just does not turn */
+      /* one still frame: the model is present, it just does not move */
       renderer.render(scene, camera);
       stage.classList.add('is-gl');
       return;

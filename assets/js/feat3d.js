@@ -42,6 +42,17 @@
    requestAnimationFrame, delta time throughout, infinite loop, nothing
    pre-rendered — no video, no GIF, no frame sequence.
 
+   INTERACTION — Pointer Events on the stage, one raycast per frame
+   against an invisible proxy sphere to tell "on the sculpture" from
+   "on the empty stage". Mouse hover leans the model toward the cursor
+   (clamped), the wheel dollies the camera a little only while the
+   pointer is on the sculpture (else the page scrolls as normal), touch
+   drags rotate the view while vertical swipes still scroll (the stage
+   has touch-action: pan-y). Everything damps smoothly and eases back
+   to default; the auto-rotation never stops. The old CSS tilt on the
+   stage (interact.js) was removed for this section so the two tilts
+   never stack.
+
    The still image stays underneath as the fallback: it is only hidden
    after the first WebGL frame renders. No WebGL / no CDN / reduced
    motion -> the photograph stays and nothing breaks.
@@ -278,18 +289,133 @@
       pos.needsUpdate = true;
     }
 
+    /* ---- interaction: the model answers the pointer ------------------
+       Pointer Events on the stage; the frame loop does the work
+       (one raycast per frame, damped targets), handlers only record
+       input. Nothing here touches the DOM layout — every response is
+       a rotation inside the canvas or a camera dolly — so the page
+       never jitters.
+       - mouse hover on the sculpture: the model leans toward the
+         cursor (X/Y tilt, clamped ±0.15 / ±0.22 rad) and yaws with it.
+       - mouse leaves: everything eases back to default, slowly.
+       - wheel: ONLY while the pointer is on the sculpture itself, the
+         wheel dollies the camera a little (z 6.2–8.8) and the event is
+         consumed; anywhere else it scrolls the page as normal, so
+         scrolling is never trapped.
+       - touch: horizontal drag rotates the view (clamped ±0.35 /
+         ±0.2 rad) and eases back on release; vertical swipes still
+         scroll the page (touch-action: pan-y on the stage).
+       - auto-rotation never stops: pointer input only adds offsets. */
+    var pointer = { x: 0, y: 0, inside: false, hovering: false, down: false, type: 'mouse', lastX: 0, lastY: 0 };
+    var tilt = { x: 0, y: 0 };
+    var tiltTarget = { x: 0, y: 0 };
+    var drag = { yaw: 0, pitch: 0 };
+    var dragTarget = { yaw: 0, pitch: 0 };
+    var zoom = { z: 7.4, target: 7.4 };
+    var hoverSlow = 1;
+    var raycaster = new THREE.Raycaster();
+    var pointerNDC = new THREE.Vector2();
+    /* hover proxy: a sphere around the form, kept OUT of the scene so
+       it never renders. Radius 1.85 covers the form (max extent
+       ~1.75) with a little finger room. */
+    var proxy = new THREE.Mesh(new THREE.SphereGeometry(1.85, 16, 12), new THREE.MeshBasicMaterial());
+    function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+    function setPointer(e) {
+      var r = stage.getBoundingClientRect();
+      pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+      pointer.y = ((e.clientY - r.top) / r.height) * 2 - 1;
+      pointerNDC.set(pointer.x, -pointer.y);
+      pointer.inside = true;
+      pointer.type = e.pointerType || 'mouse';
+    }
+    stage.addEventListener('pointermove', function (e) {
+      setPointer(e);
+      if (pointer.down && pointer.type !== 'mouse') {
+        var dx = e.clientX - pointer.lastX;
+        var dy = e.clientY - pointer.lastY;
+        dragTarget.yaw = clamp(dragTarget.yaw - dx * 0.004, -0.35, 0.35);
+        dragTarget.pitch = clamp(dragTarget.pitch - dy * 0.003, -0.2, 0.2);
+      }
+      pointer.lastX = e.clientX;
+      pointer.lastY = e.clientY;
+    });
+    stage.addEventListener('pointerdown', function (e) {
+      setPointer(e);
+      pointer.down = true;
+      pointer.lastX = e.clientX;
+      pointer.lastY = e.clientY;
+      try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    function endPointer() {
+      pointer.down = false;
+      dragTarget.yaw = 0;
+      dragTarget.pitch = 0;
+    }
+    stage.addEventListener('pointerup', endPointer);
+    stage.addEventListener('pointercancel', endPointer);
+    stage.addEventListener('pointerleave', function () {
+      pointer.inside = false;
+      pointer.down = false;
+      tiltTarget.x = 0;
+      tiltTarget.y = 0;
+    });
+    stage.addEventListener('wheel', function (e) {
+      if (!pointer.hovering) return; /* off the sculpture: page scrolls */
+      e.preventDefault();
+      e.stopPropagation(); /* keep it from Lenis: this wheel is a zoom */
+      zoom.target = clamp(zoom.target + e.deltaY * 0.0012, 6.2, 8.8);
+    }, { passive: false });
+
     /* ---- the living part: all motion from accumulated time ---------- */
     var t = 0;    /* animation time, seconds, summed from delta time */
     var spin = 0; /* accumulated turntable angle, radians */
     function animate(dt) {
       t += dt;
+      /* interaction: hover test once per frame. The raycast against
+         the proxy sphere is the source of truth for "on the sculpture";
+         the pointer's screen position alone would also fire over the
+         empty stage. The slow Ken Burns drift on the stage wrapper
+         makes the mapping approximate by a few percent — the generous
+         proxy radius absorbs it. */
+      if (pointer.inside) {
+        proxy.position.copy(group.position);
+        proxy.updateMatrixWorld();
+        raycaster.setFromCamera(pointerNDC, camera);
+        pointer.hovering = raycaster.intersectObject(proxy, false).length > 0;
+      } else {
+        pointer.hovering = false;
+      }
+      if (pointer.hovering && !pointer.down) {
+        /* mouse over the model: lean toward the cursor. Left and right
+           give opposite yaw; the lights and the iridescence follow on
+           their own, because the model turns against fixed lights. */
+        tiltTarget.x = clamp(pointer.y * 0.15, -0.15, 0.15);
+        tiltTarget.y = clamp(-pointer.x * 0.22, -0.22, 0.22);
+      } else if (!pointer.down) {
+        tiltTarget.x = 0;
+        tiltTarget.y = 0;
+      }
+      /* follow fast, return slow — the model eases back to default
+         instead of snapping. All damping is exponential in dt, so it
+         feels the same at any frame rate. */
+      var lam = pointer.hovering ? 4 : 1.4;
+      tilt.x = THREE.MathUtils.damp(tilt.x, tiltTarget.x, lam, dt);
+      tilt.y = THREE.MathUtils.damp(tilt.y, tiltTarget.y, lam, dt);
+      drag.yaw = THREE.MathUtils.damp(drag.yaw, dragTarget.yaw, pointer.down ? 6 : 1.4, dt);
+      drag.pitch = THREE.MathUtils.damp(drag.pitch, dragTarget.pitch, pointer.down ? 6 : 1.4, dt);
+      /* resting on the model slows the turntable to 60% so it can be
+         inspected; it never stops. */
+      hoverSlow = THREE.MathUtils.damp(hoverSlow, pointer.hovering ? 0.6 : 1, 2, dt);
+      zoom.z = THREE.MathUtils.damp(zoom.z, zoom.target, 5, dt);
+      camera.position.z = zoom.z;
       /* 1. turntable: slow Y rotation, right-to-left. Speed breathes
          gently (0.19–0.31 rad/s) instead of running constant, and
          eases in over the first ~2.5 s so it never starts abruptly. */
       var ease = Math.min(1, t / 2.5);
       ease = ease * ease * (3 - 2 * ease);
-      spin += dt * 0.25 * (1 + 0.25 * Math.sin(t * 0.08)) * ease;
-      group.rotation.y = -spin;
+      spin += dt * 0.25 * (1 + 0.25 * Math.sin(t * 0.08)) * ease * hoverSlow;
+      group.rotation.y = -spin + tilt.y + drag.yaw;
+      group.rotation.x = tilt.x + drag.pitch;
       /* 2. float: two slow harmonics, ~6 cm total travel */
       group.position.y = 0.05 * Math.sin(t * 0.5) + 0.015 * Math.sin(t * 0.83 + 1.3);
       /* 3. glass breathing */

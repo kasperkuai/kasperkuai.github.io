@@ -56,9 +56,9 @@
     if (media) bindTilt(card, media, false);
   });
 
-  /* ---- feat turntable: the whole sculpture stage leans toward the
-     cursor, while the image inside keeps its own idle drift -------- */
-  var feat = doc.querySelector('.feat');
-  var stage = feat && feat.querySelector('[data-feat-stage]');
-  if (feat && stage) bindTilt(feat, stage, false);
+  /* ---- feat stage: no CSS tilt here anymore. The sculpture answers
+     the pointer inside the canvas (feat3d.js: the model itself leans
+     and yaws, the lights follow). A CSS tilt on the stage would stack
+     on top of it and double the motion. Album and card tilts above
+     are untouched. -------- */
 })();

@@ -53,9 +53,14 @@
    stage (interact.js) was removed for this section so the two tilts
    never stack.
 
-   The still image stays underneath as the fallback: it is only hidden
-   after the first WebGL frame renders. No WebGL / no CDN / reduced
-   motion -> the photograph stays and nothing breaks.
+   INTEGRATION — the scene lives only in the Featured Experiment
+   section of the homepage: it touches nothing else, and the still
+   image underneath is the fallback when WebGL is unavailable. The
+   framing adapts to the screen (computeFit): desktop keeps the
+   sculpture right of centre, narrow screens back the camera out and
+   recentre it so the form is never cropped. WebGL resources are
+   released on a real pagehide (not a bfcache park), and rendering
+   pauses off-screen.
    ========================================================================== */
 (function () {
   'use strict';
@@ -363,7 +368,7 @@
       if (!pointer.hovering) return; /* off the sculpture: page scrolls */
       e.preventDefault();
       e.stopPropagation(); /* keep it from Lenis: this wheel is a zoom */
-      zoom.target = clamp(zoom.target + e.deltaY * 0.0012, 6.2, 8.8);
+      zoom.target = clamp(zoom.target + e.deltaY * 0.0012, fit.z - 1.2, fit.z + 1.4);
     }, { passive: false });
 
     /* ---- the living part: all motion from accumulated time ---------- */
@@ -418,6 +423,8 @@
       group.rotation.x = tilt.x + drag.pitch;
       /* 2. float: two slow harmonics, ~6 cm total travel */
       group.position.y = 0.05 * Math.sin(t * 0.5) + 0.015 * Math.sin(t * 0.83 + 1.3);
+      /* framing: the sculpture's horizontal home eases with the screen */
+      group.position.x = THREE.MathUtils.damp(group.position.x, fit.x, 3, dt);
       /* 3. glass breathing */
       deformCoil(t);
       /* 4. flowing light on the chrome: the key light sweeps slowly
@@ -438,15 +445,33 @@
       coilMesh.rotation.y = 0.06 * Math.sin(t * 0.12);
     }
 
+    /* framing that adapts to the screen: the desktop composition keeps
+       the sculpture right of centre (x 0.85, camera z 7.4). On narrow
+       screens the same framing would crop the form — the camera's
+       half-width is tan(17°) * z * aspect, and the form spans ~1.75
+       world units from the origin — so the camera backs out and the
+       sculpture recentres as the stage narrows. The wheel-zoom range
+       rides on the same base, so zooming never fights the fit. */
+    var fit = { x: 0.85, z: 7.4 };
+    function computeFit() {
+      var a = camera.aspect;
+      if (a >= 1.2) { fit.x = 0.85; fit.z = 7.4; }
+      else if (a >= 0.85) { fit.x = 0.4; fit.z = 8.6; }
+      else { fit.x = 0.1; fit.z = 9.8; }
+      zoom.target = clamp(zoom.target, fit.z - 1.2, fit.z + 1.4);
+      zoom.z = clamp(zoom.z, fit.z - 1.2, fit.z + 1.4);
+    }
     function resize() {
       var w = stage.clientWidth, h = stage.clientHeight;
       if (!w || !h) return;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      computeFit();
     }
     resize();
-    if ('ResizeObserver' in win) new ResizeObserver(resize).observe(stage);
+    var ro = null;
+    if ('ResizeObserver' in win) { ro = new ResizeObserver(resize); ro.observe(stage); }
     win.addEventListener('resize', resize);
 
     var clock = new THREE.Clock();
@@ -463,6 +488,35 @@
       if (visible && !reduced) raf = win.requestAnimationFrame(frame);
     }
 
+    /* release WebGL resources when the page is really gone — not when
+       it is only parked in the back-forward cache (a persisted
+       pagehide means the page may come back, so the context stays).
+       Registered before the reduced-motion early return so it applies
+       in both paths. */
+    win.addEventListener('pagehide', function (e) {
+      if (e.persisted) return;
+      dispose();
+    });
+    function dispose() {
+      if (raf !== null) { win.cancelAnimationFrame(raf); raf = null; }
+      if (io) { io.disconnect(); io = null; }
+      if (ro) { ro.disconnect(); ro = null; }
+      scene.traverse(function (o) {
+        if (o.geometry) o.geometry.dispose();
+        var mats = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+        mats.forEach(function (m) {
+          for (var k in m) {
+            var v = m[k];
+            if (v && v.isTexture) v.dispose();
+          }
+          m.dispose();
+        });
+      });
+      if (scene.environment) scene.environment.dispose();
+      pmrem.dispose();
+      renderer.dispose();
+    }
+
     if (reduced) {
       /* one still frame: the model is present, it just does not move */
       renderer.render(scene, camera);
@@ -470,14 +524,16 @@
       return;
     }
 
+    var io = null;
     if ('IntersectionObserver' in win) {
-      new IntersectionObserver(function (entries) {
+      io = new IntersectionObserver(function (entries) {
         visible = entries[0].isIntersecting;
         if (visible && raf === null) {
           clock.getDelta();
           raf = win.requestAnimationFrame(frame);
         }
-      }, { threshold: 0.05 }).observe(stage);
+      }, { threshold: 0.05 });
+      io.observe(stage);
     }
     raf = win.requestAnimationFrame(frame);
   }

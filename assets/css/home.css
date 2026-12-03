@@ -241,46 +241,37 @@
   position: relative;
   min-height: 100svh;
   padding: clamp(86px, 11vh, 132px) var(--margin) clamp(1.2rem, 3vh, 2.4rem);
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--gap);
-  /* transparent: the flowing-water atmosphere (.atmos, chrome waves)
-     shows through, and the frosted .hglass blurs it. */
-  background: transparent;
+  display: flex; flex-direction: column;
+  /* faint 80px grid over the flowing water — the structure that makes the
+     cover read as designed, not empty. The water still shows through. */
+  background-image:
+    linear-gradient(rgba(246, 239, 227, .02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(246, 239, 227, .02) 1px, transparent 1px);
+  background-size: 80px 80px;
+  background-color: transparent;
   isolation: isolate;
+  overflow: clip;
 }
-/* mote: right 5 columns, behind the copy; the text column bleeds 1 col over
-   it for the editorial overlap. The canvases fill this box, not the viewport. */
+/* the two-column cover grid: statement left, sphere right. */
+.hero__grid {
+  position: relative; z-index: 3;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  column-gap: var(--gap);
+}
 /* mote: kept in the DOM so home.js keeps running (loader ring, glass
-   scroll), but hidden — the reference hero is a clean black field. */
+   scroll), but hidden — the reference hero is a clean field. */
 .hero__mote {
   display: none;
   position: relative;
-  grid-column: 8 / 13;
-  grid-row: 1;
   z-index: 1;
   min-height: 320px;
   overflow: hidden;
   opacity: .5;
   pointer-events: none;
 }
-/* Three.js point-cloud dome — Keita-style background: thousands of tiny
-   particles, slowly turning, fixed behind the cover text. */
-.hero__sphere {
-  position: absolute; inset: 0; z-index: 2;
-  width: 100%; height: 100%;
-  display: block;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 1.2s ease .2s;
-  /* fade the cloud's lower edge so no dots land on the foot meta line */
-  -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 96%);
-  mask-image: linear-gradient(to bottom, #000 76%, transparent 96%);
-}
-.hero__sphere.is-ready { opacity: .85; }
-/* the old stage is retired on the home page only */
-.hero > .hero__stage { display: none; }
-
 .hx {
   position: absolute; inset: 0; z-index: 0;
   width: 100%; height: 100%;
@@ -319,122 +310,55 @@
   background: radial-gradient(88% 80% at 50% 48%, transparent 54%, rgba(6,7,8,.48) 100%);
 }
 
-/* ---- the cover: no sheet, no glass — type and air do it.
-   (Keita-style minimal cover; the frosted panel is retired.) ---- */
+/* ---- the cover: no sheet, no glass — type and air do it. ---- */
 .hglass {
   position: relative; z-index: 3;
-  grid-column: 1 / 8;
-  grid-row: 1;
-  margin: 0;
-  min-height: 0;
+  grid-column: 1;
+  margin: 0; min-height: 0;
   display: flex; flex-direction: column; justify-content: center;
-  /* frosted glass over the flowing water: translucent dark + blur, so the
-     chrome waves behind show through softened. */
-  background: rgba(9, 10, 11, .42);
-  backdrop-filter: blur(22px) saturate(1.25);
-  -webkit-backdrop-filter: blur(22px) saturate(1.25);
-  border: 1px solid rgba(246, 239, 227, .09);
-  border-radius: 3px;
-  padding: clamp(1.6rem, 3vw, 2.8rem);
-  overflow: hidden;
-}
-  padding: clamp(1.3rem, 2.6vw, 2.4rem) clamp(1.3rem, 2.6vw, 2.4rem) clamp(1.3rem, 2.6vw, 2.4rem) 0;
-  border: 0;
-  border-radius: 0;
   background: transparent;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+  border: 0; border-radius: 0;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
   box-shadow: none;
-  overflow: hidden;
-  will-change: transform, opacity;
+  padding: 0;
+  overflow: visible;
 }
-.hglass::before { display: none; }
-
-.hglass__foot {
-  position: relative; display: flex; justify-content: space-between;
-  align-items: baseline; gap: .5rem 1.5rem; flex-wrap: wrap;
-  font-size: 11px; letter-spacing: .08em;
-  color: var(--text-primary); opacity: .45;
-  border-top: 1px solid rgba(246,239,227,.12); padding-top: 1rem;
-  margin-top: clamp(1.6rem, 4vh, 2.6rem);
-}
-.hglass__coord { text-align: right; }
-
 .hglass__core { position: relative; text-align: left; padding: clamp(1rem, 4vh, 3rem) 0; }
-/* eyebrow: mono label with an acid square, per the reference. */
+/* eyebrow: mono label with an acid rule. */
 .hero__eyebrow {
-  display: flex; align-items: center; gap: .7rem;
-  font-size: .72rem; font-weight: 500;
-  letter-spacing: .28em; text-transform: uppercase;
-  color: var(--text-muted); margin: 0 0 clamp(1.1rem, 2.6vh, 1.8rem);
+  display: flex; align-items: center; gap: 12px;
+  font-size: 13px; font-weight: 500;
+  letter-spacing: .15em; text-transform: uppercase;
+  color: var(--text-muted); margin: 0 0 24px;
 }
-.hero__eyebrow::before {
-  content: ""; width: 8px; height: 8px; flex: none;
-  background: var(--accent);
-}
-/* the name as the hero itself — giant bold wordmark, per the reference. */
-.hero__name {
+.eyebrow__line { width: 24px; height: 1px; flex: none; background: var(--accent); }
+/* the statement, not a wordmark: sentence case, medium weight. */
+.hero__title {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(4rem, 10vw, 11rem);
-  line-height: .95;
-  letter-spacing: -.02em;
+  font-weight: 600;
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  line-height: 1.1;
+  letter-spacing: -.03em;
   color: var(--text-primary);
-  margin: 0 0 clamp(1rem, 2.4vh, 1.8rem);
+  margin: 0 0 32px;
+  will-change: transform, opacity, letter-spacing;
 }
-.hero__name sup {
-  font-size: .16em;
-  font-weight: 500;
-  letter-spacing: 0;
-  vertical-align: super;
-  line-height: 0;
+/* CJK statement: the Latin -.03em tracking crowds Chinese squares. */
+html[lang="zh-CN"] .hero__title { letter-spacing: .04em; line-height: 1.35; }
+/* each glyph leans toward the pointer (home.js + kinetic.js). */
+.hero__title .k { translate: var(--kx, 0px) var(--ky, 0px); scale: var(--ks, 1); }
+/* subtitle: the claim under the statement. */
+.hero__sub {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  max-width: 480px;
+  margin: 0 0 48px;
 }
-/* tagline: light, with the last word in acid. */
-.hero__tag {
-  font-weight: 300;
-  font-size: clamp(1.5rem, 2.8vw, 2.5rem);
-  line-height: 1.25;
-  letter-spacing: -.01em;
-  color: var(--text-primary);
-  opacity: .92;
-  margin: 0;
-}
-.hero__tag .hl { color: var(--accent); font-weight: 400; }
-/* Chinese tagline: same air as the big titles — the Latin -.01em tracking
-   crowds CJK characters. */
-html[lang="zh-CN"] .hero__tag { letter-spacing: .05em; line-height: 1.5; }
-/* thin horizontal rule with a tick at the left end. */
-.hero__rule {
-  position: relative;
-  width: 140px; height: 1px;
-  background: rgba(246,239,227,.28);
-  margin: clamp(1.6rem, 3.6vh, 2.4rem) 0 clamp(1.4rem, 3vh, 2rem);
-}
-.hero__rule::before {
-  content: ""; position: absolute; left: 0; top: -5px;
-  width: 1px; height: 11px; background: rgba(246,239,227,.28);
-}
-.hero__keys {
-  font-size: .72rem; font-weight: 500;
-  letter-spacing: .22em;
-  color: var(--text-muted); margin: 0;
-}
-/* the live 3D model, right half — a canvas, not an image. Fades in once
-   the model has loaded (.is-live); before that the water shows through. */
-.hero__art {
-  position: relative; z-index: 1;
-  grid-column: 7 / 13;
-  grid-row: 1;
-  display: flex; align-items: center; justify-content: center;
-  pointer-events: none;
-  min-height: 420px;
-}
-.hero__art canvas {
-  width: 100%; height: 100%; display: block;
-  opacity: 0; transition: opacity 1s ease .1s;
-}
-.hero__art.is-live canvas { opacity: 1; }
-/* plain-text secondary button, per the reference. */
+.hero__sub strong { color: var(--text-primary); font-weight: 500; }
+.hglass__acts { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+/* plain-text secondary button. */
 .btn--text {
   border-color: transparent;
   background: transparent;
@@ -442,101 +366,39 @@ html[lang="zh-CN"] .hero__tag { letter-spacing: .05em; line-height: 1.5; }
 }
 .btn--text::after { display: none; }
 .btn--text:hover { color: var(--accent); background: transparent; border-color: transparent; }
-/* availability dot after Contact in the nav, per the reference. */
+/* availability dot after Contact in the nav. */
 .nav__cta::after {
   content: ""; display: inline-block;
   width: 6px; height: 6px; border-radius: 50%;
   background: var(--accent);
   margin-left: .5rem; vertical-align: middle;
 }
-.hglass__rule {
-  width: 1px; height: clamp(20px, 4vh, 44px); margin: 0 0 clamp(.6rem, 2vh, 1.3rem);
-  background: linear-gradient(to bottom, rgba(198,242,75,.8), transparent);
+/* the tamed sphere: absolute, right and low, dimmed, never intercepting
+   clicks. Fades in once the cloud is drawn (.is-ready on the canvas). */
+.hero__art {
+  position: absolute; right: -5%; bottom: -10%;
+  width: 50vw; height: 50vw;
+  z-index: 1;
+  opacity: .6;
+  pointer-events: none;
 }
-/* the cover title is now a statement, not a wordmark: sentence case,
-   medium weight, restrained size — the name above it stays the anchor. */
-.hglass .hero__title {
-  position: relative;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
-  line-height: 1.08;
-  letter-spacing: -.01em;
-  text-transform: none;
-  margin: 0;
-  color: var(--text-primary);
-  -webkit-text-stroke: 0;
-  text-shadow: none;
-  will-change: transform, opacity, letter-spacing;
+.hero__art canvas {
+  width: 100%; height: 100%; display: block;
+  opacity: 0; transition: opacity 1.2s ease .2s;
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 96%);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent 96%);
 }
-/* each glyph leans toward the pointer; independent translate/scale leave
-   kdrift's transform animation free to keep breathing underneath */
-.hglass .hero__title .k {
-  translate: var(--kx, 0px) var(--ky, 0px);
-  scale: var(--ks, 1);
-  color: inherit;
-  -webkit-text-stroke: 0;
-  text-shadow: none;
+.hero__art canvas.is-ready { opacity: 1; }
+/* the meta strip under the cover: coordinates + counts, quiet mono. */
+.hero__meta {
+  position: relative; z-index: 3;
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: .5rem 1.5rem; flex-wrap: wrap;
+  padding: 24px 0 0;
+  border-top: 1px solid rgba(246, 239, 227, .05);
+  font-size: 11px; letter-spacing: .1em;
+  color: rgba(246, 239, 227, .3);
 }
-/* a specular sweep across the wordmark, sliding with the pointer */
-.hglass .hero__title::after {
-  content: "Kasper";
-  position: absolute; top: 0; left: 50%;
-  transform: translateX(-50%);
-  z-index: 2; pointer-events: none;
-  font: inherit; line-height: inherit; letter-spacing: inherit;
-  white-space: nowrap;
-  color: transparent; -webkit-text-stroke: 0;
-  background: linear-gradient(100deg,
-    transparent 34%, rgba(255,246,226,.92) 45%,
-    rgba(198,242,75,.72) 50%, rgba(255,246,226,.92) 55%, transparent 66%);
-  background-size: 260% 100%;
-  background-position: var(--sheen, 50%) 50%;
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent;
-  opacity: .82;
-  mix-blend-mode: screen;
-}
-/* alternate solid / outline glyphs: a typefoundry sheet, not one font */
-/* no alternating glyph colours on the identity line: one solid voice */
-.hglass .hero__title .k:nth-of-type(3n+1),
-.hglass .hero__title .k:nth-of-type(4n+2) {
-  color: inherit;
-  -webkit-text-stroke: 0;
-}
-.hglass .hero__title::after { display: none; }
-.hglass__suffix {
-  font-family: var(--f-mono, monospace); font-size: .12em; letter-spacing: 0;
-  -webkit-text-stroke: 0; color: var(--acid); vertical-align: top;
-  display: inline-block; margin-top: .8em;
-}
-/* "p" in Kasper has a deep descender; at line-height .8 it falls outside the
-   line box and collided with the role line. Reserve the space instead of
-   letting the glyph sit on the copy. */
-.hglass .hero__title { padding-bottom: .14em; }
-.hglass__role {
-  max-width: 52ch; margin: clamp(1.2rem, 3vh, 2rem) 0 0;
-  font-size: clamp(1rem, 1.6vw, 1.25rem);
-  line-height: 1.65; letter-spacing: 0;
-  color: var(--text-primary);
-  opacity: .72;
-}
-.hglass__role b { color: var(--warm); font-weight: 500; }
-/* one serif italic accent word — the designed contrast in the cover */
-.hglass__role em {
-  font-family: 'Fraunces', 'Songti SC', 'Noto Serif SC', serif;
-  font-style: italic; font-weight: 500; font-size: 1.08em;
-  color: var(--text-primary);
-}
-.hglass__acts { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin-top: clamp(1.4rem, 3.5vh, 2.2rem); }
-.hglass__acts .btn { backdrop-filter: blur(6px); }
-.hglass__morph {
-  display: flex; align-items: center; gap: .7rem;
-  font-size: .5rem; letter-spacing: .18em; color: var(--text-secondary);
-}
-.hglass__track { width: clamp(60px, 9vw, 130px); height: 1px; background: rgba(246,239,227,.18); position: relative; }
-.hglass__track i { position: absolute; inset: 0 auto 0 0; width: 0%; background: var(--acid); box-shadow: 0 0 10px rgba(198,242,75,.7); }
-
 /* ---- the thin status strip under the sheet ---- */
 .hfoot {
   position: relative; z-index: 3;
@@ -552,24 +414,23 @@ html[lang="zh-CN"] .hx-en { display: none !important; }
 html:not([lang="zh-CN"]) .hx-zh { display: none !important; }
 
 @media (max-width: 860px) {
-  .hero { grid-template-columns: 1fr; padding-top: 84px; }
-  .hglass { grid-column: 1; grid-row: 1; margin: 0; min-height: 0; }
-  .hero__mote { grid-column: 1; grid-row: 2; height: 38vh; min-height: 0; opacity: .8; margin-top: clamp(1.6rem, 4vh, 2.4rem); }
-  .hfoot { grid-column: 1; grid-row: 3; }
-  .hglass .hero__title { font-size: clamp(1.9rem, 8.5vw, 2.7rem); }
-  .hero__name { font-size: clamp(3rem, 16vw, 4.6rem); }
-  .hero__art { grid-column: 1; grid-row: 2; min-height: 0; margin-top: clamp(1.6rem, 4vh, 2.4rem); }
-  .hero__art canvas { max-height: 42vh; }
+  .hero { padding-top: 84px; }
+  .hero__grid { grid-template-columns: 1fr; order: 1; }
+  .hglass { grid-column: 1; margin: 0; min-height: 0; }
+  .hero__title { font-size: clamp(2rem, 8.5vw, 2.8rem); }
+  .hero__art {
+    position: relative; right: auto; bottom: auto;
+    width: 100%; height: 100vw;
+    order: 2; opacity: .3;
+    margin-top: clamp(1.6rem, 4vh, 2.4rem);
+  }
+  .hero__meta { order: 3; flex-direction: column; align-items: flex-start; gap: 8px; }
   .hglass__core { padding: 2rem 0; }
-  .hglass__role { font-size: 1rem; max-width: 52ch; }
-  .hglass__coord { text-align: left; }
-  .hglass__foot { flex-direction: column; align-items: flex-start; gap: .4rem; }
   .ld__stage { gap: 1rem; }
   .ld__ring { width: 92px; height: 92px; }
   .ld__num { font-size: clamp(6rem, 30vw, 11rem); }
   .ld__code { display: none; }
   .ld__corner { width: 14px; height: 14px; }
-  .hfoot { flex-direction: column; align-items: flex-start; gap: .4rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hx__glow, .hglass::before { animation: none; }

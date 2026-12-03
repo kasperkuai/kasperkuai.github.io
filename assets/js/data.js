@@ -10,17 +10,12 @@
       about: '关于', resume: '简历', contact: '联系', map: '定位'
     },
     hero: {
-      pos: '产品设计师 · AI / UI / 交互<br>武汉 30.59°N · 2026',
-      eyebrow: '产品设计师 / 创意技术专家',
-      name: 'KASPER<sup>&reg;</sup>',
-      tagline: '设计下一个<span class="hl">未来。</span>',
-      keys: 'PRODUCT · UI/UX · INTERACTION · GAME · AI',
-      morph: '向下滚动，画面会变',
-      l1: '产品', l3: '交互', l4: '与游戏',
-      sub: '把模型的能力，变成拿起来就会用的界面，和越用越想玩的系统。',
-      now: '目前在 · 上海，AI 产品实习',
-      b1: '探索作品', b2: '关于我', scroll: '向下',
-      foot1: '向下滚动', foot2: '06 个项目 · 08 个可交互示例 · 01 篇 EI 论文 · 01 篇 SCI 在投'
+      eyebrow: '蒯义泉 / 产品与 UI 设计师',
+      title: '在复杂中，<br>构建秩序。',
+      sub: '专注于把 AI 的能力，翻译成拿起来就会用的直觉界面。',
+      b1: '查看精选作品', b2: '关于我',
+      meta1: '产品与 UI 设计师 · 武汉 30.59°N 114.31°E',
+      meta2: '06 个项目 · 08 个可交互示例 · 01 篇 SCIE 在投'
     },
     sec: {
       works: '精选信号', worksNote: '一系列关于系统、界面与实验的精选。不仅仅是屏幕像素，更是结构化的解决方案。',

@@ -176,7 +176,10 @@
       glass.style.opacity = (1 - p * 0.5).toFixed(3);
     }
     if (title) {
-      title.style.letterSpacing = (-0.03 + p * 0.16).toFixed(4) + 'em';
+      /* the title's tracking widens as you scroll away. The base differs by
+         language: Latin -.03em, Chinese +.04em (CJK squares crowd at -.03em). */
+      var zh = doc.documentElement.lang === 'zh-CN';
+      title.style.letterSpacing = ((zh ? 0.04 : -0.03) + p * 0.16).toFixed(4) + 'em';
       title.style.opacity = (1 - p * 0.58).toFixed(3);
       nx += (gx - nx) * 0.085;
       ny += (gy - ny) * 0.085;

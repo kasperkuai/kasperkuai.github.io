@@ -31,19 +31,23 @@
     var camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
     camera.position.set(0, 0.4, 6.2);
 
-    // --- the cloud: ~4200 points on a jittered shell, slightly flattened
-    var N = 4200, pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
+    // --- the cloud, tamed: ~3000 fine points, almost all white, 1% acid.
+    // Smaller, dimmer and slower than the first version — a quiet field
+    // behind the statement, not a second hero. Sizes to its own box
+    // (.hero__art, right and low), not the whole hero.
+    var holder = canvas.parentElement;
+    var N = 3000, pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
     var white = new THREE.Color(0xd8dde2), acid = new THREE.Color(0xc7ff4d), c = new THREE.Color();
     var i, r, theta, phi, v = new THREE.Vector3(), shade;
     for (i = 0; i < N; i++) {
       // fibonacci sphere for even coverage, then radial jitter
       phi = Math.acos(1 - 2 * (i + 0.5) / N);
       theta = Math.PI * (1 + Math.sqrt(5)) * i;
-      r = 2.6 + (Math.random() - 0.5) * 0.7;
+      r = 2.0 + (Math.random() - 0.5) * 0.5;
       v.setFromSphericalCoords(r, phi, theta);
       v.y *= 0.72; // dome, not a ball
       pos[i * 3] = v.x; pos[i * 3 + 1] = v.y; pos[i * 3 + 2] = v.z;
-      c.copy(Math.random() < 0.12 ? acid : white);
+      c.copy(Math.random() < 0.01 ? acid : white);
       shade = 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(phi * 2 + theta));
       col[i * 3] = c.r * shade; col[i * 3 + 1] = c.g * shade; col[i * 3 + 2] = c.b * shade;
     }
@@ -51,23 +55,22 @@
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
     var mat = new THREE.PointsMaterial({
-      size: 0.035, sizeAttenuation: true, vertexColors: true,
-      transparent: true, opacity: 0.6, depthWrite: false
+      size: 0.02, sizeAttenuation: true, vertexColors: true,
+      transparent: true, opacity: 0.85, depthWrite: false
     });
     var cloud = new THREE.Points(geo, mat);
     cloud.rotation.x = 0.35;
-    cloud.position.x = 1.3; // densest part sits right, behind the mote
     scene.add(cloud);
 
     function size() {
-      var w = hero.clientWidth, h = hero.clientHeight;
+      var w = holder.clientWidth, h = holder.clientHeight;
       if (!w || !h) return;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
     }
     size();
-    if (win.ResizeObserver) new win.ResizeObserver(size).observe(hero);
+    if (win.ResizeObserver) new win.ResizeObserver(size).observe(holder);
     else win.addEventListener('resize', size);
 
     var clock = new THREE.Clock();

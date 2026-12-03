@@ -169,13 +169,11 @@
     var t = (now || performance.now()) - t0;
     p += (pTarget - p) * 0.075;
 
-    /* the sheet, the wordmark and the readout all answer to the same progress */
+    /* the sheet, the wordmark and the readout all answer to the same progress.
+       No backdrop blur: the cover has no glass panel any more. */
     if (glass) {
       glass.style.transform = 'translate3d(0,' + (p * 26).toFixed(1) + 'px,0) scale(' + (1 - p * 0.045).toFixed(4) + ')';
       glass.style.opacity = (1 - p * 0.5).toFixed(3);
-      var blur = 4 + p * 13;
-      glass.style.backdropFilter = 'blur(' + blur.toFixed(1) + 'px) saturate(135%)';
-      glass.style.webkitBackdropFilter = 'blur(' + blur.toFixed(1) + 'px) saturate(135%)';
     }
     if (title) {
       title.style.letterSpacing = (-0.03 + p * 0.16).toFixed(4) + 'em';

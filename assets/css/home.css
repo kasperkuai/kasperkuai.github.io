@@ -255,7 +255,7 @@
   z-index: 1;
   min-height: 320px;
   overflow: hidden;
-  opacity: .85;
+  opacity: .5;
   pointer-events: none;
 }
 /* the old stage is retired on the home page only */
@@ -299,7 +299,8 @@
   background: radial-gradient(88% 80% at 50% 48%, transparent 54%, rgba(6,7,8,.48) 100%);
 }
 
-/* ---- the frosted sheet ---- */
+/* ---- the cover: no sheet, no glass — type and air do it.
+   (Keita-style minimal cover; the frosted panel is retired.) ---- */
 .hglass {
   position: relative; z-index: 3;
   grid-column: 1 / 9;
@@ -307,29 +308,17 @@
   margin: 0;
   min-height: 0;
   display: flex; flex-direction: column; justify-content: space-between;
-  padding: clamp(1.3rem, 2.6vw, 2.4rem);
-  border: 1px solid rgba(246,239,227,.16);
-  border-radius: 3px;
-  /* thin glass: the field underneath must stay legible through the sheet */
-  background: linear-gradient(140deg, rgba(20,23,26,.17) 0%, rgba(9,11,13,.09) 52%, rgba(16,20,22,.15) 100%);
-  -webkit-backdrop-filter: blur(4px) saturate(135%);
-  backdrop-filter: blur(4px) saturate(135%);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.10),
-    inset 0 0 90px rgba(159,232,224,.045),
-    0 50px 140px rgba(0,0,0,.55);
+  padding: clamp(1.3rem, 2.6vw, 2.4rem) clamp(1.3rem, 2.6vw, 2.4rem) clamp(1.3rem, 2.6vw, 2.4rem) 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
   overflow: hidden;
   will-change: transform, opacity;
 }
-.hglass::before {
-  /* a travelling specular sheen, so the glass reads as glass */
-  content: ""; position: absolute; inset: -40%;
-  background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.055) 48%, transparent 58%);
-  transform: translateX(-30%);
-  animation: hxSheen 9s ease-in-out infinite;
-  pointer-events: none;
-}
-@keyframes hxSheen { 0%, 100% { transform: translateX(-38%) } 50% { transform: translateX(38%) } }
+.hglass::before { display: none; }
 
 .hglass__foot {
   position: relative; display: flex; justify-content: space-between;
@@ -343,9 +332,9 @@
 
 .hglass__core { position: relative; text-align: left; padding: clamp(1rem, 4vh, 3rem) 0; }
 .hglass__eyebrow {
-  font-size: clamp(1rem, 2.4vw, 2rem); font-weight: 500;
-  letter-spacing: .06em; text-transform: uppercase;
-  color: var(--text-secondary); margin: 0 0 clamp(.7rem, 2vh, 1.6rem);
+  font-size: .78rem; font-weight: 500;
+  letter-spacing: .28em; text-transform: uppercase;
+  color: var(--text-muted); margin: 0 0 clamp(.7rem, 2vh, 1.6rem);
 }
 .hglass__rule {
   width: 1px; height: clamp(20px, 4vh, 44px); margin: 0 0 clamp(.6rem, 2vh, 1.3rem);
@@ -355,8 +344,8 @@
   position: relative;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: var(--t-mega);
-  line-height: 1.02;
+  font-size: clamp(3.4rem, 9vw, 8.75rem);
+  line-height: .92;
   letter-spacing: -.03em;
   text-transform: uppercase;
   margin: 0;
@@ -418,6 +407,12 @@
   opacity: .72;
 }
 .hglass__role b { color: var(--warm); font-weight: 500; }
+/* one serif italic accent word — the designed contrast in the cover */
+.hglass__role em {
+  font-family: 'Fraunces', 'Songti SC', 'Noto Serif SC', serif;
+  font-style: italic; font-weight: 500; font-size: 1.08em;
+  color: var(--text-primary);
+}
 .hglass__acts { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin-top: clamp(1.4rem, 3.5vh, 2.2rem); }
 .hglass__acts .btn { backdrop-filter: blur(6px); }
 .hglass__morph {
@@ -446,7 +441,7 @@ html:not([lang="zh-CN"]) .hx-zh { display: none !important; }
   .hglass { grid-column: 1; grid-row: 1; margin: 0; min-height: 0; }
   .hero__mote { grid-column: 1; grid-row: 2; height: 38vh; min-height: 0; opacity: .8; margin-top: clamp(1.6rem, 4vh, 2.4rem); }
   .hfoot { grid-column: 1; grid-row: 3; }
-  .hglass .hero__title { font-size: clamp(2.5rem, 6vw, 5rem); }
+  .hglass .hero__title { font-size: clamp(2.6rem, 13vw, 4.2rem); }
   .hglass__core { padding: 2rem 0; }
   .hglass__role { font-size: 1rem; max-width: 52ch; }
   .hglass__coord { text-align: left; }

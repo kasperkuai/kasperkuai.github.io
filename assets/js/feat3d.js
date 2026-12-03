@@ -1,20 +1,17 @@
 /* ==========================================================================
-   FEAT 3D — the Featured Experiment is a real-time 3D chrome knot, not a
-   photograph. A torus knot (the same topology as the sculpture in the old
-   still) rendered with Three.js. It turns right-to-left: rotation.y
-   decreases, so the front of the knot travels toward the left, with a
-   slow helical bob for the spiral read.
+   FEAT 3D — the Featured Experiment is a real-time 3D sculpture, not a
+   photograph. The model is IRIDESCENT FORM (assets/js/iridescent-form.js):
+   two intertwined parametric surfaces — a twisted Möbius ribbon and a
+   coil wound around it, threading the central hole. Both are swept
+   BufferGeometry solids with analytic normals, centred on the origin.
 
-   MATERIAL — three materials, strictly following the reference still:
-   (1) liquid chrome knot — metalness 1, roughness 0.045, clearcoat,
-       a touch of iridescence for the faint rainbow the reference has;
-   (2) frosted-glass hoop — transparent, iridescent, the rainbow ribbon;
-   (3) thin ivory ring — matte ceramic, the milky core of the reference.
-   The chrome only looks like chrome because of what it reflects, so the
-   environment is a hand-painted high-contrast studio: near-black room,
-   sharp white window strips, one warm floor bounce, one acid edge.
-   Sharp strips in the env = sharp streaks on the metal. A flat grey
-   env is what made the first version look cheap.
+   GEOMETRY FIRST: the material here is deliberately plain — two flat
+   neutral greys, just enough apart to tell the surfaces apart — so the
+   form can be judged on its own. No iridescence, no chrome, no
+   choreographed animation yet; that is the next step, once the geometry
+   is approved. The sculpture turns slowly (right-to-left, as before)
+   only so it can be seen from all sides.
+
    The still image stays underneath as the fallback: it is only hidden
    after the first WebGL frame renders. No WebGL / no CDN / reduced
    motion -> the photograph stays and nothing breaks.
@@ -82,6 +79,7 @@
 
   function init() {
     var THREE = win.THREE;
+    if (!win.IridescentForm) return; /* geometry module missing: keep the photo */
     var renderer;
     try {
       renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
@@ -106,56 +104,26 @@
     scene.add(rim);
     scene.add(new THREE.AmbientLight(0xffffff, 0.12));
 
-    /* ---- (1) liquid chrome knot --------------------------------------- */
-    var knot = new THREE.Mesh(
-      new THREE.TorusKnotGeometry(1.02, 0.33, 340, 48, 2, 3),
-      new THREE.MeshPhysicalMaterial({
-        color: 0xffffff,
-        metalness: 1,
-        roughness: 0.045,
-        clearcoat: 1,
-        clearcoatRoughness: 0.06,
-        iridescence: 0.7,
-        iridescenceIOR: 1.3,
-        envMapIntensity: 1.5
-      })
-    );
-    knot.position.set(0.85, 0, 0);
-    knot.rotation.x = 0.35;
-    scene.add(knot);
-
-    /* ---- (2) frosted-glass hoop, the rainbow ribbon ------------------- */
-    var hoop = new THREE.Mesh(
-      new THREE.TorusGeometry(1.95, 0.09, 24, 160),
-      new THREE.MeshPhysicalMaterial({
-        color: 0xdfeef2,
-        metalness: 0,
-        roughness: 0.06,
-        transparent: true,
-        opacity: 0.38,
-        side: THREE.DoubleSide,
-        depthWrite: false,
-        clearcoat: 1,
-        clearcoatRoughness: 0.05,
-        iridescence: 1,
-        iridescenceIOR: 1.3,
-        envMapIntensity: 3.0
-      })
-    );
-    hoop.position.set(0.85, 0, -0.4);
-    hoop.rotation.set(1.15, 0.2, 0);
-    scene.add(hoop);
-
-    /* ---- (3) thin ivory ring, the milky core -------------------------- */
-    var ivory = new THREE.Mesh(
-      new THREE.TorusGeometry(2.35, 0.03, 12, 180),
-      new THREE.MeshStandardMaterial({
-        color: 0xf4efe6, metalness: 0, roughness: 0.38, envMapIntensity: 0.7
-      })
-    );
-    ivory.position.set(0.85, 0, -0.7);
-    ivory.rotation.set(1.25, -0.15, 0);
-    scene.add(ivory);
+    /* ---- IRIDESCENT FORM: Möbius band + wrap coil --------------------
+       Geometry is origin-centred; the group offset (x = 0.85) is only
+       the section's composition (title left, sculpture right). */
+    var form = win.IridescentForm.buildForm();
+    /* plain neutral materials on purpose — geometry review, not the
+       final iridescent finish. Two close greys, just enough apart to
+       read the two surfaces. */
+    var bandMat = new THREE.MeshStandardMaterial({
+      color: 0xe9e7e2, roughness: 0.55, metalness: 0.08,
+      side: THREE.DoubleSide, envMapIntensity: 0.35
+    });
+    var wrapMat = new THREE.MeshStandardMaterial({
+      color: 0xdde3e6, roughness: 0.55, metalness: 0.08,
+      side: THREE.DoubleSide, envMapIntensity: 0.35
+    });
+    var group = new THREE.Group();
+    group.add(new THREE.Mesh(win.IridescentForm.toGeometry(THREE, form.band), bandMat));
+    group.add(new THREE.Mesh(win.IridescentForm.toGeometry(THREE, form.wrap), wrapMat));
+    group.position.set(0.85, 0, 0);
+    scene.add(group);
 
     function resize() {
       var w = stage.clientWidth, h = stage.clientHeight;
@@ -177,13 +145,10 @@
       raf = null;
       var dt = Math.min(clock.getDelta(), 0.05);
       var t = clock.elapsedTime;
-      /* right-to-left: rotation.y decreasing moves the front toward -x */
-      knot.rotation.y -= dt * 0.32;
-      knot.rotation.x = 0.35 + Math.sin(t * 0.3) * 0.08;
-      knot.position.y = Math.sin(t * 0.5) * 0.06;
-      hoop.rotation.y += dt * 0.14;
-      hoop.rotation.x = 1.15 + Math.sin(t * 0.22) * 0.05;
-      ivory.rotation.y -= dt * 0.1;
+      /* slow turntable, right-to-left — presentation only, so the
+         form can be seen from all sides while the geometry is reviewed */
+      group.rotation.y -= dt * 0.25;
+      group.position.y = Math.sin(t * 0.5) * 0.05;
       renderer.render(scene, camera);
       if (!shown) { shown = true; stage.classList.add('is-gl'); }
       if (visible && !reduced) raf = win.requestAnimationFrame(frame);

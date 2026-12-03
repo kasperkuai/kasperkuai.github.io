@@ -11,7 +11,7 @@
     },
     hero: {
       pos: '产品设计师 · AI / UI / 交互<br>武汉 30.59°N · 2026',
-      eyebrow: '你好，我是 Kasper',
+      name: '蒯义泉',
       title: '产品与<br>UI 设计师',
       role: '做 <b>AI 产品</b>、搭界面系统，也做让人<em>玩了还想玩</em>的交互。',
       morph: '向下滚动，画面会变',

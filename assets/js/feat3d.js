@@ -43,16 +43,23 @@
     var c = doc.createElement('canvas');
     c.width = 1024; c.height = 512;
     var g = c.getContext('2d');
-    g.fillStyle = '#040405';
+    g.fillStyle = '#141416';
     g.fillRect(0, 0, 1024, 512);
+    /* bright ceiling — the big soft white area that makes chrome silver
+       instead of black; the hard strips below still give the streaks */
+    var ceil = g.createLinearGradient(0, 0, 0, 220);
+    ceil.addColorStop(0, 'rgba(255,255,255,0.55)');
+    ceil.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = ceil;
+    g.fillRect(0, 0, 1024, 220);
     /* a very faint rainbow wash across the middle — the source of the
        iridescent tints on the glass and the chrome's edge colours */
     var rain = g.createLinearGradient(0, 180, 1024, 330);
-    rain.addColorStop(0, 'rgba(120,180,255,0.10)');
-    rain.addColorStop(0.35, 'rgba(140,255,210,0.08)');
-    rain.addColorStop(0.6, 'rgba(255,220,150,0.08)');
-    rain.addColorStop(0.85, 'rgba(255,150,200,0.07)');
-    rain.addColorStop(1, 'rgba(150,180,255,0.10)');
+    rain.addColorStop(0, 'rgba(90,160,255,0.28)');
+    rain.addColorStop(0.35, 'rgba(120,255,200,0.22)');
+    rain.addColorStop(0.6, 'rgba(255,210,120,0.22)');
+    rain.addColorStop(0.85, 'rgba(255,120,190,0.20)');
+    rain.addColorStop(1, 'rgba(140,170,255,0.25)');
     g.fillStyle = rain;
     g.fillRect(0, 180, 1024, 150);
     /* hard window strips */
@@ -81,7 +88,7 @@
     } catch (e) { return; /* keep the photograph */ }
     renderer.setPixelRatio(Math.min(win.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 1.25;
     renderer.outputEncoding = THREE.sRGBEncoding;
 
     var scene = new THREE.Scene();
@@ -108,7 +115,7 @@
         roughness: 0.045,
         clearcoat: 1,
         clearcoatRoughness: 0.06,
-        iridescence: 0.45,
+        iridescence: 0.7,
         iridescenceIOR: 1.3,
         envMapIntensity: 1.5
       })
@@ -132,7 +139,7 @@
         clearcoatRoughness: 0.05,
         iridescence: 1,
         iridescenceIOR: 1.3,
-        envMapIntensity: 2.4
+        envMapIntensity: 3.0
       })
     );
     hoop.position.set(0.85, 0, -0.4);

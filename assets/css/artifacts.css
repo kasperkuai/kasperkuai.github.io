@@ -660,30 +660,18 @@ body.has-gl .hero__poster, body.has-3d .hero__poster { opacity: 0; }
 /* ---------- 8. Featured experiment ---------- */
 .feat { position: relative; overflow: hidden; background: var(--surface); perspective: 1200px; }
 .feat__stage { position: relative; overflow: hidden; will-change: transform; }
-/* idle drift: a slow Ken Burns turn — the still image never sits still.
+/* idle drift: a slow Ken Burns turn — the scene never sits still.
    It lives on its own wrapper so it never fights the GSAP scroll scrub
-   on .feat__img or the pointer tilt on .feat__stage. */
-.feat__drift { animation: featDrift 36s ease-in-out infinite alternate; will-change: transform; }
+   on .feat__img, the pointer tilt on .feat__stage, or the 3D rotation
+   inside the canvas. */
+.feat__drift { position: relative; animation: featDrift 36s ease-in-out infinite alternate; will-change: transform; }
+.feat__gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.feat__stage.is-gl .feat__img { opacity: 0; }
 @keyframes featDrift {
   from { transform: scale(1) translate(0, 0) rotate(0deg); }
   to   { transform: scale(1.12) translate(-1.6%, 1%) rotate(1.2deg); }
 }
 .feat:hover .feat__drift { animation-duration: 16s; }
-/* spiral orbit: two dashed rings turning opposite ways around the knot,
-   with one acid dot riding the outer ring — the rotation you can see. */
-.feat__orbit {
-  position: absolute; left: 60%; top: 44%;
-  width: clamp(320px, 52vh, 560px); aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-.feat__orbit svg { width: 100%; height: 100%; overflow: visible; }
-.feat__orbit .orbit--a, .feat__orbit .orbit--b { transform-box: fill-box; transform-origin: center; }
-.feat__orbit .orbit--a { animation: featSpin 90s linear infinite; }
-.feat__orbit .orbit--b { animation: featSpinRev 120s linear infinite; }
-@keyframes featSpin { to { transform: rotate(360deg); } }
-@keyframes featSpinRev { to { transform: rotate(-360deg); } }
-.feat:hover .feat__orbit .orbit--a { animation-duration: 36s; }
 /* a slow light sweep across the chrome, every 9 seconds */
 .feat__shine {
   position: absolute; inset: 0; pointer-events: none;
@@ -694,7 +682,7 @@ body.has-gl .hero__poster, body.has-3d .hero__poster { opacity: 0; }
 }
 @keyframes featShine { 0%, 55% { background-position: 120% 0; } 90%, 100% { background-position: -120% 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .feat__drift, .feat__orbit .orbit--a, .feat__orbit .orbit--b, .feat__shine { animation: none; }
+  .feat__drift, .feat__shine { animation: none; }
 }
 .feat__img {
   width: 100%;
@@ -703,6 +691,7 @@ body.has-gl .hero__poster, body.has-3d .hero__poster { opacity: 0; }
   object-position: center;
   opacity: .92;
   transform: scale(1.02);
+  transition: opacity .6s ease;
 }
 .feat__in {
   position: absolute;

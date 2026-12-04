@@ -2,8 +2,11 @@
    VINYL WORKS — Selected Works as a vinyl album shelf + turntable deck.
    Transplanted from the works-vinyl-preview Space, adapted to the portfolio.
    Scoped under .vw so it cannot leak into the hero, audio, or other sections.
-   - Shelf: Cover Flow (QQ Music spec) — album width min(38vw,80svh,640px),
-     spacing 0.58x, rotateY = min(75deg, |d| x 68deg), translateZ -210px/step,
+   - Shelf: Cover Flow (QQ Music / aespa ref, fig.2) — album width
+     min(30vw,80svh,560px), spacing 0.85x, rotateY = min(60deg, |d| x 50deg)
+     (left +, right -), translateZ -210px/step, transform order
+     translateX -> translateZ -> rotateY (prototype order: the old
+     rotateY-before-translateZ flipped the shelf on narrow screens),
      opacity always 1, no blur/fade. Opens centred on Pillow (pos 2).
    - Deck: full-screen vinyl mode, complete record, tonearm, slow gradient
      switching (wheel / swipe / arrow keys), fixed per-album spine colours.
@@ -15,7 +18,7 @@
   --vw-ease: cubic-bezier(.16, 1, .3, 1);
   --vw-ease-out: cubic-bezier(.22, 1, .36, 1);
   --vw-ease-deck: cubic-bezier(.22, .9, .26, 1);
-  --vw-aw: min(38vw, 80svh, 640px);
+  --vw-aw: min(30vw, 80svh, 560px);
   --vw-thick: 18px;
   --vw-tone: 130, 130, 140;
   position: relative;

@@ -97,14 +97,22 @@
   function layoutAlbum(i, p) {
     var d = i - p;
     var ad = Math.abs(d);
-    var angle = Math.min(75, ad * 68) * (d < 0 ? -1 : 1);
-    var x = d * albumW * 0.58;
-    var z = -210 * Math.min(ad, 3); /* prototype caps the depth at 3 offsets */
+    /* Fig.2 (QQ Music aespa shelf): albums stand apart with clear black gaps,
+       side albums at ~50deg (capped 60deg), spacing 0.85x album width.
+       Transform order follows the prototype: translateX, then translateZ,
+       then rotateY in place. The old order (rotateY BEFORE translateZ)
+       shifted every album sideways by z*sin(angle) — up to ~600px — which on
+       narrow screens overwhelmed the 0.58x spacing and flipped the whole
+       shelf left-to-right (and piled the albums on top of each other).
+       Angle sign also follows the prototype: left albums +deg, right -deg. */
+    var angle = Math.min(60, ad * 50) * (d < 0 ? 1 : -1);
+    var x = d * albumW * 0.85;
+    var z = -210 * Math.min(ad, 3);
     var node = PROJECTS[i].node;
     node.style.transform =
       'translate(-50%,-50%) translateX(' + x.toFixed(1) + 'px)' +
-      ' rotateY(' + angle.toFixed(1) + 'deg)' +
-      ' translateZ(' + z.toFixed(1) + 'px)';
+      ' translateZ(' + z.toFixed(1) + 'px)' +
+      ' rotateY(' + angle.toFixed(1) + 'deg)';
     node.style.zIndex = String(100 - Math.round(ad) * 10);
     node.style.opacity = '1';
     node.setAttribute('aria-hidden', ad > 3 ? 'true' : 'false');
@@ -160,7 +168,7 @@
     if (!drag || e.pointerId !== drag.pid) return;
     var dx = e.clientX - drag.x0;
     dragMoved = Math.max(dragMoved, Math.abs(dx));
-    var p = drag.pos0 - dx / (albumW * 0.58);
+    var p = drag.pos0 - dx / (albumW * 0.85); /* one spacing per album, as laid out */
     /* rubber-band past the ends */
     if (p < 0) p = p * 0.35;
     if (p > N - 1) p = (N - 1) + (p - (N - 1)) * 0.35;

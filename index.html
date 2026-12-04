@@ -27,14 +27,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090A0B'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23C7FF4D' stroke-width='1.2'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23F2F1ED'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,900;1,9..144,400;1,9..144,500;1,9..144,900&family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,500;1,700;1,900&family=Italiana&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,500;1,6..96,600&family=Noto+Serif+SC:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,900;1,9..144,400;1,9..144,500;1,9..144,900&family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,500;1,700;1,900&family=Italiana&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,500;1,6..96,600&family=Noto+Serif+SC:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="assets/css/artifacts.css?v=9">
 <script src="assets/js/folder.js"></script>
 <link rel="stylesheet" href="assets/css/atelier.css?v=6">
 <link rel="stylesheet" href="assets/css/atmosphere.css?v=4">
 <link rel="stylesheet" href="assets/css/interact.css">
 <link rel="stylesheet" href="assets/css/home.css?v=14">
-<link rel="stylesheet" href="assets/css/albums.css?v=1">
+<link rel="stylesheet" href="assets/css/vinyl-works.css?v=1">
 <link rel="stylesheet" href="assets/css/kinetic.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -275,121 +275,156 @@
 <section class="sec wrap" id="works" data-audio="works">
   <div class="shead" data-rv>
     <span class="shead__no">01</span>
-    <h2 class="shead__title disp"><span class="mask"><span data-t="sec.works">SELECTED SIGNALS</span></span></h2>
+    <h2 class="shead__title disp"><span class="mask"><span data-t="sec.works">SELECTED WORKS</span></span></h2>
     <p class="shead__note mono" data-t="sec.worksNote">A selection of systems, interfaces, and experiments. More than just screens, these are structured solutions.</p>
   </div>
-  <div class="albums" data-albums>
-    <div class="albums__rail" data-albums-rail>
-      <button class="album album--feature" type="button" data-album data-tone="46,143,196" data-href="case.html?p=virtuwear"  data-cursor="view" aria-label="AI VIRTUAL TRY-ON">
-        <span class="album__face">
-          <img src="assets/img/live-virtuwear.webp" alt="AI Virtual Try-On key visual: a live model in a silver top beside a wireframed body, with a garment picker and a body-tracking / Unreal Engine / real-time rendering pipeline" width="1600" height="900" loading="lazy" decoding="async">
-          <span class="album__no">01</span>
-          <span class="album__cap" data-t="w1.s">VIRTUWEAR</span>
-        </span>
-        <span class="album__body">
-          <span class="album__full" data-t="w1.t">AI VIRTUAL TRY-ON</span>
-          <span class="album__cat" data-t="w1.c">AI / COMPUTER VISION / UNREAL ENGINE</span>
-          <span class="album__desc" data-t="w1.d">A real-time fitting pipeline: 13 landmarks in Python, one UDP hop, a cloth-solved garment in Unreal at 30 fps.</span>
-          <span class="album__decision"><b data-t="dec.label">Decision</b> <span data-t="w1.dec">The pipeline is the product: 13 landmarks, one UDP hop, 30 fps.</span></span>
-        </span>
-      </button>
-      <button class="album album--plate" type="button" data-album data-tone="111,91,214" data-href="case.html?p=research"  data-plate="#6F5BD6" data-cursor="view" aria-label="AI RESEARCH ASSISTANT">
-        <span class="album__face">
-          <span class="album__plate" aria-hidden="true"><b>AI</b></span>
-          <span class="album__no">02</span>
-          <span class="album__cap" data-t="w2.s">RESEARCH</span>
-        </span>
-        <span class="album__body">
-          <span class="album__full" data-t="w2.t">AI RESEARCH ASSISTANT</span>
-          <span class="album__cat" data-t="w2.c">AI / LLM / PRODUCT UX</span>
-          <span class="album__desc" data-t="w2.d">Reading-heavy research, restructured: upload, extract, compare, cite. Concept design with an explicit capability map.</span>
-          <span class="album__decision"><b data-t="dec.label">Decision</b> <span data-t="w2.dec">Four verbs only — upload, extract, compare, cite.</span></span>
-        </span>
-      </button>
-      <button class="album" type="button" data-album data-tone="199,76,122" data-href="case.html?p=pillow"  data-cursor="view" aria-label="SMART BEAUTY PILLOW">
-        <span class="album__face">
-          <img src="assets/img/live-pillow.webp" alt="A sculptural pillow on a bed at night, dim warm light" width="1600" height="900" loading="lazy" decoding="async">
-          <span class="album__no">03</span>
-          <span class="album__cap" data-t="w3.s">PILLOW</span>
-        </span>
-        <span class="album__body">
-          <span class="album__full" data-t="w3.t">SMART BEAUTY PILLOW</span>
-          <span class="album__cat" data-t="w3.c">SMART HARDWARE / PRODUCT UX / EI PAPER</span>
-          <span class="album__desc" data-t="w3.d">A contoured pillow with lateral air cells — 42 interviews, 11 parts modelled in Blender, one EI paper as second author.</span>
-          <span class="album__decision"><b data-t="dec.label">Decision</b> <span data-t="w3.dec">42 interviews before a single curve was drawn.</span></span>
-        </span>
-      </button>
-      <button class="album" type="button" data-album data-tone="63,167,105" data-href="case.html?p=ecorea"  data-cursor="view" aria-label="ECOREA — A LIVING WORLD">
-        <span class="album__face">
-          <img src="assets/img/ecorea-main.webp" alt="ECOREA title screen: sunlit forest ruins, waterfalls and a leaf-tailed spirit companion" width="1536" height="960" loading="lazy" decoding="async">
-          <span class="album__no">04</span>
-          <span class="album__cap" data-t="w4.s">ECOREA</span>
-        </span>
-        <span class="album__body">
-          <span class="album__full" data-t="w4.t">ECOREA — A LIVING WORLD</span>
-          <span class="album__cat" data-t="w4.c">3D ADVENTURE / ECO-RESTORATION / LEVEL &amp; UI</span>
-          <span class="album__desc" data-t="w4.d">A third-person eco-adventure: follow a leaf-tailed companion, clean a polluted river and bring the ruins back to green.</span>
-          <span class="album__decision"><b data-t="dec.label">Decision</b> <span data-t="w4.dec">Restore one link and the whole web heals.</span></span>
-        </span>
-      </button>
-      <button class="album" type="button" data-album data-tone="217,90,43" data-href="case.html?p=culinary-connect"  data-cursor="view" aria-label="HONG KONG CHA CHAAN TENG">
-        <span class="album__face">
-          <img src="assets/img/live-culinary.webp" alt="A visitor holding up a phone ordering card inside a cha chaan teng booth" width="1600" height="900" loading="lazy" decoding="async">
-          <span class="album__no">05</span>
-          <span class="album__cap" data-t="w5.s">CHA CHAAN TENG</span>
-        </span>
-        <span class="album__body">
-          <span class="album__full" data-t="w5.t">HONG KONG CHA CHAAN TENG</span>
-          <span class="album__cat" data-t="w5.c">CULTURAL RESEARCH / VISUAL NARRATIVE / EXPERIENCE</span>
-          <span class="album__desc" data-t="w5.d">Turning Cantonese ordering shorthand into an 11-screen ordering card a visitor can hold up to the waiter.</span>
-          <span class="album__decision"><b data-t="dec.label">Decision</b> <span data-t="w5.dec">The card speaks Cantonese so the visitor doesn't have to.</span></span>
-        </span>
-      </button>
-      <button class="album" type="button" data-album data-tone="166,206,46" data-href="case.html?p=ui-studio"  data-cursor="view" aria-label="KASPER UI STUDIO">
-        <span class="album__face">
-          <img src="assets/img/scene-ui.webp" alt="A matrix of thin-line interface icons on a black grid" width="1536" height="960" loading="lazy" decoding="async">
-          <span class="album__no">06</span>
-          <span class="album__cap" data-t="w6.s">UI STUDIO</span>
-        </span>
-        <span class="album__body">
-          <span class="album__full" data-t="w6.t">KASPER UI STUDIO</span>
-          <span class="album__cat" data-t="w6.c">DESIGN SYSTEM / ICONOGRAPHY / MOTION</span>
-          <span class="album__desc" data-t="w6.d">36 icons, eight motion behaviours, one token file — a public repo and a live, filterable matrix.</span>
-          <span class="album__decision"><b data-t="dec.label">Decision</b> <span data-t="w6.dec">One token file, 36 icons, zero exceptions.</span></span>
-        </span>
-      </button>
-    </div>
-
-    <div class="albums__deck" data-albums-deck aria-hidden="true">
-      <div class="adeck">
-        <div class="adeck__bg" data-adeck-bg aria-hidden="true"></div>
-        <div class="adeck__stage">
-          <div class="adeck__vinyl"><i class="adeck__label" data-adeck-label></i></div>
-          <div class="adeck__sleeve">
-            <img data-adeck-img alt="" width="1600" height="900" decoding="async">
-            <span class="adeck__shine" aria-hidden="true"></span>
-          </div>
-          <div class="adeck__arm" aria-hidden="true"><i></i></div>
+  <div class="vw" data-vinyl>
+    <section class="vw-shelf" aria-label="Selected Works">
+      <div class="vw-stage" tabindex="0" aria-label="Album shelf — drag, scroll or use arrow keys to browse; press Enter on the centre album to open it">
+        <div class="vw-albums">
+          <article class="vw-album" data-vw-album data-slug="virtuwear" data-href="case.html?p=virtuwear" data-tone="46,143,196" data-spine="46,143,196" tabindex="0" role="button" aria-label="AI VIRTUAL TRY-ON">
+            <div class="vw-face">
+              <img src="assets/img/covers/album-cover-virtuwear.jpg" alt="AI Virtual Try-On album cover — a model in a silver top beside a blue wireframe body" width="720" height="720" loading="lazy" decoding="async">
+              <div class="vw-art vw-art--virt"><b>VIRTUWEAR</b></div>
+            </div>
+            <div class="vw-back" aria-hidden="true"></div>
+            <div class="vw-spine vw-spine--r" aria-hidden="true"><span>VIRTUWEAR</span></div>
+            <div class="vw-spine vw-spine--l" aria-hidden="true"><span>VIRTUWEAR</span></div>
+            <div class="vw-meta">
+              <span class="vw-cap" data-t="w1.s">VIRTUWEAR</span>
+              <span class="vw-no">01</span>
+              <span class="vw-full" data-t="w1.t">AI VIRTUAL TRY-ON</span>
+              <span class="vw-cat" data-t="w1.c">AI / COMPUTER VISION / UNREAL ENGINE</span>
+              <span class="vw-desc" data-t="w1.d">A real-time fitting pipeline: 13 landmarks in Python, one UDP hop, a cloth-solved garment in Unreal at 30 fps.</span>
+            </div>
+          </article>
+          <article class="vw-album" data-vw-album data-slug="research" data-href="case.html?p=research" data-tone="111,91,214" data-spine="111,91,214" tabindex="0" role="button" aria-label="AI RESEARCH ASSISTANT">
+            <div class="vw-face">
+              <img src="assets/img/covers/album-cover-research.jpg" alt="AI Research Assistant album cover — floating papers and a citation graph" width="720" height="720" loading="lazy" decoding="async">
+              <div class="vw-art vw-art--research"><i>AI Research Assistant</i></div>
+            </div>
+            <div class="vw-back" aria-hidden="true"></div>
+            <div class="vw-spine vw-spine--r" aria-hidden="true"><span>RESEARCH</span></div>
+            <div class="vw-spine vw-spine--l" aria-hidden="true"><span>RESEARCH</span></div>
+            <div class="vw-meta">
+              <span class="vw-cap" data-t="w2.s">RESEARCH</span>
+              <span class="vw-no">02</span>
+              <span class="vw-full" data-t="w2.t">AI RESEARCH ASSISTANT</span>
+              <span class="vw-cat" data-t="w2.c">AI / LLM / PRODUCT UX</span>
+              <span class="vw-desc" data-t="w2.d">Reading-heavy research, restructured: upload, extract, compare, cite. Concept design with an explicit capability map.</span>
+            </div>
+          </article>
+          <article class="vw-album" data-vw-album data-slug="pillow" data-href="case.html?p=pillow" data-tone="199,76,122" data-spine="199,76,122" tabindex="0" role="button" aria-label="SMART BEAUTY PILLOW">
+            <div class="vw-face">
+              <img src="assets/img/covers/album-cover-pillow.jpg" alt="Smart Beauty Pillow album cover — a sculptural pillow in warm night light" width="720" height="720" loading="lazy" decoding="async">
+              <div class="vw-art vw-art--pillow"><i>Smart Beauty Pillow</i></div>
+            </div>
+            <div class="vw-back" aria-hidden="true"></div>
+            <div class="vw-spine vw-spine--r" aria-hidden="true"><span>PILLOW</span></div>
+            <div class="vw-spine vw-spine--l" aria-hidden="true"><span>PILLOW</span></div>
+            <div class="vw-meta">
+              <span class="vw-cap" data-t="w3.s">PILLOW</span>
+              <span class="vw-no">03</span>
+              <span class="vw-full" data-t="w3.t">SMART BEAUTY PILLOW</span>
+              <span class="vw-cat" data-t="w3.c">SMART HARDWARE / PRODUCT UX / EI PAPER</span>
+              <span class="vw-desc" data-t="w3.d">A contoured pillow with lateral air cells — 42 interviews, 11 parts modelled in Blender, one EI paper as second author.</span>
+            </div>
+          </article>
+          <article class="vw-album" data-vw-album data-slug="ecorea" data-href="case.html?p=ecorea" data-tone="63,167,105" data-spine="63,167,105" tabindex="0" role="button" aria-label="ECOREA — A LIVING WORLD">
+            <div class="vw-face">
+              <img src="assets/img/covers/album-cover-ecorea.jpg" alt="ECOREA album cover — a leaf-tailed fox running by a clear river toward a glowing tree" width="720" height="720" loading="lazy" decoding="async">
+              <div class="vw-art vw-art--ecorea"><i>Ecorea</i></div>
+            </div>
+            <div class="vw-back" aria-hidden="true"></div>
+            <div class="vw-spine vw-spine--r" aria-hidden="true"><span>ECOREA</span></div>
+            <div class="vw-spine vw-spine--l" aria-hidden="true"><span>ECOREA</span></div>
+            <div class="vw-meta">
+              <span class="vw-cap" data-t="w4.s">ECOREA</span>
+              <span class="vw-no">04</span>
+              <span class="vw-full" data-t="w4.t">ECOREA — A LIVING WORLD</span>
+              <span class="vw-cat" data-t="w4.c">3D ADVENTURE / ECO-RESTORATION / LEVEL &amp; UI</span>
+              <span class="vw-desc" data-t="w4.d">A third-person eco-adventure: follow a leaf-tailed companion, clean a polluted river and bring the ruins back to green.</span>
+            </div>
+          </article>
+          <article class="vw-album" data-vw-album data-slug="culinary-connect" data-href="case.html?p=culinary-connect" data-tone="217,90,43" data-spine="217,90,43" tabindex="0" role="button" aria-label="HONG KONG CHA CHAAN TENG">
+            <div class="vw-face">
+              <img src="assets/img/covers/album-cover-culinary.jpg" alt="Hong Kong Cha Chaan Teng album cover — a cha chaan teng interior with neon light through rainy windows" width="720" height="720" loading="lazy" decoding="async">
+              <div class="vw-art vw-art--culinary"><b>CHA<br>CHAAN<br>TENG</b><span class="vw-seal">茶</span></div>
+            </div>
+            <div class="vw-back" aria-hidden="true"></div>
+            <div class="vw-spine vw-spine--r" aria-hidden="true"><span>CHA CHAAN TENG</span></div>
+            <div class="vw-spine vw-spine--l" aria-hidden="true"><span>CHA CHAAN TENG</span></div>
+            <div class="vw-meta">
+              <span class="vw-cap" data-t="w5.s">CHA CHAAN TENG</span>
+              <span class="vw-no">05</span>
+              <span class="vw-full" data-t="w5.t">HONG KONG CHA CHAAN TENG</span>
+              <span class="vw-cat" data-t="w5.c">CULTURAL RESEARCH / VISUAL NARRATIVE / EXPERIENCE</span>
+              <span class="vw-desc" data-t="w5.d">Turning Cantonese ordering shorthand into an 11-screen ordering card a visitor can hold up to the waiter.</span>
+            </div>
+          </article>
+          <article class="vw-album" data-vw-album data-slug="ui-studio" data-href="case.html?p=ui-studio" data-tone="166,206,46" data-spine="166,206,46" tabindex="0" role="button" aria-label="KASPER UI STUDIO">
+            <div class="vw-face">
+              <img src="assets/img/covers/album-cover-ui-studio.jpg" alt="Kasper UI Studio album cover — a matrix of thin-line interface icons on a black grid" width="720" height="720" loading="lazy" decoding="async">
+              <div class="vw-art vw-art--uistudio"><b>KASPER UI STUDIO</b></div>
+            </div>
+            <div class="vw-back" aria-hidden="true"></div>
+            <div class="vw-spine vw-spine--r" aria-hidden="true"><span>UI STUDIO</span></div>
+            <div class="vw-spine vw-spine--l" aria-hidden="true"><span>UI STUDIO</span></div>
+            <div class="vw-meta">
+              <span class="vw-cap" data-t="w6.s">UI STUDIO</span>
+              <span class="vw-no">06</span>
+              <span class="vw-full" data-t="w6.t">KASPER UI STUDIO</span>
+              <span class="vw-cat" data-t="w6.c">DESIGN SYSTEM / ICONOGRAPHY / MOTION</span>
+              <span class="vw-desc" data-t="w6.d">36 icons, eight motion behaviours, one token file — a public repo and a live, filterable matrix.</span>
+            </div>
+          </article>
         </div>
-        <div class="adeck__info">
-          <span class="adeck__no mono" data-adeck-no>01</span>
-          <h3 class="adeck__t disp" data-adeck-title>AI VIRTUAL TRY-ON</h3>
-          <p class="adeck__cat mono" data-adeck-cat></p>
-          <p class="adeck__d" data-adeck-desc></p>
-          <div class="adeck__acts">
-            <a class="btn btn--solid" data-adeck-link href="case.html?p=virtuwear"><span data-t="albums.open">Open project</span>
-              <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4"/></svg>
-            </a>
-            <button class="adeck__close" type="button" data-adeck-close><span data-t="albums.close">Close</span></button>
-          </div>
-        </div>
-        <button class="adeck__nav adeck__nav--prev" type="button" data-adeck-prev aria-label="Previous album">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <button class="adeck__nav adeck__nav--next" type="button" data-adeck-next aria-label="Next album">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
       </div>
+      <div class="vw-title">
+        <span class="vw-title__t"></span>
+        <span class="vw-title__c"></span>
+      </div>
+    </section>
+    <div class="vw-deck" aria-hidden="true">
+      <div class="vw-deck-bg"></div>
+      <div class="vw-deck-inner">
+        <div class="vw-platter">
+          <div class="vw-disc">
+            <div class="vw-groove"></div>
+            <div class="vw-sheen"></div>
+            <div class="vw-disc-label">
+              <img src="assets/img/covers/album-cover-pillow.jpg" alt="">
+              <span class="vw-disc-name"></span>
+            </div>
+          </div>
+          <div class="vw-sleeve" tabindex="0" role="button" aria-label="Back to shelf">
+            <img src="assets/img/covers/album-cover-pillow.jpg" alt="">
+            <span class="vw-sleeve-art"></span>
+          </div>
+          <div class="vw-tonearm" aria-hidden="true"><svg viewBox="0 0 200 200" fill="none"><circle cx="152" cy="38" r="20" fill="#141416" stroke="#3c3c40" stroke-width="1.5"/><circle cx="152" cy="38" r="7" fill="#2e2e32" stroke="#55555a" stroke-width="1"/><path d="M152 38 L64 148" stroke="#d4d4d8" stroke-width="7" stroke-linecap="round"/><path d="M64 148 L44 168" stroke="#d4d4d8" stroke-width="9" stroke-linecap="round"/><path d="M44 168 L38 180" stroke="#f0f0f2" stroke-width="2.5" stroke-linecap="round"/><circle cx="152" cy="38" r="2.5" fill="#888"/></svg></div>
+          <div class="vw-spark"></div>
+          <div class="vw-dust"></div>
+        </div>
+        <div class="vw-deck-info">
+          <span class="vw-kicker">精选作品 · Selected Works</span>
+          <span class="vw-deck-no"></span>
+          <h3 class="vw-deck-title"></h3>
+          <p class="vw-deck-cat"></p>
+          <p class="vw-deck-desc"></p>
+          <a class="vw-open" href="case.html?p=pillow"><span>打开作品 OPEN WORK</span><svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6" stroke="currentColor" stroke-width="1.4"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div id="vw-portal" aria-hidden="true">
+      <canvas id="vw-gl"></canvas>
+      <div class="vw-dust"></div>
+      <div id="vw-portal-grid"></div>
+      <div class="vw-portal-tonearm" aria-hidden="true"><svg viewBox="0 0 200 200" fill="none"><circle cx="152" cy="38" r="20" fill="#141416" stroke="#3c3c40" stroke-width="1.5"/><circle cx="152" cy="38" r="7" fill="#2e2e32" stroke="#55555a" stroke-width="1"/><path d="M152 38 L64 148" stroke="#d4d4d8" stroke-width="7" stroke-linecap="round"/><path d="M64 148 L44 168" stroke="#d4d4d8" stroke-width="9" stroke-linecap="round"/><path d="M44 168 L38 180" stroke="#f0f0f2" stroke-width="2.5" stroke-linecap="round"/><circle cx="152" cy="38" r="2.5" fill="#888"/></svg></div>
+    </div>
+    <div id="vw-ripples" aria-hidden="true">
+      <span class="vw-ripple"></span>
+      <span class="vw-ripple"></span>
+      <span class="vw-ripple"></span>
     </div>
   </div>
   </section>
@@ -572,6 +607,6 @@
 <script defer src="https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.min.js"></script>
   <script defer src="assets/js/audio-engine.js?v=3"></script>
   <script type="module" src="assets/js/hero-blackhole.js?v=4"></script>
-<script defer src="assets/js/albums.js"></script>
+<script defer src="assets/js/vinyl-works.js?v=1"></script>
 </body>
 </html>

@@ -240,7 +240,67 @@
     });
   }
 
+  /* ---------------- vinyl arrival: settle entrance + micro-parallax ----
+     Arriving from the vinyl dive (sessionStorage vw-arrive) only: the main
+     visual, title and metadata settle in with a stagger, then keep a
+     restrained mouse micro-parallax and a warm light remnant upper-left,
+     echoing the side light the record started under. Normal arrivals are
+     untouched. Completely silent. */
+  var vwArrive = false;
+  try { vwArrive = window.sessionStorage.getItem('vw-arrive') === slug; } catch (e) {}
+  if (vwArrive) {
+    try { window.sessionStorage.removeItem('vw-arrive'); } catch (e) {}
+    doc.documentElement.classList.add('vw-arrive');
+    var vwStyle = doc.createElement('style');
+    vwStyle.textContent =
+      '.vw-arrive .cs__cover,.vw-arrive .cs__t,.vw-arrive .cs__metas{opacity:0;' +
+      'transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1);will-change:opacity,transform}' +
+      '.vw-arrive .cs__cover{transform:translateY(12px)}' +
+      '.vw-arrive .cs__t{transform:translateY(18px)}' +
+      '.vw-arrive .cs__metas{transform:translateY(24px)}' +
+      '.vw-arrive.vw-settled .cs__cover,.vw-arrive.vw-settled .cs__t,.vw-arrive.vw-settled .cs__metas{opacity:1;transform:translateY(0)}' +
+      '.vw-arrive.vw-settled .cs__cover{transition-delay:0ms}' +
+      '.vw-arrive.vw-settled .cs__t{transition-delay:30ms}' +
+      '.vw-arrive.vw-settled .cs__metas{transition-delay:60ms}' +
+      '.vw-warm{position:fixed;left:-12vw;top:-14vh;width:52vw;height:52vh;pointer-events:none;z-index:1;' +
+      'background:radial-gradient(closest-side,rgba(255,196,107,.14),rgba(255,196,107,.05) 55%,transparent 75%);' +
+      'will-change:transform}';
+    doc.head.appendChild(vwStyle);
+    var vwWarm = doc.createElement('div');
+    vwWarm.className = 'vw-warm';
+    vwWarm.setAttribute('aria-hidden', 'true');
+    doc.body.appendChild(vwWarm);
+  }
+
   render();
+  if (vwArrive) {
+    /* settle: visual / title / metadata, 20-40ms apart, 12-24px, 0->1 */
+    requestAnimationFrame(function () {
+      setTimeout(function () { doc.documentElement.classList.add('vw-settled'); }, 60);
+    });
+    /* restrained mouse micro-parallax: visual least, title more, metadata
+       more, background glow in reverse. A few px to a dozen px, never dizzying. */
+    var vwCover = null, vwTitle = null, vwMetas = null, vwMX = 0, vwMY = 0, vwTX = 0, vwTY = 0, vwRaf = null;
+    function vwParLoop() {
+      vwRaf = null;
+      vwMX += (vwTX - vwMX) * 0.08;
+      vwMY += (vwTY - vwMY) * 0.08;
+      if (Math.abs(vwMX - vwTX) < 0.001 && Math.abs(vwMY - vwTY) < 0.001) return;
+      if (vwCover) vwCover.style.translate = (vwMX * 3).toFixed(2) + 'px ' + (vwMY * 3).toFixed(2) + 'px';
+      if (vwTitle) vwTitle.style.translate = (vwMX * 6).toFixed(2) + 'px ' + (vwMY * 6).toFixed(2) + 'px';
+      if (vwMetas) vwMetas.style.translate = (vwMX * 9).toFixed(2) + 'px ' + (vwMY * 9).toFixed(2) + 'px';
+      if (vwWarm) vwWarm.style.translate = (-vwMX * 5).toFixed(2) + 'px ' + (-vwMY * 5).toFixed(2) + 'px';
+      vwRaf = requestAnimationFrame(vwParLoop);
+    }
+    doc.addEventListener('pointermove', function (e) {
+      vwCover = vwCover || doc.querySelector('.cs__cover');
+      vwTitle = vwTitle || doc.querySelector('.cs__t');
+      vwMetas = vwMetas || doc.querySelector('.cs__metas');
+      vwTX = (e.clientX / window.innerWidth - 0.5) * 2;
+      vwTY = (e.clientY / window.innerHeight - 0.5) * 2;
+      if (!vwRaf) vwRaf = requestAnimationFrame(vwParLoop);
+    });
+  }
   doc.dispatchEvent(new CustomEvent('kasper:case-ready'));
   doc.addEventListener('kasper:lang', function (e) {
     lang = e.detail.lang;

@@ -1,0 +1,534 @@
+/* ==========================================================================
+   VINYL WORKS — Selected Works as a vinyl album shelf + turntable deck.
+   Transplanted from the works-vinyl-preview Space, adapted to the portfolio.
+   Scoped under .vw so it cannot leak into the hero, audio, or other sections.
+   - Shelf: Cover Flow (QQ Music spec) — album width min(38vw,80svh,640px),
+     spacing 0.58x, rotateY = min(75deg, |d| x 68deg), translateZ -210px/step,
+     opacity always 1, no blur/fade. Opens centred on Pillow (pos 2).
+   - Deck: full-screen vinyl mode, complete record, tonearm, slow gradient
+     switching (wheel / swipe / arrow keys), fixed per-album spine colours.
+   - Transition: silent multi-layer parallax dive (Three.js) into the work's
+     case page. No audio anywhere in this module.
+   ========================================================================== */
+
+.vw {
+  --vw-ease: cubic-bezier(.16, 1, .3, 1);
+  --vw-ease-out: cubic-bezier(.22, 1, .36, 1);
+  --vw-ease-deck: cubic-bezier(.22, .9, .26, 1);
+  --vw-aw: min(38vw, 80svh, 640px);
+  --vw-thick: 18px;
+  --vw-tone: 130, 130, 140;
+  position: relative;
+  color: var(--text-primary);
+  /* break out of the .wrap container: the shelf is full-viewport */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+/* ---------- 1. the shelf (Cover Flow) ---------- */
+.vw-shelf {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: #000;
+  /* the shelf is the dark room the albums float in */
+}
+.vw-stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1200px;
+  perspective-origin: 50% 46%;
+  outline: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.vw-stage:active { cursor: grabbing; }
+.vw-albums {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.vw-album {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--vw-aw);
+  height: var(--vw-aw);
+  transform-style: preserve-3d;
+  cursor: pointer;
+  will-change: transform;
+  /* JS sets transform: translate(-50%,-50%) translateX() rotateY() translateZ() */
+}
+.vw-album:focus-visible { outline: 1px solid var(--acid); outline-offset: 6px; }
+.vw-face {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(calc(var(--vw-thick) / 2));
+  backface-visibility: hidden;
+  overflow: hidden;
+  background: #101112;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+}
+.vw-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.vw-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg) translateZ(calc(var(--vw-thick) / 2));
+  backface-visibility: hidden;
+  background: #0d0e0f;
+}
+.vw-spine {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--vw-thick);
+  height: 100%;
+  margin-left: calc(var(--vw-thick) / -2);
+  background: rgb(var(--sp, 120, 120, 130));
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.vw-spine--r { transform: rotateY(90deg) translateZ(calc(var(--vw-aw) / 2)); }
+.vw-spine--l { transform: rotateY(-90deg) translateZ(calc(var(--vw-aw) / 2)); }
+.vw-spine span {
+  font-family: 'IBM Plex Mono', var(--f-mono);
+  font-size: clamp(8px, 1.1cqw, 13px);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: rgba(242, 241, 237, .92);
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+}
+/* the face is the art board: container queries size the typography */
+.vw-face { container-type: size; }
+.vw-art { position: absolute; inset: 0; pointer-events: none; }
+.vw-art b, .vw-art i, .vw-art span { display: block; line-height: 1; }
+/* VIRTUWEAR — vertical down the right edge */
+.vw-art--virt b {
+  position: absolute; right: 6%; top: 50%; transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  font-family: 'Space Grotesk', var(--f-disp);
+  font-weight: 700;
+  font-size: 9cqw;
+  letter-spacing: .08em;
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .45);
+}
+/* RESEARCH — italic serif on a diagonal band */
+.vw-art--research i {
+  position: absolute; left: -8%; top: 56%; width: 116%;
+  transform: rotate(-14deg);
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 10.5cqw;
+  letter-spacing: .01em;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .5);
+}
+/* PILLOW — script masthead at top */
+.vw-art--pillow i {
+  position: absolute; left: 0; right: 0; top: 4%;
+  font-family: 'Pinyon Script', cursive;
+  font-size: 13cqw;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, .5);
+}
+/* ECOREA — script signature top-left */
+.vw-art--ecorea i {
+  position: absolute; left: 7%; top: 5%;
+  font-family: 'Pinyon Script', cursive;
+  font-size: 11cqw;
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .55);
+}
+/* CHA CHAAN TENG — bold stacked block + red seal */
+.vw-art--culinary b {
+  position: absolute; left: 7%; bottom: 8%;
+  font-family: 'Space Grotesk', var(--f-disp);
+  font-weight: 700;
+  font-size: 8.2cqw;
+  line-height: 1.04;
+  letter-spacing: .02em;
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .55);
+}
+.vw-art--culinary .vw-seal {
+  position: absolute; right: 7%; top: 7%;
+  width: 13cqw; height: 13cqw;
+  display: grid; place-items: center;
+  background: #c8352a;
+  color: #fff;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-weight: 700;
+  font-size: 7cqw;
+  line-height: 1;
+  border-radius: 2px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .4);
+}
+/* UI STUDIO — outlined neon lettering down the left edge */
+.vw-art--uistudio b {
+  position: absolute; left: 5%; top: 50%; transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  font-family: 'Space Grotesk', var(--f-disp);
+  font-weight: 700;
+  font-size: 8.6cqw;
+  letter-spacing: .14em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(199, 255, 77, .95);
+  text-shadow: 0 0 18px rgba(199, 255, 77, .35);
+}
+/* shelf title: centred below the stage, updates only on settle */
+.vw-title {
+  position: absolute;
+  left: 0; right: 0; bottom: max(4.5vh, 28px);
+  text-align: center;
+  pointer-events: none;
+  z-index: 5;
+}
+.vw-title .vw-title__t {
+  display: block;
+  font-family: var(--f-disp);
+  font-weight: 500;
+  font-size: clamp(1rem, 2.2vw, 1.5rem);
+  letter-spacing: .06em;
+  color: var(--ivory);
+}
+.vw-title .vw-title__c {
+  display: block;
+  margin-top: .35rem;
+  font-family: 'IBM Plex Mono', var(--f-mono);
+  font-size: clamp(.62rem, .9vw, .72rem);
+  letter-spacing: .22em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+/* visually-hidden meta the deck reads (bilingual via data-t) */
+.vw-meta { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- 2. the vinyl deck (full-screen mode) ---------- */
+.vw-deck {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  background: #000;
+  overflow: hidden;
+}
+.vw-deck.is-open { display: block; }
+.vw-deck-bg {
+  position: absolute; inset: 0;
+  transition: opacity 1.15s ease;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(var(--vw-tone), .28), transparent 55%),
+    radial-gradient(90% 90% at 50% 110%, rgba(var(--vw-tone), .16), transparent 60%),
+    #050506;
+}
+.vw-deck-bg.is-fading { opacity: 0; }
+.vw-deck-inner {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 4rem);
+  padding: clamp(1rem, 4vw, 4rem);
+  transition: opacity .61s ease;
+}
+.vw-deck-inner.is-fading { opacity: 0; }
+/* platter: the record + sleeve + tonearm stage */
+.vw-platter {
+  position: relative;
+  width: min(58vh, 46vw);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  /* idle micro-parallax layers live inside .vw-disc / .vw-sleeve / .vw-tonearm */
+}
+.vw-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform: rotateX(38deg);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.vw-disc .vw-groove {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  background: url('../img/vinyl-record-full.jpg') center / cover no-repeat;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .05),
+    0 40px 90px rgba(0, 0, 0, .6);
+}
+.vw-disc .vw-sheen {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 210deg, transparent 0deg, rgba(255, 236, 200, .14) 18deg, transparent 42deg, transparent 180deg, rgba(255, 236, 200, .07) 205deg, transparent 235deg),
+    linear-gradient(115deg, rgba(255, 244, 224, .10), transparent 42%);
+  mix-blend-mode: screen;
+  animation: vw-spin 2.4s linear infinite;
+  animation-play-state: paused;
+}
+.vw-disc.is-spinning .vw-sheen { animation-play-state: running; }
+.vw-disc.is-spin-fast .vw-sheen { animation-duration: .55s; }
+@keyframes vw-spin { to { transform: rotate(360deg); } }
+.vw-disc .vw-disc-label {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 34%; aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255, 244, 224, .9), 0 0 0 1px rgba(0, 0, 0, .35);
+  will-change: transform;
+}
+.vw-disc .vw-disc-label img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.vw-disc .vw-disc-label .vw-disc-name {
+  position: absolute; left: 0; right: 0; bottom: 12%;
+  text-align: center;
+  font-family: 'IBM Plex Mono', var(--f-mono);
+  font-size: clamp(6px, .9cqw, 9px);
+  letter-spacing: .18em;
+  color: rgba(255, 255, 255, .92);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .6);
+}
+.vw-disc .vw-disc-label { container-type: size; }
+/* sleeve: the album cover, click / Enter returns to the shelf */
+.vw-sleeve {
+  position: absolute;
+  left: 58%; top: 50%;
+  width: 46%;
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  cursor: pointer;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+  z-index: 3;
+}
+.vw-sleeve img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vw-sleeve .vw-sleeve-art { position: absolute; inset: 0; pointer-events: none; }
+.vw-sleeve:focus-visible { outline: 1px solid var(--acid); outline-offset: 4px; }
+/* tonearm: SVG, pivots at the top-right; needle drop is a rotate */
+.vw-tonearm {
+  position: absolute;
+  right: -4%; top: -9%;
+  width: 34%;
+  aspect-ratio: 1;
+  z-index: 4;
+  transform-origin: 78% 18%;
+  transform: rotate(-3deg);
+  transition: transform .95s cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
+  pointer-events: none;
+}
+.vw-tonearm.is-lifted { transform: rotate(-11deg); }
+.vw-tonearm.is-dropped { transform: rotate(13deg); }
+.vw-spark {
+  position: absolute;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8e0 0%, #ffc46b 45%, rgba(255, 196, 107, 0) 70%);
+  box-shadow: 0 0 18px 6px rgba(255, 196, 107, .55);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+.vw-spark.is-pop { animation: vw-spark-pop .5s ease-out forwards; }
+@keyframes vw-spark-pop {
+  0% { opacity: 0; transform: scale(.4); }
+  25% { opacity: 1; transform: scale(1.25); }
+  100% { opacity: 0; transform: scale(.9); }
+}
+/* deck info: kicker, title, category, description, open-work */
+.vw-deck-info { position: relative; z-index: 6; max-width: 560px; }
+.vw-kicker {
+  display: block;
+  font-family: 'IBM Plex Mono', var(--f-mono);
+  font-size: clamp(.66rem, .85vw, .75rem);
+  letter-spacing: .24em;
+  color: var(--acid);
+  text-transform: uppercase;
+}
+.vw-deck-no {
+  display: block;
+  margin-top: 1.1rem;
+  font-family: 'IBM Plex Mono', var(--f-mono);
+  font-size: clamp(.66rem, .85vw, .75rem);
+  letter-spacing: .24em;
+  color: var(--text-muted);
+}
+.vw-deck-title {
+  margin-top: .5rem;
+  font-family: var(--f-disp);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 3.4vw, 2.9rem);
+  line-height: 1.05;
+  letter-spacing: .01em;
+  color: var(--ivory);
+}
+.vw-deck-cat {
+  margin-top: .7rem;
+  font-family: 'IBM Plex Mono', var(--f-mono);
+  font-size: clamp(.66rem, .85vw, .75rem);
+  letter-spacing: .2em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+.vw-deck-desc {
+  margin-top: 1rem;
+  font-size: clamp(.95rem, 1.2vw, 1.08rem);
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 46ch;
+}
+.vw-open {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  margin-top: 1.8rem;
+  padding: .72rem 1.25rem;
+  border: 1px solid rgba(var(--vw-tone), .85);
+  border-radius: 999px;
+  font-family: var(--f-disp);
+  font-weight: 500;
+  font-size: .92rem;
+  letter-spacing: .04em;
+  color: var(--ivory);
+  background: rgba(var(--vw-tone), .12);
+  transition: background .3s ease, border-color .3s ease, transform .3s ease;
+}
+.vw-open:hover, .vw-open:focus-visible {
+  background: rgba(var(--vw-tone), .28);
+  transform: translateY(-1px);
+  outline: none;
+}
+.vw-open svg { width: 12px; height: 12px; flex: none; }
+.vw-deck-hint {
+  display: block;
+  margin-top: 1.1rem;
+  font-family: 'IBM Plex Mono', var(--f-mono);
+  font-size: .68rem;
+  letter-spacing: .18em;
+  color: var(--text-muted);
+}
+/* dust: faint particles drifting in the warm light (deck + portal) */
+.vw-dust {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 22% 30%, rgba(255, 244, 224, .5), transparent 60%),
+    radial-gradient(1px 1px at 68% 18%, rgba(255, 244, 224, .35), transparent 60%),
+    radial-gradient(1.5px 1.5px at 82% 62%, rgba(255, 244, 224, .3), transparent 60%),
+    radial-gradient(1px 1px at 38% 74%, rgba(255, 244, 224, .28), transparent 60%),
+    radial-gradient(1px 1px at 55% 44%, rgba(255, 244, 224, .4), transparent 60%);
+  animation: vw-dust-drift 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes vw-dust-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(6px, -9px, 0); }
+}
+
+/* ---------- 3. the portal (WebGL dive overlay) ---------- */
+#vw-portal {
+  position: fixed; inset: 0;
+  z-index: 300;
+  display: none;
+  background: #000;
+  overflow: hidden;
+}
+#vw-portal.is-on { display: block; }
+#vw-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#vw-portal .vw-dust { z-index: 2; }
+#vw-portal-grid {
+  position: absolute; inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background-image:
+    linear-gradient(rgba(242, 241, 237, .16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242, 241, 237, .16) 1px, transparent 1px);
+  background-size: 72px 72px;
+  background-position: center;
+  mask-image: radial-gradient(70% 70% at 50% 50%, #000 30%, transparent 78%);
+  -webkit-mask-image: radial-gradient(70% 70% at 50% 50%, #000 30%, transparent 78%);
+}
+/* portal tonearm: mirrors the deck tonearm, positioned over the WebGL disc.
+   The dive drives it via inline transform/opacity (fastest parallax layer). */
+.vw-portal-tonearm {
+  position: absolute;
+  right: 4%; top: 4%;
+  width: min(24vw, 320px);
+  aspect-ratio: 1;
+  z-index: 4;
+  transform-origin: 78% 18%;
+  transform: rotate(-3deg);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.vw-portal-tonearm.is-lifted { transform: rotate(-11deg); }
+.vw-portal-tonearm.is-dropped { transform: rotate(13deg); }
+/* ripples: the mask edge, half a beat ahead of the content */
+#vw-ripples {
+  position: fixed; inset: 0;
+  z-index: 301;
+  pointer-events: none;
+  display: none;
+}
+#vw-ripples.is-on { display: block; }
+.vw-ripple {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 10vmax; height: 10vmax;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 244, 224, .85);
+  transform: translate(-50%, -50%) scale(.1);
+  opacity: 0;
+}
+.vw-ripple.is-go { animation: vw-ripple-go 1.6s cubic-bezier(.22, 1, .36, 1) forwards; }
+@keyframes vw-ripple-go {
+  0% { opacity: .9; transform: translate(-50%, -50%) scale(.1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(25); }
+}
+
+/* ---------- 4. responsive ---------- */
+@media (max-width: 860px) {
+  .vw-shelf { min-height: 480px; }
+  .vw-deck-inner {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1.1fr) auto;
+    gap: 1.2rem;
+    padding: 1.25rem 1.25rem 2rem;
+    align-content: center;
+  }
+  .vw-platter { width: min(72vw, 44vh); }
+  .vw-deck-info { max-width: none; }
+  .vw-deck-desc { max-width: none; }
+  .vw-sleeve { left: 62%; width: 40%; }
+  .vw-tonearm { right: -2%; top: -12%; width: 38%; }
+}
+
+/* ---------- 5. reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .vw-disc .vw-sheen { animation-duration: 14s; }
+  .vw-dust { animation: none; }
+  .vw-stage { scroll-behavior: auto; }
+}

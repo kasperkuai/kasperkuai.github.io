@@ -99,7 +99,7 @@
     var ad = Math.abs(d);
     var angle = Math.min(75, ad * 68) * (d < 0 ? -1 : 1);
     var x = d * albumW * 0.58;
-    var z = -210 * ad;
+    var z = -210 * Math.min(ad, 3); /* prototype caps the depth at 3 offsets */
     var node = PROJECTS[i].node;
     node.style.transform =
       'translate(-50%,-50%) translateX(' + x.toFixed(1) + 'px)' +
@@ -143,17 +143,23 @@
     animateShelfTo(targetPos, 650);
   }
 
-  /* drag: pointer drag with rubber-band past the ends */
-  var drag = null;
+  /* drag: pointer drag with rubber-band past the ends.
+     Prototype design (works-vinyl-preview): NO pointer capture — the
+     pointermove / pointerup listeners live on the window, and a click
+     that follows a drag is suppressed for 60ms. The previous version
+     captured the pointer on the stage here, which retargeted the click
+     to the stage, so the album's click handler never fired and the
+     centre album could not be opened by click / tap (only Enter worked). */
+  var drag = null, dragMoved = 0, suppressClick = false;
   stage.addEventListener('pointerdown', function (e) {
     if (e.button !== undefined && e.button !== 0) return;
-    drag = { x0: e.clientX, pos0: pos, moved: false, pid: e.pointerId };
-    try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+    drag = { x0: e.clientX, pos0: pos, pid: e.pointerId };
+    dragMoved = 0;
   });
-  stage.addEventListener('pointermove', function (e) {
+  win.addEventListener('pointermove', function (e) {
     if (!drag || e.pointerId !== drag.pid) return;
     var dx = e.clientX - drag.x0;
-    if (Math.abs(dx) > 6) drag.moved = true;
+    dragMoved = Math.max(dragMoved, Math.abs(dx));
     var p = drag.pos0 - dx / (albumW * 0.58);
     /* rubber-band past the ends */
     if (p < 0) p = p * 0.35;
@@ -164,12 +170,14 @@
   });
   function endDrag(e) {
     if (!drag || (e && e.pointerId !== drag.pid)) return;
-    var wasDrag = drag.moved;
+    var wasDrag = dragMoved > 8;
     drag = null;
+    suppressClick = wasDrag;
+    if (suppressClick) setTimeout(function () { suppressClick = false; }, 60);
     if (wasDrag) snapShelf();
   }
-  stage.addEventListener('pointerup', endDrag);
-  stage.addEventListener('pointercancel', endDrag);
+  win.addEventListener('pointerup', endDrag);
+  win.addEventListener('pointercancel', endDrag);
 
   /* wheel on the shelf: switch albums, but only while the shelf fills the
      viewport — otherwise the wheel scrolls the page. At either end the wheel
@@ -200,8 +208,9 @@
 
   albumNodes.forEach(function (node, i) {
     node.addEventListener('click', function () {
+      if (suppressClick) return; /* a drag just ended: not a tap */
       if (Math.round(pos) === i) openDeck(i);
-      else { targetPos = i; animateShelfTo(i, 650); }
+      else { targetPos = i; animateShelfTo(i, 820); }
     });
   });
 

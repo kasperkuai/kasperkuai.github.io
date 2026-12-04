@@ -1362,3 +1362,51 @@ html.folder-pending::before { animation: folderCoverOut 5s forwards; }
   .exp--live[data-lab="morse"] .mo__map { grid-template-columns: repeat(3, minmax(0, 1fr)); font-size: .38rem; }
   .exp--live[data-lab="morse"] .mo__key { width: 104px; height: 58px; }
 }
+
+/* Floating audio toggle (KasperAudio, audio-engine.js). Injected by the
+   engine on pages that have no hero toggle; mirrors .hero__audio so the
+   pill reads the same everywhere. Fixed bottom-right, above page content,
+   never above an open menu overlay. */
+.audio-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 300;
+  cursor: pointer;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+  color: rgba(246, 239, 227, .75);
+  background: rgba(0, 0, 0, .35);
+  border: 1px solid rgba(246, 239, 227, .25);
+  border-radius: 999px;
+  padding: .5em 1em;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+/* hidden while the hero (and its HUD toggle) is on screen — the pill
+   takes over the moment the hero scrolls out, so there is always
+   exactly one toggle visible. */
+.audio-float.is-hidden { display: none; }
+.audio-float .dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(246, 239, 227, .5);
+  flex: none;
+}
+.audio-float.is-on { color: var(--accent); border-color: rgba(199, 255, 77, .55); }
+.audio-float.is-on .dot {
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(199, 255, 77, .8);
+  animation: audioFloatPulse 2s ease-in-out infinite;
+}
+@keyframes audioFloatPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(2.2); } }
+@media (prefers-reduced-motion: reduce) {
+  .audio-float.is-on .dot { animation: none; }
+}

@@ -30,10 +30,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,500;1,6..96,600&family=Noto+Serif+SC:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="assets/css/artifacts.css?v=9">
 <script src="assets/js/folder.js"></script>
-<link rel="stylesheet" href="assets/css/atelier.css?v=4">
+<link rel="stylesheet" href="assets/css/atelier.css?v=6">
 <link rel="stylesheet" href="assets/css/atmosphere.css?v=4">
 <link rel="stylesheet" href="assets/css/interact.css">
-<link rel="stylesheet" href="assets/css/home.css?v=12">
+<link rel="stylesheet" href="assets/css/home.css?v=13">
 <link rel="stylesheet" href="assets/css/albums.css?v=1">
 <link rel="stylesheet" href="assets/css/kinetic.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -243,7 +243,7 @@
 </div>
 
 <main id="top">
-<section class="hero" data-hero>
+<section class="hero" data-hero data-audio="hero">
   <div class="hero__pin" data-hero-pin>
     <canvas class="hero__gl" data-hero-blackhole aria-label="A black hole with a glowing accretion disk bending over and under its shadow"></canvas>
     <div class="hero__scrim" aria-hidden="true"></div>
@@ -265,14 +265,14 @@
       </span>
       <span class="hero__hud-r">
         <span class="hero__hud-clock">TIME <span data-hero-clock>--:--:--</span> UTC+8</span>
-        <button class="hero__audio" type="button" data-hero-audio aria-pressed="false"><i class="dot" aria-hidden="true"></i><span data-hero-audio-label>AUDIO OFF</span></button>
+        <button class="hero__audio" type="button" data-hero-audio aria-pressed="true"><i class="dot" aria-hidden="true"></i><span data-hero-audio-label>AUDIO ON</span></button>
       </span>
     </div>
     <a href="#works" data-hero-goto hidden aria-hidden="true" tabindex="-1"></a>
   </div>
 </section>
 
-<section class="sec wrap" id="works">
+<section class="sec wrap" id="works" data-audio="works">
   <div class="shead" data-rv>
     <span class="shead__no">01</span>
     <h2 class="shead__title disp"><span class="mask"><span data-t="sec.works">SELECTED SIGNALS</span></span></h2>
@@ -394,7 +394,7 @@
   </div>
   </section>
 
-<section class="glband" id="system" data-gl-band aria-labelledby="band-t">
+<section class="glband" id="system" data-audio="lab" data-gl-band aria-labelledby="band-t">
   <div class="glband__scrim" aria-hidden="true"></div>
   <div class="wrap glband__in" data-rv>
     <p class="mono mono--acid" data-t="band.k">REAL-TIME / 1,400 MOTES</p>
@@ -411,7 +411,7 @@
   </div>
 </section>
 
-<section class="sec sec--surface">
+<section class="sec sec--surface" data-audio="lab">
   <div class="wrap">
     <div class="shead" data-rv>
       <span class="shead__no">02</span>
@@ -447,7 +447,7 @@
   </div>
 </section>
 
-<section class="feat" data-rv>
+<section class="feat" data-audio="lab" data-rv>
   <div class="feat__stage" data-feat-stage>
     <div class="feat__drift">
       <img class="feat__img" data-cursor="view" src="assets/img/hero/hero-sculpture.webp" alt="A chrome and glass ribbon sculpture floating in a dark studio void" width="1536" height="960" loading="lazy" decoding="async">
@@ -469,7 +469,7 @@
   </div>
 </section>
 
-<section class="sec wrap">
+<section class="sec wrap" data-audio="about">
   <div class="shead shead--minor" data-rv>
     <span class="shead__no">04</span>
     <h2 class="shead__title disp"><span class="mask"><span data-t="sec.about">BEHIND THE INTERFACE</span></span></h2>
@@ -510,7 +510,7 @@
 
 </main>
 
-<footer class="foot wrap">
+<footer class="foot wrap" data-audio="about">
   <div class="foot__cta">
     <h2 class="foot__t" data-t="foot.cta">HAVE AN IDEA?<br>LET'S BUILD SOMETHING MEANINGFUL.</h2>
     <a class="btn btn--acid" href="contact.html"><span data-t="foot.btn">Start a conversation</span>
@@ -569,7 +569,9 @@
 <script defer src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script defer src="assets/js/iridescent-form.js?v=1"></script>
 <script defer src="assets/js/feat3d.js?v=9"></script>
-<script type="module" src="assets/js/hero-blackhole.js?v=2"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.min.js"></script>
+  <script defer src="assets/js/audio-engine.js?v=2"></script>
+  <script type="module" src="assets/js/hero-blackhole.js?v=3"></script>
 <script defer src="assets/js/albums.js"></script>
 </body>
 </html>

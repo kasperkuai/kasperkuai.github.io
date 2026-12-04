@@ -53,10 +53,12 @@
    - Transition quality is the priority: every motion uses easeInOutCubic
      (never linear) — the fall is 1.2s, the climb back 1.0s, the glide 1.2s,
      the works emerge 1.2s. If in doubt, slower and smoother wins.
-   - Audio is fully synthesized Web Audio (no files): a deep-space drone
-     (55 / 82.41 / 110 / 164.81 Hz + brown noise, 0.07 Hz LFO) whose volume
-     rises 0.3 -> 0.7 with the fall, plus a one-shot gravity sweep past
-     50% of the fall. The toggle starts OFF — audio cannot autoplay.
+   - Audio lives in the site-wide KasperAudio engine (assets/js/audio-engine.js,
+     Howler.js + real downloaded files, no synth): the hero bed swells and
+     rises with the fall, a wind sweep grows 0-50%, a sub drop fires at 50%,
+     the sound cuts at 100% and a chime rings as #works emerges. This module
+     only reports the fall to it (setFall / onFallComplete / onReverseStart).
+     The toggle starts OFF — audio cannot autoplay.
    - The loader is the site's own loader (its 22% phase now reads
      INITIALIZING EVENT HORIZON); there is no second loader. The hero
      intro (2s easeOutCubic) starts when the loader lifts.
@@ -87,8 +89,6 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
   var scrollPrompt = doc.querySelector('[data-hero-scroll]');
   var gotoLink = doc.querySelector('[data-hero-goto]');
   var clockEl = doc.querySelector('[data-hero-clock]');
-  var audioBtn = doc.querySelector('[data-hero-audio]');
-  var audioLabel = doc.querySelector('[data-hero-audio-label]');
   var works = doc.getElementById('works');
   var veil = doc.querySelector('[data-hero-veil]');
   if (!canvas || !hero || !pin || !works) return;
@@ -417,139 +417,16 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     measureWorks();
   }
 
-  /* ---- audio: fully synthesized Web Audio, no files (preview graph) ----
-     Drone: 55 / 82.41 / 110 / 164.81 Hz + brown noise through a 320 Hz
-     lowpass, LFO 0.07 Hz ±130 Hz on the filter. Volume 0.3 -> 0.7 with
-     the fall. Gravity sweep (sawtooth 26 -> 96 Hz + noise wash) fires
-     once past 50% of the fall. Toggle starts OFF; audio cannot autoplay. */
-  var audioCtx = null, masterGain = null, bgGain = null, whiteBuf = null;
-  var audioOn = false, sweepDone = false;
-  function makeBrownBuffer(ctx) {
-    var len = ctx.sampleRate * 2;
-    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
-    var d = buf.getChannelData(0), last = 0;
-    for (var i = 0; i < len; i++) {
-      var w = Math.random() * 2 - 1;
-      last = (last + 0.02 * w) / 1.02;
-      d[i] = last * 3.2;
-    }
-    return buf;
+  /* ---- audio: owned by the site-wide KasperAudio engine
+     (assets/js/audio-engine.js, Howler.js + real files). The v7/v7.1
+     Web Audio synth (drone 55/82.41/110/164.81 Hz + brown noise, gravity
+     sweep) was removed with the dual-layer system — this module only
+     reports the fall to the engine: setFall every frame, onFallComplete
+     when the fall lands, onReverseStart when the climb begins. ---- */
+  function reportAudio() {
+    var ka = win.KasperAudio;
+    if (ka && ka.setFall) ka.setFall(fall);
   }
-  function makeWhiteBuffer(ctx, seconds) {
-    var len = Math.floor(ctx.sampleRate * seconds);
-    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
-    var d = buf.getChannelData(0);
-    for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-    return buf;
-  }
-  function buildAudio() {
-    var AC = win.AudioContext || win.webkitAudioContext;
-    if (!AC) return false;
-    audioCtx = new AC();
-    masterGain = audioCtx.createGain();
-    masterGain.gain.value = 0.9;
-    masterGain.connect(audioCtx.destination);
-    var filt = audioCtx.createBiquadFilter();
-    filt.type = 'lowpass'; filt.frequency.value = 320; filt.Q.value = 0.6;
-    bgGain = audioCtx.createGain();
-    bgGain.gain.value = 0;
-    filt.connect(bgGain);
-    bgGain.connect(masterGain);
-    var defs = [
-      [55, 'sine', 0.55, 0],
-      [82.41, 'sine', 0.32, 0],
-      [110, 'triangle', 0.12, 5],
-      [164.81, 'sine', 0.05, -6]
-    ];
-    defs.forEach(function (d) {
-      var o = audioCtx.createOscillator();
-      o.type = d[1]; o.frequency.value = d[0];
-      if (d[3]) o.detune.value = d[3];
-      var g = audioCtx.createGain(); g.gain.value = d[2];
-      o.connect(g); g.connect(filt); o.start();
-    });
-    var nsrc = audioCtx.createBufferSource();
-    nsrc.buffer = makeBrownBuffer(audioCtx); nsrc.loop = true;
-    var nf = audioCtx.createBiquadFilter();
-    nf.type = 'lowpass'; nf.frequency.value = 240;
-    var ng = audioCtx.createGain(); ng.gain.value = 0.5;
-    nsrc.connect(nf); nf.connect(ng); ng.connect(bgGain); nsrc.start();
-    var lfo = audioCtx.createOscillator();
-    lfo.type = 'sine'; lfo.frequency.value = 0.07;
-    var lg = audioCtx.createGain(); lg.gain.value = 130;
-    lfo.connect(lg); lg.connect(filt.frequency); lfo.start();
-    whiteBuf = makeWhiteBuffer(audioCtx, 3);
-    return true;
-  }
-  function triggerSweep() {
-    if (!audioCtx || !audioOn || !whiteBuf) return;
-    var t = audioCtx.currentTime;
-    var osc = audioCtx.createOscillator();
-    osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(26, t);
-    osc.frequency.exponentialRampToValueAtTime(96, t + 2.2);
-    var flt = audioCtx.createBiquadFilter();
-    flt.type = 'lowpass';
-    flt.frequency.setValueAtTime(120, t);
-    flt.frequency.linearRampToValueAtTime(720, t + 2.2);
-    var g = audioCtx.createGain();
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(0.85, t + 0.9);
-    g.gain.exponentialRampToValueAtTime(0.001, t + 2.8);
-    osc.connect(flt); flt.connect(g); g.connect(masterGain);
-    osc.start(t); osc.stop(t + 3);
-    var src = audioCtx.createBufferSource();
-    src.buffer = whiteBuf;
-    var bp = audioCtx.createBiquadFilter();
-    bp.type = 'bandpass'; bp.Q.value = 0.8;
-    bp.frequency.setValueAtTime(90, t);
-    bp.frequency.linearRampToValueAtTime(880, t + 3);
-    var ng2 = audioCtx.createGain(); ng2.gain.value = 0.5;
-    src.connect(bp); bp.connect(ng2); ng2.connect(masterGain);
-    src.start(t); src.stop(t + 3);
-  }
-  function updateAudioLabel() {
-    if (audioLabel) audioLabel.textContent = audioOn ? 'AUDIO ON' : 'AUDIO OFF';
-    if (audioBtn) {
-      audioBtn.classList.toggle('is-on', audioOn);
-      audioBtn.setAttribute('aria-pressed', audioOn ? 'true' : 'false');
-    }
-  }
-  function updateAudio(dt, fallNow) {
-    if (!audioCtx || !bgGain) return;
-    var target = audioOn ? 0.3 + fallNow * 0.4 : 0;
-    bgGain.gain.value += (target - bgGain.gain.value) * (1 - Math.exp(-dt * 5));
-    if (audioOn && !sweepDone && fallNow > 0.5) { triggerSweep(); sweepDone = true; }
-    if (fallNow < 0.3) sweepDone = false;
-  }
-  function fadeAudioOut() {
-    if (audioCtx && bgGain) {
-      try { bgGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.2); } catch (e) {}
-    }
-  }
-  if (audioBtn) {
-    audioBtn.addEventListener('click', function () {
-      if (!audioCtx) {
-        var ok = false;
-        try { ok = buildAudio(); } catch (e) { ok = false; }
-        if (!ok) {
-          if (audioLabel) audioLabel.textContent = 'AUDIO UNAVAILABLE';
-          audioBtn.disabled = true;
-          return;
-        }
-      }
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      audioOn = !audioOn;
-      updateAudioLabel();
-      /* reduced motion has no frame loop, so fade the drone directly */
-      if (reduced && bgGain) {
-        try { bgGain.gain.setTargetAtTime(audioOn ? 0.3 : 0, audioCtx.currentTime, 0.2); } catch (e) {}
-      }
-    });
-  }
-  doc.addEventListener('visibilitychange', function () {
-    if (doc.hidden) fadeAudioOut();
-  });
 
   /* ---- pointer parallax: a gentle drift of the hole toward the cursor.
      Fine pointers only, damped, and eased to zero as the fall deepens. ---- */
@@ -634,7 +511,8 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     if (reduced || reverseActive) return false;
     if (tweening && fallTo === 1) { cancelSettle(); startFall(0, CLOSE_MS); return true; }
     if (fall < 0.001 && !settling) return false;
-    if (!veil) { cancelSettle(); startFall(0, CLOSE_MS); return true; } /* degraded: no veil, climb only */
+    if (!veil) { cancelSettle(); if (win.KasperAudio && win.KasperAudio.onReverseStart) win.KasperAudio.onReverseStart(); startFall(0, CLOSE_MS); return true; } /* degraded: no veil, climb only */
+    if (win.KasperAudio && win.KasperAudio.onReverseStart) win.KasperAudio.onReverseStart();
     cancelSettle();
     reverseActive = true;
     heroLockOn();
@@ -672,6 +550,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     start(); /* the loop may be paused (hero offscreen) — make sure the tween advances */
   }
   function onFallDone() {
+    if (win.KasperAudio && win.KasperAudio.onFallComplete) win.KasperAudio.onFallComplete();
     /* the fall is complete — glide to #works. The site's own anchor path
        (atmosphere.js rides a #works click through Lenis, or native smooth
        scroll) does the glide; the smooth-scroll fallback covers the case
@@ -951,7 +830,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     bhUniforms.uTime.value = bhTime;
     bhUniforms.uCamZ.value = 15.2 - fall * 12.4;
     bhUniforms.uFade.value = clamp01((fall - 0.78) / 0.22);
-    updateAudio(dt, fall);
+    reportAudio();
     updateClock();
     renderer.setRenderTarget(bhTarget);
     renderer.render(bhScene, bhCamera);
@@ -989,7 +868,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     new win.IntersectionObserver(function (entries) {
       visible = entries[0].isIntersecting;
       if (visible) start();
-      else { stop(); fadeAudioOut(); }
+      else { stop(); }
     }, { threshold: 0 }).observe(hero);
   } else {
     start();

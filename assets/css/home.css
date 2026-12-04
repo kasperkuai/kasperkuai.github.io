@@ -413,8 +413,10 @@ html[lang="zh-CN"] .hero__slogan {
   text-shadow: 0 1px 3px rgba(0, 0, 0, .8);
 }
 .hero__hud-l, .hero__hud-r { display: flex; gap: 1.4em; align-items: center; }
-/* audio toggle — the only pointer-enabled control in the HUD. Starts OFF;
-   audio cannot autoplay. */
+/* audio toggle — the only pointer-enabled control in the HUD. Default ON;
+   the bed starts silently and becomes audible on the first gesture
+   (browsers block autoplay). The floating pill takes over once the
+   hero scrolls out, so a toggle is always on screen. */
 .hero__audio {
   pointer-events: auto;
   cursor: pointer;

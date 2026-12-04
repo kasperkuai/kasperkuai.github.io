@@ -68,6 +68,13 @@
 
   var PROJECTS = albumNodes.map(function (node, i) {
     var img = node.querySelector('.vw-face img');
+    /* the side strips inherit this: each album gets its own spine colour,
+       matched to its cover — blue wireframe / violet research / rose pillow /
+       green forest / orange cha chaan teng / acid UI studio. Without this
+       the strips fall back to the grey 120,120,130 default, so they all
+       looked the same. */
+    var spine = node.getAttribute('data-spine') || '120,120,130';
+    node.style.setProperty('--sp', spine);
     return {
       node: node,
       slug: node.getAttribute('data-slug') || '',
@@ -75,7 +82,7 @@
       cover: img ? (img.getAttribute('src') || '') : '',
       alt: img ? (img.getAttribute('alt') || '') : '',
       tone: node.getAttribute('data-tone') || '130,130,140',
-      spine: node.getAttribute('data-spine') || '120,120,130',
+      spine: spine,
       cap: text(node.querySelector('.vw-cap')) || ('0' + (i + 1)),
       no: text(node.querySelector('.vw-no')) || String(i + 1).padStart(2, '0'),
       titleEl: node.querySelector('.vw-full'),

@@ -238,8 +238,8 @@
    scroll track, no waterfall. A scroll-down gesture falls INTO the hole
    (hero-blackhole.js drives the camera dive + fade to black over 1.2s
    easeInOutCubic) and the page glides to #works, which emerges over the
-   flowing-water background. The wordmark is a magazine masthead (Bodoni
-   Moda / Noto Serif SC) over a feathered dark plate + 0.92 bottom scrim,
+   flowing-water background. The wordmark is a magazine masthead (Playfair
+   Display / Noto Serif SC) over a feathered dark plate + 0.92 bottom scrim,
    exactly as in the approved preview.
    -------------------------------------------------------------------------- */
 .hero {
@@ -251,7 +251,7 @@
   background: #050505;
   /* hero-scoped type: the masthead serif and the HUD mono live ONLY here.
      The site-wide two-family system (Space Grotesk / Inter) is untouched. */
-  --hero-serif: 'Bodoni Moda', 'Times New Roman', serif;
+  --hero-serif: 'Playfair Display', 'Bodoni Moda', 'Times New Roman', serif;
   --hero-cn-serif: 'Noto Serif SC', 'Bodoni Moda', serif;
   --hero-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
 }
@@ -330,11 +330,14 @@
   background: linear-gradient(to right, transparent, rgba(246, 239, 227, .5));
 }
 .hero__kicker::after { background: linear-gradient(to left, transparent, rgba(246, 239, 227, .5)); }
-/* the masthead: Bodoni Moda 800, solid white, black edge + deep shadows +
-   a 110px halo so it reads over any frame (preview). */
+/* the masthead: Playfair Display 900, solid white, black edge + deep shadows +
+   a 110px halo so it reads over any frame (preview). Playfair replaced
+   Bodoni Moda 2026-12-04: Bodoni's A read as Λ (invisible crossbar) and
+   its U was unreadable at hero size; Playfair's A crossbar and rounded U
+   are unmistakable at the same fashion-magazine weight. */
 .hero__name {
   font-family: var(--hero-serif);
-  font-weight: 800;
+  font-weight: 900;
   font-size: clamp(3.6rem, 13.5vw, 11.5rem);
   line-height: .94;
   letter-spacing: .005em;
@@ -378,7 +381,7 @@ html[lang="zh-CN"] .hero__badge {
   font-family: var(--hero-cn-serif);
   font-weight: 900;
 }
-/* the slogan under the badge: Bodoni italic in English, Noto Serif SC
+/* the slogan under the badge: Playfair italic in English, Noto Serif SC
    bold in Chinese (preview). */
 .hero__slogan {
   margin-top: clamp(1rem, 2.4vh, 1.5rem);

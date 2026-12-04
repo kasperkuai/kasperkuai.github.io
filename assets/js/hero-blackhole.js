@@ -10,15 +10,19 @@
      Schwarzschild-approximation march, RIN 2.72 / ROUT 9.2, capture r<1.0,
      photon ring at minR 1.5, colour ramp hot-white -> amber -> brown,
      Doppler beam clamped 0.55-1.50, UnrealBloom 0.38/0.3/0.52), rendered to
-     a low-resolution offscreen target (0.55x GPU, 0.32x software GL) and
-     composited over a 1400-point starfield. All shader constants are
+     an offscreen target (0.75x GPU, 0.45x software GL — raised from
+     0.55/0.32 so the disk reads finer, with less grain and fewer jagged
+     edges) in HalfFloat to keep the bright inner disk from banding, and
+     composited over a 1400-point starfield. The composer chain runs MSAA
+     (4 samples on real GPUs, off under software GL) for the star points
+     and the composite edges. All shader constants are
      preserved verbatim from the preview; only the fall driver changed.
    - NO scroll track, NO waterfall, NO camera fly-through driven by page
      scroll: the hero is a single viewport (100svh). A scroll-down gesture
      (wheel / touch swipe / ArrowDown / PageDown / Space / clicking the
      prompt) FALLS INTO the hole — the virtual camera dives from uCamZ 15.2
      to 2.8, the disk spins faster, the wordmark/HUD dissolve in sync, the
-     frame fades to black past the horizon (uFade 0.78-1.0) — over 1.2s
+     frame fades to black past the horizon (uFade 0.78-1.0) — over 1.8s
      easeInOutCubic, then the page glides to #works, which emerges with a
      gentle fade + rise + scale. The wordmark, badge, slogan and HUD dissolve
      in sync with the fall, never in one frame.
@@ -42,7 +46,7 @@
    - The return from #works is the visible mirror of the fall, never a
      hard cut or a waterfall scroll: an up-gesture at the works boundary
      blacks the screen out under a veil, jumps to the top invisibly,
-     then climbs out of the hole (fall 1 -> 0, ~1.0s easeInOutCubic) as
+     then climbs out of the hole (fall 1 -> 0, ~1.5s easeInOutCubic) as
      the veil lifts in step — the hole visibly shrinks from full-screen
      black, the disk arcs reappear, the wordmark stretches back in with
      the blur lifting. Mid-fall up-gestures retarget the tween; up-
@@ -51,7 +55,7 @@
      easing, same duration family) as the hero returns; a fall in progress
      retargets instead of snapping, so the gesture can be reversed mid-flight.
    - Transition quality is the priority: every motion uses easeInOutCubic
-     (never linear) — the fall is 1.2s, the climb back 1.0s, the glide 1.2s,
+     (never linear) — the fall is 1.8s, the climb back 1.5s, the glide 1.2s,
      the works emerge 1.2s. If in doubt, slower and smoother wins.
    - Audio lives in the site-wide KasperAudio engine (assets/js/audio-engine.js,
      Howler.js + real downloaded files, no synth): the hero bed swells and
@@ -62,7 +66,7 @@
    - The loader is the site's own loader (its 22% phase now reads
      INITIALIZING EVENT HORIZON); there is no second loader. The hero
      intro (2s easeOutCubic) starts when the loader lifts.
-   - Smoothness fixes, preserved as a set: DPR cap 1.5 (1.25 under 768px),
+   - Smoothness fixes, preserved as a set: DPR cap 2 (1.5 under 768px),
      half-resolution bloom, low-res offscreen render, DOM writes only when
      a value actually changes, blur quantised to 0.5px.
    Reduced motion: one still frame, no loop, no interception — the works
@@ -128,9 +132,9 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     var rend = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : '';
     software = /swiftshader|llvmpipe|angle\s*\(google/i.test(String(rend || ''));
   } catch (e) { software = false; }
-  var BH_SCALE = software ? 0.32 : 0.55;
+  var BH_SCALE = software ? 0.45 : 0.75;
   var STEP_MUL = software ? 1.6 : 1.0;
-  var STEP_LIMIT = software ? 100 : 170;
+  var STEP_LIMIT = software ? 120 : 200;
 
   var scene = new THREE.Scene();
   var camera = new THREE.PerspectiveCamera(60, 1, 0.1, 500);
@@ -161,6 +165,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     uFade: { value: 0 },
     uCenter: { value: new THREE.Vector2(0, 0.23) },
     uPar: { value: new THREE.Vector2(0, 0) },
+    uTilt: { value: new THREE.Vector2(0, 0) },
     uAspect: { value: 1 },
     uTanHalf: { value: Math.tan(27.5 * Math.PI / 180) },
     uStepMul: { value: STEP_MUL },
@@ -180,6 +185,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     'uniform float uFade;',
     'uniform vec2 uCenter;',
     'uniform vec2 uPar;',
+    'uniform vec2 uTilt;',
     'uniform float uAspect;',
     'uniform float uTanHalf;',
     'uniform float uStepMul;',
@@ -243,10 +249,11 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     '  vec2 uv = (ndc - uCenter) * vec2(uAspect, 1.0);',
     '  vec3 rd = normalize(vec3(uv.x * uTanHalf, uv.y * uTanHalf, -1.0));',
     '  vec3 ro = vec3(uPar.x, 1.15 + uPar.y, uCamZ);',
-    '  /* Rz(0.05) * Rx(0.10) — the preview’s slight camera tilt */',
-    '  float cx = cos(0.10), sx = sin(0.10);',
+    '  /* Rz(0.05) * Rx(0.10) — the preview’s slight camera tilt,',
+    '     plus the mouse-driven tilt (uTilt, ±0.03 rad) */',
+    '  float cx = cos(0.10 + uTilt.y), sx = sin(0.10 + uTilt.y);',
     '  ro = vec3(ro.x, ro.y * cx - ro.z * sx, ro.y * sx + ro.z * cx);',
-    '  float cz = cos(0.05), sz = sin(0.05);',
+    '  float cz = cos(0.05 + uTilt.x), sz = sin(0.05 + uTilt.x);',
     '  ro = vec3(ro.x * cz - ro.y * sz, ro.x * sz + ro.y * cz, ro.z);',
     '',
     '  vec3 h = cross(ro, rd);',
@@ -330,6 +337,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     minFilter: THREE.LinearFilter,
     magFilter: THREE.LinearFilter,
     format: THREE.RGBAFormat,
+    type: THREE.HalfFloatType,
     depthBuffer: false,
     stencilBuffer: false
   });
@@ -386,8 +394,15 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
   });
   scene.add(new THREE.Points(starGeo, starMat));
 
-  /* ---- composer: half-resolution bloom (preview constants) ---- */
-  var composer = new EffectComposer(renderer);
+  /* ---- composer: half-resolution bloom (preview constants) ----
+     MSAA on the composer chain (4 samples on real GPUs, off under
+     software GL where it would only cost frames): smooths the star
+     points and the composite edges. The ray-marched disk itself is
+     sharpened by the higher BH_SCALE / step count, not by MSAA. */
+  var composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, {
+    samples: software ? 0 : 4,
+    type: THREE.HalfFloatType
+  }));
   composer.addPass(new RenderPass(scene, camera));
   var bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.38, 0.3, 0.52);
   composer.addPass(bloom);
@@ -402,7 +417,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
   function size() {
     var w = pin.clientWidth || win.innerWidth, h = pin.clientHeight || win.innerHeight;
     if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(win.devicePixelRatio || 1, w < 768 ? 1.25 : 1.5));
+    renderer.setPixelRatio(Math.min(win.devicePixelRatio || 1, w < 768 ? 1.5 : 2));
     renderer.setSize(w, h, false);
     composer.setSize(w, h);
     bloom.setSize(Math.ceil(w / 2), Math.ceil(h / 2));
@@ -428,15 +443,18 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     if (ka && ka.setFall) ka.setFall(fall);
   }
 
-  /* ---- pointer parallax: a gentle drift of the hole toward the cursor.
-     Fine pointers only, damped, and eased to zero as the fall deepens. ---- */
+  /* ---- pointer parallax: the hole drifts with the cursor (ray origin
+     + camera + a slight disk tilt), clearly visible but never wild.
+     Fine pointers only, damped, eased to zero as the fall deepens and
+     fully off during the fall and the reverse climb, so the mouse
+     never fights the scroll-driven camera. Touch devices stay inert. ---- */
   var parTarget = new THREE.Vector2(0, 0), parCur = new THREE.Vector2(0, 0);
   var parActive = false;
   if (finePointer) {
     pin.addEventListener('pointermove', function (e) {
       var nx = (e.clientX / win.innerWidth) * 2 - 1;
       var ny = (e.clientY / win.innerHeight) * 2 - 1;
-      parTarget.set(-nx * 0.3, ny * 0.25);
+      parTarget.set(-nx * 0.5, ny * 0.4);
       parActive = true;
     }, { passive: true });
     pin.addEventListener('pointerleave', function () { parActive = false; }, { passive: true });
@@ -455,11 +473,11 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
      fall 0 = hovering at the event horizon, 1 = through it. A tween
      retargets it with an easeInOutCubic curve (never linear); retargeting
      mid-flight is allowed, so reversing the gesture never snaps. */
-  var fall = 0, fallFrom = 0, fallTo = 0, fallStart = 0, fallDur = 1200, tweening = false;
+  var fall = 0, fallFrom = 0, fallTo = 0, fallStart = 0, fallDur = 1800, tweening = false;
   var settling = false, settleTimer = 0;
   var lastY = win.scrollY || 0;
   var lastFall = -1, lastIntro = -1, lastClock = '';
-  var OPEN_MS = 1200, CLOSE_MS = 1000;
+  var OPEN_MS = 1800, CLOSE_MS = 1500;
   var bhTime = 0;
 
   /* ---- hero scroll lock + reverse veil ----
@@ -813,16 +831,18 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     if (Math.abs(fall - lastFall) >= 0.0005 || Math.abs(introE - lastIntro) >= 0.001) {
       lastFall = fall; lastIntro = introE; applyVisual();
     }
-    /* pointer parallax, damped, eased out as the fall deepens */
+    /* pointer parallax, damped, eased out as the fall deepens and
+       fully off during the fall and the reverse climb */
     if (finePointer && !reduced) {
-      var pk = 1 - Math.exp(-dt * 3);
+      var pk = 1 - Math.exp(-dt * 4.5);
       var tx = parActive ? parTarget.x : 0, ty = parActive ? parTarget.y : 0;
       parCur.x += (tx - parCur.x) * pk;
       parCur.y += (ty - parCur.y) * pk;
-      var pw = 1 - fall;
+      var pw = (reverseActive ? 0 : 1) * (1 - fall);
       bhUniforms.uPar.value.set(parCur.x * pw, parCur.y * pw);
-      camera.position.x = parCur.x * 0.5 * pw;
-      camera.position.y = parCur.y * 0.5 * pw;
+      bhUniforms.uTilt.value.set(parCur.x * 0.06 * pw, parCur.y * 0.05 * pw);
+      camera.position.x = parCur.x * 1.2 * pw;
+      camera.position.y = parCur.y * 1.2 * pw;
       camera.lookAt(0, 0, 0);
     }
     /* the disk spins faster as the fall deepens (preview mapping) */

@@ -1,4 +1,4 @@
-/* KasperAudio — the site's music-only audio system (v7).
+/* KasperAudio — the site's music-only audio system (v8).
    Howler.js (UMD, jsdelivr howler@2.2.4) manages fades and overlaps.
    ONE shared background track across the whole site — Scott Buckley's
    "Tears in Rain" (CC-BY 4.0, scottbuckley.com.au), dark, vast and
@@ -22,6 +22,15 @@
    calling them. The only sound besides the bed is the boot arrival
    chord at loader 100% — it is not part of the fall; if the user
    wants that gone too, say so.
+   v8 (2026-12-04, "section change plays a HUGE loud sound first"):
+   the chord was the burst — it played at gain 0.70 (bed: 0.10–0.15,
+   ~5x louder) AND re-fired on every page, because each page load is
+   a fresh JS context and airlockDone reset while the audio context
+   was already running. Now it plays at most ONCE per browser session
+   (sessionStorage flag), at bed-matched 0.18, faded in over 1.2 s
+   from silence — and it never fires on a section change, only at
+   loader 100% on the first page of the session (or deferred to the
+   first gesture on that first page).
    DEFAULT ON (2026-12-04, "默认网站音乐打开"): the music starts ON
    unless the user previously switched it off — a stored localStorage
    '0' is respected. Honest constraint: browsers block audible
@@ -80,7 +89,7 @@
   /* only the boot arrival chord remains — the fall arc (wind/drop/chime)
      was removed 2026-12-04 ("坠落不要这种音效") */
   var SFX = {
-    airlock: { src: [S + 'sfx-airlock.mp3'], vol: 0.70 }
+    airlock: { src: [S + 'sfx-airlock.mp3'], vol: 0.18 }
   };
 
   var howls = {};
@@ -107,6 +116,23 @@
   var stopTokens = {};       /* per-bed stop guards so a restart is never cut */
   var unlocked = false;      /* true once the audio context has run audibly */
   var loaderAt100 = false;   /* loader reached 100% (airlock may be pending) */
+  var airlockDone = false;   /* chord played on this page (see session flag below) */
+  /* v8: the boot chord plays at most ONCE per browser session. The v7
+     bug was that every page load is a fresh JS context, so the
+     page-local flag reset and the chord re-fired (loud) on every
+     section change. sessionStorage survives page changes within the
+     session and resets when the tab closes. If sessionStorage is
+     unavailable, fall back to the page-local flag (still quiet at
+     0.18 with the 1.2 s fade-in, just once per page instead of once
+     per session). */
+  var AIRLOCK_KEY = 'kasper-airlock-done';
+  function airlockPlayedThisSession() {
+    try { return win.sessionStorage.getItem(AIRLOCK_KEY) === '1'; } catch (e) { return airlockDone; }
+  }
+  function markAirlockPlayed() {
+    airlockDone = true;
+    try { win.sessionStorage.setItem(AIRLOCK_KEY, '1'); } catch (e) {}
+  }
 
   function ctxRunning() {
     try { return Howler.ctx && Howler.ctx.state === 'running'; } catch (e) { return false; }
@@ -178,6 +204,20 @@
   }
   api.playSfx = playSfx;
 
+  /* v8: the boot arrival chord, once per session, bed-matched and
+     faded in — never a burst, never on a section change. It only
+     fires from the loader-100% / first-gesture paths, and the session
+     flag keeps later pages in the same session silent. */
+  function playAirlock() {
+    if (!enabled || airlockDone || airlockPlayedThisSession()) return;
+    var h = howls.airlock;
+    if (!h) return;
+    markAirlockPlayed();
+    h.volume(0);
+    var id = h.play();
+    h.fade(0, SFX.airlock.vol, 1200, id);
+  }
+
   /* ---- the fall: deliberately silent ----
      hero-blackhole.js still calls setFall every frame, onFallComplete
      when the fall lands and onReverseStart when the climb begins — but
@@ -209,10 +249,7 @@
     if (unlocked) {
       if (howls.main && !howls.main.playing()) howls.main.play();
       /* the boot chord was deferred while the context was suspended */
-      if (loaderAt100 && !airlockDone && ctxRunning()) {
-        airlockDone = true;
-        playSfx('airlock', SFX.airlock.vol);
-      }
+      if (loaderAt100 && ctxRunning()) playAirlock();
       var s = section || pendingSection;
       if (booted && s) setSection(s, true);
       else if (booted) duckBed(SECTION_VOL.hero, 1200);
@@ -329,20 +366,18 @@
   /* ---- the boot sequence: bed in quiet + arrival chord at 100% ----
      No progress ticks: the loader makes no sound of its own. The chord
      is deferred (not dropped) if the audio context is still suspended
-     at 100% — the first gesture plays it. */
+     at 100% — the first gesture plays it. v8: once per session, at
+     bed-matched 0.18, faded in over 1.2 s (see playAirlock) — it never
+     fires on a section change. */
   var loaderSheet = doc.querySelector('[data-loader]');
   var pctEl = doc.querySelector('[data-loader-pct]');
-  var airlockDone = false;
   if (pctEl && 'MutationObserver' in win) {
     new win.MutationObserver(function () {
       var v = parseInt((pctEl.textContent || '0').replace(/\D/g, ''), 10);
       if (isNaN(v)) return;
       if (v >= 100) {
         loaderAt100 = true;
-        if (!airlockDone && ctxRunning()) {
-          airlockDone = true;
-          playSfx('airlock', SFX.airlock.vol);
-        }
+        if (ctxRunning()) playAirlock();
       }
     }).observe(pctEl, { childList: true, characterData: true, subtree: true });
   }

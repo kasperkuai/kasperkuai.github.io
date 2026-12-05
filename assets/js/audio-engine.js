@@ -59,6 +59,17 @@
   var doc = document, win = window;
   var S = 'assets/sounds/';
 
+  /* Language-aware toggle label: Chinese when the site is in ZH mode
+     (data.js audio.on / audio.off / audio.na), English otherwise.
+     Guards for window.K missing (data.js not loaded) — falls back to EN. */
+  function audioLab(key, en) {
+    if (doc.documentElement && doc.documentElement.lang === 'zh-CN' && win.K && typeof win.K.get === 'function') {
+      var zh = win.K.get('audio.' + key);
+      if (zh) return zh;
+    }
+    return en;
+  }
+
   /* ---- no-op stub: the public API, safe to call before/without Howler ---- */
   var api = {
     setFall: function () {},
@@ -72,7 +83,8 @@
   win.KasperAudio = api;
   if (!win.Howl || !win.Howler) {
     var btn = doc.querySelector('[data-hero-audio-label]');
-    if (btn) btn.textContent = 'AUDIO UNAVAILABLE';
+    if (btn) btn.textContent = audioLab('na', 'AUDIO UNAVAILABLE');
+    doc.addEventListener('kasper:lang', function () { if (btn) btn.textContent = audioLab('na', 'AUDIO UNAVAILABLE'); });
     var b2 = doc.querySelector('[data-hero-audio]');
     if (b2) b2.disabled = true;
     return;
@@ -264,11 +276,12 @@
   function updateToggleUI() {
     toggleBtns.forEach(function (b) {
       var lab = b.querySelector('span');
-      if (lab) lab.textContent = enabled ? 'AUDIO ON' : 'AUDIO OFF';
+      if (lab) lab.textContent = audioLab(enabled ? 'on' : 'off', enabled ? 'AUDIO ON' : 'AUDIO OFF');
       b.classList.toggle('is-on', enabled);
       b.setAttribute('aria-pressed', enabled ? 'true' : 'false');
     });
   }
+  doc.addEventListener('kasper:lang', updateToggleUI);
   api.isEnabled = function () { return enabled; };
   api.setEnabled = function (on) {
     enabled = !!on;
@@ -301,7 +314,7 @@
     fb.type = 'button';
     fb.className = 'audio-float';
     fb.setAttribute('aria-pressed', enabled ? 'true' : 'false');
-    fb.innerHTML = '<i class="dot" aria-hidden="true"></i><span>' + (enabled ? 'AUDIO ON' : 'AUDIO OFF') + '</span>';
+    fb.innerHTML = '<i class="dot" aria-hidden="true"></i><span>' + audioLab(enabled ? 'on' : 'off', enabled ? 'AUDIO ON' : 'AUDIO OFF') + '</span>';
     doc.body.appendChild(fb);
     toggleBtns.push(fb);
     if (heroBtn) {

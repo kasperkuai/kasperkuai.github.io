@@ -12,7 +12,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KASPER® — Digital Artifacts / Product × AI × Human Experience</title>
+<title data-t="title.index">KASPER® — Digital Artifacts / Product × AI × Human Experience</title>
 <meta name="description" content="Kasper Kuai — product designer working across AI products, interface systems, interaction and games. Selected work, live experiments and an EI paper.">
 <link rel="canonical" href="https://kasperkuai.github.io/index.html">
 <link rel="alternate" hreflang="en" href="https://kasperkuai.github.io/index.html">
@@ -45,11 +45,11 @@
     <i class="ld__axis-h"></i><i class="ld__axis-v"></i>
     <i class="ld__corner c1"></i><i class="ld__corner c2"></i>
     <i class="ld__corner c3"></i><i class="ld__corner c4"></i>
-    <span class="ld__code mono">SYS / LOADING SEQUENCE</span>
+    <span class="ld__code mono" data-t="ld.sys">SYS / LOADING SEQUENCE</span>
     <span class="ld__code ld__code--r mono">WUHAN · 30.59&#176;N</span>
   </div>
   <div class="ld">
-    <div class="ld__top mono"><span>KASPER&#174; / DIGITAL ARTIFACTS</span><span>EST. 2026 — WUHAN</span></div>
+    <div class="ld__top mono"><span>KASPER&#174; / DIGITAL ARTIFACTS</span><span data-t="ld.est">EST. 2026 — WUHAN</span></div>
     <div class="ld__mark" aria-hidden="true"><span class="ld__l">K</span><span class="ld__l">A</span><span class="ld__l">S</span><span class="ld__l">P</span><span class="ld__l">E</span><span class="ld__l">R</span><sup>&reg;</sup></div>
     <div class="ld__stage">
       <div class="ld__num" aria-hidden="true"><span data-loader-pct>000</span><i>%</i></div>
@@ -58,7 +58,7 @@
           <circle class="ld__ring-bg" cx="60" cy="60" r="54"></circle>
           <circle class="ld__ring-fg" data-lring cx="60" cy="60" r="54"></circle>
         </g>
-        <text class="ld__ring-txt" x="60" y="63" text-anchor="middle">LOADING</text>
+        <text class="ld__ring-txt" x="60" y="63" text-anchor="middle" data-t="ld.loading">LOADING</text>
       </svg>
     </div>
     <div class="ld__meta"><span class="mono" data-loader-note>DIGITAL ARTIFACTS</span><span class="mono" data-loader-phase>CALIBRATING THE FIELD</span></div>
@@ -94,6 +94,21 @@
   var HOLD = 520;          /* how long 100% and the closed ring stay visible */
   var LIFT = 1350;         /* matches the ldLift keyframe + its delay */
 
+  /* Language for the phase labels: the preloader runs at parse time, BEFORE
+     site.js sets documentElement.lang, so mirror site.js's own detection
+     (URL ?lang=zh, then the stored kasper.lang preference). */
+  var isZh = (function () {
+    var l = null;
+    try {
+      var m = /[?&]lang=([^&]+)/i.exec(location.search || '');
+      if (m) l = decodeURIComponent(m[1]);
+    } catch (e) {}
+    if (l !== 'en' && l !== 'zh') {
+      try { l = window.localStorage.getItem('kasper.lang'); } catch (e) { l = null; }
+    }
+    return l === 'zh';
+  })();
+
   sheet.dataset.pre = '1';
   if (ring) {
     ring.style.strokeDasharray = C.toFixed(2);
@@ -123,8 +138,7 @@
     'READY': '就绪'
   };
   function label(k) {
-    var zh = (document.documentElement.lang || '').indexOf('zh') === 0;
-    return zh ? (PH_ZH[k] || k) : k;
+    return isZh ? (PH_ZH[k] || k) : k;
   }
 
   var t0 = Date.now(), lastPhase = '', lifted = false;
@@ -252,7 +266,7 @@
       <span class="hero__hudtop-r">WUHAN, CN [30.59°N 114.31°E]</span>
     </div>
     <div class="hero__word" data-hero-word>
-      <span class="hero__kicker">PERSONAL PORTFOLIO — 2026</span>
+      <span class="hero__kicker" data-t="hero.kicker">PERSONAL PORTFOLIO — 2026</span>
       <h1 class="hero__name">KASPER</h1>
       <span class="hero__name hero__name--kuai">KUAI</span>
       <span class="hero__badge" data-t="hero.badge">Product &amp; UI Designer</span>
@@ -261,10 +275,10 @@
     </div>
     <div class="hero__hud mono" data-hero-hud>
       <span class="hero__hud-l">
-        <span class="hero__hud-copy">© 2026 KASPER KUAI — UI/UX · GAME INTERACTION · AI PRODUCT</span>
+        <span class="hero__hud-copy" data-t="hero.foot">© 2026 KASPER KUAI — UI/UX · GAME INTERACTION · AI PRODUCT</span>
       </span>
       <span class="hero__hud-r">
-        <span class="hero__hud-clock">TIME <span data-hero-clock>--:--:--</span> UTC+8</span>
+        <span class="hero__hud-clock"><span data-t="hero.time">TIME</span> <span data-hero-clock>--:--:--</span> UTC+8</span>
         <button class="hero__audio" type="button" data-hero-audio aria-pressed="true"><i class="dot" aria-hidden="true"></i><span data-hero-audio-label>AUDIO ON</span></button>
       </span>
     </div>
@@ -406,12 +420,12 @@
           <div class="vw-dust"></div>
         </div>
         <div class="vw-deck-info">
-          <span class="vw-kicker">精选作品 · Selected Works</span>
+          <span class="vw-kicker" data-t="sec.works">Selected Works</span>
           <span class="vw-deck-no"></span>
           <h3 class="vw-deck-title"></h3>
           <p class="vw-deck-cat"></p>
           <p class="vw-deck-desc"></p>
-          <a class="vw-open" href="case.html?p=pillow"><span>打开作品 OPEN WORK</span><svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6" stroke="currentColor" stroke-width="1.4"/></svg></a>
+          <a class="vw-open" href="case.html?p=pillow"><span data-t="vw.open">OPEN WORK</span><svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6" stroke="currentColor" stroke-width="1.4"/></svg></a>
         </div>
       </div>
     </div>
@@ -519,7 +533,7 @@
         <p data-t="abt.p2Home">Constantly pushing beyond the obvious, searching for that clear horizon where complex data transforms into seamless, intuitive experiences.</p>
       </div>
       <div class="path" style="margin-top:1.8rem">
-        <span>FASHION DESIGN</span><i>→</i><span>DIGITAL MEDIA</span><i>→</i><span>INTERACTION</span><i>→</i><span>AI PRODUCT</span>
+        <span data-t="about.disc1">FASHION DESIGN</span><i>→</i><span data-t="about.disc2">DIGITAL MEDIA</span><i>→</i><span data-t="about.disc3">INTERACTION</span><i>→</i><span data-t="about.disc4">AI PRODUCT</span>
       </div>
       <div style="margin-top:1.8rem"><a class="btn" href="about.html"><span data-t="btn.more">More about me</span></a></div>
     </div>
@@ -530,15 +544,15 @@
   </div>
 </section>
 
-<!-- Kinetic marquee: plain text on purpose (no data-t) so the bilingual
-     switch never touches it. Two identical tracks, -50% loop. -->
+<!-- Kinetic marquee: two identical tracks, -50% loop. The word spans swap
+     with the language (mq.product / mq.human); ×, AI and — stay as-is. -->
 <section class="marquee" aria-hidden="true">
   <div class="marquee__inner">
     <div class="marquee__track">
-      <span>PRODUCT</span><span>×</span><span>AI</span><span>×</span><span>HUMAN EXPERIENCE</span><span>—</span>
+      <span data-t="mq.product">PRODUCT</span><span>×</span><span>AI</span><span>×</span><span data-t="mq.human">HUMAN EXPERIENCE</span><span>—</span>
     </div>
     <div class="marquee__track">
-      <span>PRODUCT</span><span>×</span><span>AI</span><span>×</span><span>HUMAN EXPERIENCE</span><span>—</span>
+      <span data-t="mq.product">PRODUCT</span><span>×</span><span>AI</span><span>×</span><span data-t="mq.human">HUMAN EXPERIENCE</span><span>—</span>
     </div>
   </div>
 </section>
@@ -594,7 +608,7 @@
 
 <script async src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script async src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script defer src="assets/js/data.js?v=19"></script>
+<script defer src="assets/js/data.js?v=20"></script>
 <script defer src="assets/js/site.js"></script>
 <script defer src="assets/js/kinetic.js"></script>
 <script defer src="assets/js/atmosphere.js"></script>
@@ -605,7 +619,7 @@
 <script defer src="assets/js/iridescent-form.js?v=1"></script>
 <script defer src="assets/js/feat3d.js?v=9"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.min.js"></script>
-  <script defer src="assets/js/audio-engine.js?v=3"></script>
+  <script defer src="assets/js/audio-engine.js?v=4"></script>
   <script type="module" src="assets/js/hero-blackhole.js?v=4"></script>
 <script defer src="assets/js/vinyl-works.js?v=4"></script>
 </body>
